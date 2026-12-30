@@ -4,7 +4,7 @@ description: Implement Syncfusion Vue Maps component for geographical data visua
 metadata:
   author: "Syncfusion Inc"
   category: "Data Visualization"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion Vue Maps

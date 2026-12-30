@@ -1,4 +1,4 @@
-﻿# Practical Examples for Syncfusion Blazor Charts
+# Practical Examples for Syncfusion Blazor Charts
 
 Complete, copy-paste-ready real-world examples demonstrating common chart implementation scenarios.
 
@@ -50,9 +50,8 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
                          Fill="#0066CC">
                 <ChartMarker Visible="true" Width="10" Height="10" 
                              Shape="ChartShape.Circle">
+                    <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
                 </ChartMarker>
-                <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                </ChartSeriesDataLabel>
             </ChartSeries>
             <ChartSeries DataSource="@SalesData" Name="Product B" 
                          XName="Month" YName="ProductB" 
@@ -60,9 +59,8 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
                          Fill="#FF6B35">
                 <ChartMarker Visible="true" Width="10" Height="10" 
                              Shape="ChartShape.Diamond">
+                    <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
                 </ChartMarker>
-                <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                </ChartSeriesDataLabel>
             </ChartSeries>
             <ChartSeries DataSource="@SalesData" Name="Product C" 
                          XName="Month" YName="ProductC" 
@@ -70,9 +68,8 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
                          Fill="#28A745">
                 <ChartMarker Visible="true" Width="10" Height="10" 
                              Shape="ChartShape.Triangle">
+                    <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
                 </ChartMarker>
-                <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                </ChartSeriesDataLabel>
             </ChartSeries>
         </ChartSeriesCollection>
     </SfChart>
@@ -223,24 +220,27 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
                          Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column" 
                          ColumnWidth="0.6" ColumnSpacing="0.2" 
                          Fill="#6366F1">
-                <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                </ChartSeriesDataLabel>
+                <ChartMarker>
+                    <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
+                </ChartMarker>
             </ChartSeries>
             <ChartSeries DataSource="@PerformanceData" Name="Team Beta" 
                          XName="Quarter" YName="TeamBeta" 
                          Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column" 
                          ColumnWidth="0.6" ColumnSpacing="0.2" 
                          Fill="#EC4899">
-                <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                </ChartSeriesDataLabel>
+                <ChartMarker>
+                    <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
+                </ChartMarker>
             </ChartSeries>
             <ChartSeries DataSource="@PerformanceData" Name="Team Gamma" 
                          XName="Quarter" YName="TeamGamma" 
                          Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column" 
                          ColumnWidth="0.6" ColumnSpacing="0.2" 
                          Fill="#10B981">
-                <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                </ChartSeriesDataLabel>
+                <ChartMarker>
+                    <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
+                </ChartMarker>
             </ChartSeries>
         </ChartSeriesCollection>
     </SfChart>
@@ -308,8 +308,8 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
             <ChartSeries DataSource="@TrendData" Name="Actual Revenue" 
                          XName="Month" YName="Revenue" 
                          Type="Syncfusion.Blazor.Charts.ChartSeriesType.Area" 
-                         Fill="rgba(99, 102, 241, 0.5)" 
-                         Border-Width="2" Border-Color="#6366F1">
+                         Fill="rgba(99, 102, 241, 0.5)">
+                <ChartSeriesBorder Width="2" Color="#6366F1"></ChartSeriesBorder>
                 <ChartMarker Visible="true" Width="8" Height="8">
                 </ChartMarker>
                 <ChartTrendline Type="TrendlineTypes.Linear" Width="3" 
@@ -383,7 +383,7 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
                                           Format="<b>${point.x}</b><br/>Sales: <b>${point.y}M</b><br/>Share: <b>${point.percentage}%</b>">
         </AccumulationChartTooltipSettings>
         <AccumulationChartLegendSettings Visible="true" Position="LegendPosition.Right">
-            <AccumulationChartLegendTextStyle Size="14px"></AccumulationChartLegendTextStyle>
+            <AccumulationChartLegendFont Size="14px"></AccumulationChartLegendFont>
         </AccumulationChartLegendSettings>
         <AccumulationChartSeriesCollection>
             <AccumulationChartSeries DataSource="@RegionalData" 
@@ -596,8 +596,9 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
                          Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column" 
                          ColumnWidth="0.7" 
                          Fill="#6366F1">
-                <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                </ChartSeriesDataLabel>
+                <ChartMarker>
+                    <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
+                </ChartMarker>
             </ChartSeries>
         </ChartSeriesCollection>
     </SfChart>
@@ -746,8 +747,9 @@ Complete, copy-paste-ready real-world examples demonstrating common chart implem
                 <ChartSeries DataSource="@DeviceData" XName="Device" YName="Users" 
                              Type="Syncfusion.Blazor.Charts.ChartSeriesType.Bar" 
                              Fill="#10B981">
-                    <ChartSeriesDataLabel Visible="true" Position="LabelPosition.Top">
-                    </ChartSeriesDataLabel>
+                    <ChartMarker>
+                        <ChartDataLabel Visible="true" Position="LabelPosition.Top" />
+                    </ChartMarker>
                 </ChartSeries>
             </ChartSeriesCollection>
         </SfChart>

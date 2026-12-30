@@ -3,7 +3,7 @@ name: syncfusion-vue-docx-editor
 description: 'Use this skill when a user asks how to generate, integrate, or implement a Word‑like document editor in Vue using Syncfusion. Trigger it for requests involving the Syncfusion Vue Document Editor, Vue‑based editor integration, document editing and formatting, comments and track changes, working with tables and images, managing headers and footers, applying document protection, and building end‑to‑end document workflows in Vue applications.'
 metadata:
   author: Syncfusion Inc
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion Vue DOCX Editor
@@ -77,7 +77,7 @@ const serviceUrl = "https://document.syncfusion.com/web-services/docx-editor/api
 
 ## Generate Vue Code for the User's Project
 
-**Trigger keywords:** "code", "snippet", "how to", "show me", "sample", "example code", "generate code", "implement", "add to component", "configure documenteditor", "create" , "vue document editor", "docx editor", "document editor", "track changes", "load docx", "comments", "accept changes", "protect document", "find and replace", "content control"
+**Trigger keywords:** "code", "snippet", "how to", "show me", "sample", "example code", "generate code", "implement", "add to component", "configure documenteditor", "create" , "vue document editor", "docx editor", "document editor", "track changes", "load docx", "comments", "accept changes", "protect document", "find and replace", "content control", "format painter"
 
 **Workflow:**
 1. Analyze the user's request to identify the feature (e.g., track changes, restrict editing, toolbar customization).
@@ -109,6 +109,9 @@ All code snippets and examples are in the `references/` folder. Each file contai
 |--------------------------------------|------------------------------------------|
 | getting-started.md                   | Create and Initialize Document Editor    |
 | track-changes.md                     | Track Changes and Manage Revisions       |
+| text-format.md                        | Text formatting, including automatic sentence capitalization |
+| export-pdf.md                        | Export the document as PDF on the client side |
+| import.md                            | Import DOCX and HTML on the client side                |
 | comments.md                          | Insert, Manage, and Delete Comments      |
 | customize-ribbon.md                  | Customize Ribbon Options                 |
 | customize-toolbar.md                 | Customize Toolbar Items                  |
@@ -117,6 +120,8 @@ All code snippets and examples are in the `references/` folder. Each file contai
 | find-and-replace.md                  | Find and Replace Text                    |
 | form-fields.md                       | Create and Manage Form Fields            |
 | paste-formatting.md                  | Control Paste Formatting Behavior        |
+| table-position.md                    | Get the position of the table containing the current selection |
+| format-painter.md                    | Copy and apply formatting using Format Painter (UI, shortcuts, and API) |
 | insert-text-box.md                   | Insert Text Box Dialog                  |
 | ribbon.md                            | initialize documentEditor with Ribbon UI |
 | spell-check.md                       | Enable and Configure Spell Check         |

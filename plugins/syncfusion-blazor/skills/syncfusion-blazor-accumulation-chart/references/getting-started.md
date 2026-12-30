@@ -1,4 +1,4 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [Prerequisites](#prerequisites)
 - [Installation Steps](#installation-steps)
@@ -50,7 +50,7 @@ Before starting, ensure you have:
 
 1. Open Visual Studio 2022
 2. Create a new project → **Blazor WebAssembly App** or **Blazor Server App**
-3. Choose .NET 6.0 or later
+3. Choose .NET 8 or later
 4. Name your project and select location
 5. Click **Create**
 
@@ -408,8 +408,8 @@ Here's a full-featured pie chart with all essential elements:
                 <AccumulationDataLabelSettings Visible="true" 
                                                Name="ProductLine"
                                                Position="Syncfusion.Blazor.Charts.AccumulationLabelPosition.Outside">
-                    <AccumulationDataLabelConnector Length="20px">
-                    </AccumulationDataLabelConnector>
+                    <AccumulationChartConnector Length="20px">
+                    </AccumulationChartConnector>
                 </AccumulationDataLabelSettings>
                 
             </AccumulationChartSeries>

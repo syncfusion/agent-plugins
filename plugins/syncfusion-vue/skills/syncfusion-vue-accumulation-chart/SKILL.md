@@ -3,7 +3,7 @@ name: syncfusion-vue-accumulation-chart
 description: Master Syncfusion Vue Accumulation Charts for building pie, doughnut, funnel, and pyramid visualizations. Always includes data binding, legend configuration, data labels, and accessibility features. Immediately implement any chart type, customize styling, configure legends, format data labels, and add drill-down interactivity using ALWAYS comprehensive examples and patterns.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -72,7 +72,7 @@ The Accumulation Chart component supports:
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
 - Enable and position data labels
 - Label formatting and customization
-- Smart label placement
+- Smart label placement, including outside label placement on Pie/doughnut (EJ2 36.1.1)
 - Rotation and text wrapping
 - Connector lines configuration
 - Template-based labels

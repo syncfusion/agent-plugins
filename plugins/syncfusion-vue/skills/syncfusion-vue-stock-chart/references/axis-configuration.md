@@ -250,6 +250,21 @@ const primaryYAxis = {
 }
 ```
 
+#### Decimal Intervals and Labels (`allowDecimals`)
+
+Use `allowDecimals` (`boolean`, default `true`) on numeric (`Double`) axes to control whether decimal intervals and labels appear:
+
+- `true` (default): Allows decimal intervals and labels when required.
+- `false`: Displays only whole-number intervals and labels.
+
+```javascript
+const primaryYAxis = {
+  valueType: 'Double',
+  allowDecimals: false,
+  labelFormat: '${value}'
+};
+```
+
 ### Label Formatting
 
 ```javascript

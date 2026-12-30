@@ -3,7 +3,7 @@ name: syncfusion-winui-cartesian-charts
 description: Implements Syncfusion WinUI Cartesian Charts (SfCartesianChart) for data visualization in WinUI applications. Use this when working with column, line, bar, area, or financial charts (OHLC, Candle). This skill covers axis configuration, legends, tooltips, zooming/panning, data labels, and high-performance fast series for large datasets.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion WinUI Cartesian Charts
@@ -75,165 +75,165 @@ SfCartesianChart
 - **Customization:** Labels, headers, grid lines, tick lines, padding, auto-scrolling
 
 ### Interactive Features
-- Zooming and panning (touch/mouse)
-- Tooltips with custom templates
-- Trackball for multi-series tracking
-- Crosshair for precise reading
-- Segment and series selection
+- Enable zooming and panning (touch/mouse)
+- Show tooltips with custom templates
+- Track multiple series with the trackball
+- Read precise values with the crosshair
+- Select segments and series
 
 ### Customization
-- Legends with positioning and templates
-- Data labels with positioning and formatting
-- Chart titles and headers
-- ChartArea, PlotArea styling, Color palettes and themes
+- Position legends and apply templates
+- Position and format data labels
+- Set chart titles and headers
+- Style ChartArea and PlotArea; apply color palettes and themes
 
 ## Documentation and Navigation Guide
 
 ### Getting Started
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
-- Installing Syncfusion.Chart.WinUI NuGet package
-- Namespace imports and control initialization
-- Creating ViewModel with data binding
-- Setting up XAxes and YAxes
-- Adding your first series
-- Complete working example with ColumnSeries
+- Install Syncfusion.Chart.WinUI NuGet package
+- Import namespaces and initialize the control
+- Create ViewModel with data binding
+- Set up XAxes and YAxes
+- Add your first series
+- Follow the complete working example with ColumnSeries
 
 ### Axes Configuration
 
 #### Axis Types
 📄 **Read:** [references/axis-types.md](references/axis-types.md)
-- **NumericalAxis** - For numeric data with interval and range customization
-- **CategoryAxis** - For categorical data with index-based plotting and label placement options
-- **DateTimeAxis** - For time-series data with date/time formatting and interval types
-- **LogarithmicAxis** - For logarithmic scale with customizable base
-- When to use each axis type
-- Interval configuration and range customization
+- NumericalAxis - Use for numeric data with interval and range customization
+- CategoryAxis - Use for categorical data with index-based plotting and label placement options
+- DateTimeAxis - Use for time-series data with date/time formatting and interval types
+- LogarithmicAxis - Use for logarithmic scale with customizable base
+- Choose the right axis type
+- Configure intervals and customize ranges
 
 #### Axis Customization
 📄 **Read:** [references/axis-customization.md](references/axis-customization.md)
-- Axis labels (rotation, formatting, styling)
-- Axis headers and titles
-- Grid lines (major/minor, visibility, styling)
-- Tick lines (customization and styling) and Axis line styling
-- Padding and range padding
-- IsInversed and OpposedPosition properties
-- Auto-scrolling with AutoScrollingDelta
+- Customize axis labels (rotation, formatting, styling)
+- Set axis headers and titles
+- Style grid lines (major/minor, visibility, styling)
+- Customize tick lines and axis line styling
+- Set padding and range padding
+- Use the IsInversed and OpposedPosition properties
+- Enable auto-scrolling with AutoScrollingDelta
 
 #### Multiple Axes
 📄 **Read:** [references/multiple-axes.md](references/multiple-axes.md)
-- Using XAxes and YAxes collections
-- Assigning series to specific axes (XAxisName, YAxisName)
-- Arranging multiple series with different scales
-- Stacked vs side-by-side axis arrangements
-- Axis events (ActualRangeChanged, LabelCreated)
+- Use XAxes and YAxes collections
+- Assign series to specific axes (XAxisName, YAxisName)
+- Arrange multiple series with different scales
+- Compare stacked and side-by-side axis arrangements
+- Handle axis events (ActualRangeChanged, LabelCreated)
 
 ### Series Types
 
 #### Basic Series
 📄 **Read:** [references/basic-series.md](references/basic-series.md)
-- **ColumnSeries** - Vertical bars for comparing categories
-- **BarSeries** - Horizontal bars for ranking or comparison
-- **LineSeries** - Connected points showing trends over time
-- **AreaSeries** - Filled regions showing magnitude and trends
-- ItemsSource, XBindingPath, YBindingPath configuration
-- Common properties and styling
+- ColumnSeries - Plot vertical bars to compare categories
+- BarSeries - Plot horizontal bars for ranking or comparison
+- LineSeries - Connect points to show trends over time
+- AreaSeries - Fill regions to show magnitude and trends
+- Configure ItemsSource, XBindingPath, YBindingPath
+- Apply common properties and styling
 
 #### Specialized Series
 📄 **Read:** [references/specialized-series.md](references/specialized-series.md)
-- **ScatterSeries** - XY plots for correlation analysis
-- **BubbleSeries** - Three-dimensional data with size representation
-- **CandleSeries** - Financial OHLC data with filled bodies
-- **OHLCSeries** - Open-High-Low-Close financial data
-- Financial data binding patterns
-- Bubble size configuration
+- ScatterSeries - Plot XY points for correlation analysis
+- BubbleSeries - Represent three-dimensional data with bubble size
+- CandleSeries - Plot financial OHLC data with filled bodies
+- OHLCSeries - Plot Open-High-Low-Close financial data
+- Bind financial data
+- Configure bubble size
 
 #### Stacked Series
 📄 **Read:** [references/stacked-series.md](references/stacked-series.md)
-- **Stacked series** - Column, Bar, Line, Area (show cumulative totals)
-- **Stacked100 series** - Percentage-based comparison (100% stacked)
-- Grouping multiple stacked series
-- Data requirements and coordination
-- Use cases for part-to-whole analysis
+- Stacked series - Stack Column, Bar, Line, Area to show cumulative totals
+- Stacked100 series - Compare percentages (100% stacked)
+- Group multiple stacked series
+- Prepare and coordinate data
+- Apply stacked series to part-to-whole analysis
 
 #### Fast Series (High Performance)
 📄 **Read:** [references/fast-series.md](references/fast-series.md)
-- **FastLineSeries** - Polyline rendering for large line datasets
-- **FastLineBitmapSeries** - WriteableBitmap rendering (millions of points)
-- **FastColumnBitmapSeries** - High-performance column rendering
-- **FastScatterBitmapSeries** - Large scatter plots
-- **FastStepLineBitmapSeries** - Step line charts with performance optimization
-- EnableAntiAliasing for bitmap-based series
-- When to use fast series vs standard series
-- Performance best practices
+- FastLineSeries - Render polylines for large line datasets
+- FastLineBitmapSeries - Render with WriteableBitmap (millions of points)
+- FastColumnBitmapSeries - Render columns with high performance
+- FastScatterBitmapSeries - Plot large scatter datasets
+- FastStepLineBitmapSeries - Draw step line charts with performance optimization
+- Set EnableAntiAliasing for bitmap-based series
+- Choose between fast series and standard series
+- Follow performance best practices
 
 ### Interactive Features
 
 #### Tooltip, Trackball, and Crosshair
 📄 **Read:** [references/tooltip-trackball-crosshair.md](references/tooltip-trackball-crosshair.md)
-- **Tooltips** - EnableTooltip, custom templates, styling
-- **Trackball** - Multi-series tracking with vertical line indicator
-- **Crosshair** - Precise reading with horizontal and vertical lines
-- Touch and mouse interaction patterns
-- Custom content and positioning
+- Tooltips - Set EnableTooltip, custom templates, styling
+- Trackball - Track multiple series with a vertical line indicator
+- Crosshair - Read precise values with horizontal and vertical lines
+- Support touch and mouse interaction
+- Customize content and positioning
 
 #### Selection
 📄 **Read:** [references/selection.md](references/selection.md)
-- EnableSegmentSelection and EnableSeriesSelection
-- Selection modes (Single, Multiple)
-- SelectedIndex property
-- SelectionBehavior configuration
-- Visual feedback customization
-- Selection events
+- Set EnableSegmentSelection and EnableSeriesSelection
+- Choose selection modes (Single, Multiple)
+- Use the SelectedIndex property
+- Configure SelectionBehavior
+- Customize visual feedback
+- Handle selection events
 
 #### Zooming and Panning
 📄 **Read:** [references/zooming-panning.md](references/zooming-panning.md)
-- EnableZooming property
-- ZoomMode (X, Y, XY)
-- EnablePanning for data exploration
-- Touch gestures (pinch-to-zoom)
-- Mouse wheel zooming
-- Programmatic zoom (ZoomPosition, ZoomFactor)
-- Reset zoom functionality and Zoom toolbar
+- Set the EnableZooming property
+- Set ZoomMode (X, Y, XY)
+- Enable panning for data exploration
+- Support touch gestures (pinch-to-zoom)
+- Zoom with the mouse wheel
+- Zoom programmatically (ZoomPosition, ZoomFactor)
+- Reset zoom and show the zoom toolbar
 
 ### Customization
 
 #### Data Labels
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
-- ShowDataLabels property
-- DataLabelSettings configuration
-- Label positioning (Inner, Outer, Auto)
-- Label templates and formatting
-- Style customization (fonts, colors)
-- Rotation and alignment
+- Set the ShowDataLabels property
+- Configure DataLabelSettings
+- Position labels (Inner, Outer, Auto)
+- Apply label templates and formatting
+- Customize style (fonts, colors)
+- Rotate and align labels
 
 #### Legend
 📄 **Read:** [references/legend.md](references/legend.md)
-- Enabling ChartLegend
-- Positioning and placement options
-- Legend template customization
-- Icon types and styles
-- Item clicking and toggling series visibility
-- Label customization
+- Enable ChartLegend
+- Set position and placement options
+- Customize the legend template
+- Choose icon types and styles
+- Toggle series visibility by clicking legend items
+- Customize labels
 
 #### Multiple Series Visualization
 📄 **Read:** [references/multiple-series.md](references/multiple-series.md)
-- Adding multiple series to Series collection
-- Comparing different datasets
-- Series visibility toggling
-- Color palettes for visual distinction
-- Legend coordination
-- Performance considerations
-- Mixed series types in one chart
+- Add multiple series to Series collection
+- Compare different datasets
+- Toggle series visibility
+- Apply color palettes for visual distinction
+- Coordinate the legend
+- Consider performance
+- Mix series types in one chart
 
 #### Appearance Customization
 📄 **Read:** [references/appearance-customization.md](references/appearance-customization.md)
-- Chart Header and Title configuration
-- ChartArea background and borders
-- PaletteBrushes for series colors
-- Series-level styling (Fill, Stroke, StrokeThickness)
-- PlotArea customization
-- Grid line styling and Theme integration
-- Responsive design patterns
+- Configure the chart Header and Title
+- Set ChartArea background and borders
+- Set series colors with PaletteBrushes
+- Style series (Fill, Stroke, StrokeThickness)
+- Customize the PlotArea
+- Style grid lines and integrate themes
+- Apply responsive design patterns
 
 ## Quick Start Example
 

@@ -16,6 +16,8 @@ This reference provides comprehensive guidance on printing and exporting Syncfus
 
 Print and export features allow users to save chart visualizations for reports, presentations, and offline analysis. Syncfusion 3D Charts support printing and exporting to multiple formats.
 
+**Supported `ExportType` values:** `SfChart3D.ExportAsync` supports `PNG`, `JPEG`, `SVG` and `PDF`. `XLSX` and `CSV` are not supported on `SfChart3D`; only `SfCircularChart3D.ExportAsync` also accepts them (data export).
+
 ## Print Chart
 
 Print charts using the `PrintAsync()` method of the `SfChart3D` component. The `PrintAsync()` method prints the entire chart with its current visual state including all configured properties like `Title`, `WallColor`, `EnableRotation`, `RotationAngle`, `TiltAngle`, and `Depth`.

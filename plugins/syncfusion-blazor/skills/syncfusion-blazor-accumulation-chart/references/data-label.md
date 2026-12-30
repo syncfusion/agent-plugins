@@ -179,7 +179,7 @@ Labels render within the boundaries of their corresponding chart segment.
     Visible="true" 
     Position="Syncfusion.Blazor.Charts.AccumulationLabelPosition.Inside"
     Name="Category">
-    <AccumulationDataLabelFont Color="White" Size="14px"/>
+    <AccumulationChartDataLabelFont Color="White" Size="14px"/>
 </AccumulationDataLabelSettings>
 ```
 
@@ -331,23 +331,57 @@ Connector lines visually link outside-positioned labels to their corresponding c
 ### Customization Options
 
 ```razor
+<!-- Length: distance from slice edge to label; Width: thickness in px; DashArray: 5px dash, 3px gap -->
 <AccumulationChartConnector
     Type="Syncfusion.Blazor.Charts.ConnectorType.Curve"
-    Length="50px"           <!-- Distance from slice edge to label -->
-    Width="2"               <!-- Line thickness in pixels -->
-    Color="#ff6384"         <!-- Custom color (overrides theme) -->
-    DashArray="5,3"/>       <!-- Dashed line pattern: 5px dash, 3px gap -->
+    Length="50px"
+    Width="2"
+    Color="#ff6384"
+    DashArray="5,3"/>
 ```
+
+### All Data Label Members
+
+`AccumulationDataLabelSettings` members not shown elsewhere, in one example:
+
+```razor
+<AccumulationChartSeries DataSource="@Data" XName="X" YName="Y">
+    <AccumulationDataLabelSettings Visible="true" Name="X" Format="{value}"
+                                   Position="Syncfusion.Blazor.Charts.AccumulationLabelPosition.Outside"
+                                   Angle="30" EnableRotation="true"
+                                   Fill="#1e3a8a" Rx="8" Ry="8"
+                                   MaxWidth="120"
+                                   TextOverflow="Syncfusion.Blazor.LabelOverflow.Ellipse"
+                                   TextWrap="Syncfusion.Blazor.TextWrap.Wrap"
+                                   ShowZero="false">
+        <AccumulationChartDataLabelBorder Color="#fbbf24" Width="1" />
+        <AccumulationChartDataLabelFont Color="#ffffff" Size="12px" />
+        <AccumulationChartConnector Type="Syncfusion.Blazor.Charts.ConnectorType.Line" Length="30px" />
+    </AccumulationDataLabelSettings>
+</AccumulationChartSeries>
+```
+
+| Member | Effect |
+|--------|--------|
+| `Angle` | Rotation angle in degrees, -360 to 360 (default `0`) |
+| `EnableRotation` | Rotates labels (default `false`) |
+| `Fill` | Label background color (default `transparent`) |
+| `Rx`, `Ry` | Horizontal/vertical corner radius in px (default `5`) |
+| `MaxWidth` | Maximum label width (default `double.NaN`) |
+| `TextOverflow` | `LabelOverflow` (`Ellipse` default, `Clip`) |
+| `TextWrap` | `TextWrap` (`Normal` default, `Wrap`, `AnyWhere`) |
+| `ShowZero` | Shows labels of zero points (default `true`) |
+| `Border`, `Font`, `ConnectorStyle` | `AccumulationChartDataLabelBorder`, `AccumulationChartDataLabelFont`, `AccumulationChartConnector` child components |
 
 **Property details:**
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | Type | ConnectorType | Line | Line or Curve |
-| Length | string | "4%" | Distance from slice to label (px or %) |
+| Length | string | empty | Distance from slice to label |
 | Width | double | 1 | Line thickness in pixels |
-| Color | string | (theme) | CSS color value |
-| DashArray | string | null | SVG dash pattern (e.g., "5,3") |
+| Color | string | empty | CSS color value |
+| DashArray | string | empty | SVG dash pattern (e.g., "5,3") |
 
 **Length guidelines:**
 - Use percentage (e.g., "5%") for responsive designs
@@ -473,7 +507,7 @@ new SalesData {
 }
 ```
 
-Note: Multi-line text requires `TextWrap="TextWrap.Wrap"` and appropriate `MaxWidth`.
+Note: Multi-line text requires `TextWrap="Syncfusion.Blazor.TextWrap.Wrap"` and appropriate `MaxWidth`.
 
 ## Formatting
 
@@ -574,12 +608,7 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
     <Template>
         @{
             var data = context as AccumulationChartDataPointInfo;
-            <!-- data.X: Category/Label value -->
-            <!-- data.Y: Numeric value -->
-            <!-- data.Percentage: Slice percentage -->
-            <!-- data.Text: Default label text -->
-            <!-- data.PointIndex: Index in series -->
-            <!-- data.SeriesName: Series name -->
+            <!-- data.X, data.Y, data.Percentage, data.Label, data.Data (PointInfo) -->
         }
     </Template>
 </AccumulationDataLabelSettings>
@@ -589,12 +618,11 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
 
 | Property | Type | Description | Example Value |
 |----------|------|-------------|---------------|
-| X | object | X-axis value (category) | "Electronics" |
-| Y | double | Y-axis value (numeric) | 45000 |
+| X | object | X value (category) | "Electronics" |
+| Y | object | Y value (numeric) | 45000 |
 | Percentage | double | Slice percentage | 32.5 |
-| Text | string | Default label text | "Electronics" |
-| PointIndex | int | Point index in series | 0 |
-| SeriesName | string | Series name | "Sales 2024" |
+| Label | string | Label text | "Electronics" |
+| Data | `PointInfo` | Raw point info (`PointIndex`, `PointText`, `PointX`, ...) | – |
 
 ### Creating Custom Templates
 
@@ -610,7 +638,7 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
                 border-radius: 5px; 
                 color: white;
                 font-weight: bold;">
-        @data.X: @data.Y.ToString("N0")
+        @data.X: @Convert.ToDouble(data.Y).ToString("N0")
     </div>
 </Template>
 ```
@@ -630,7 +658,7 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
         </tr>
         <tr>
             <td style="font-size: 18px; color: #27ae60; padding: 3px;">
-                @data.Y.ToString("C0")
+                @Convert.ToDouble(data.Y).ToString("C0")
             </td>
         </tr>
         <tr>
@@ -650,8 +678,9 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
 <Template>
     @{
         var data = context as AccumulationChartDataPointInfo;
-        var bgColor = data.Y > 50000 ? "#27ae60" : "#e74c3c";
-        var icon = data.Y > 50000 ? "▲" : "▼";
+        var y = Convert.ToDouble(data.Y);
+        var bgColor = y > 50000 ? "#27ae60" : "#e74c3c";
+        var icon = y > 50000 ? "▲" : "▼";
     }
     <div style="background: @bgColor; 
                 padding: 10px; 
@@ -660,7 +689,7 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
                 box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
         <div style="font-size: 20px;">@icon</div>
         <div style="font-weight: bold;">@data.X</div>
-        <div style="font-size: 18px;">@data.Y.ToString("C0")</div>
+        <div style="font-size: 18px;">@Convert.ToDouble(data.Y).ToString("C0")</div>
         <div style="font-size: 12px; opacity: 0.9;">@data.Percentage.ToString("F1")%</div>
     </div>
 </Template>
@@ -680,7 +709,7 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
         <img src="@imagePath" style="width: 24px; height: 24px;" />
         <div>
             <div style="font-weight: bold;">@data.X</div>
-            <div style="color: #666;">@data.Y.ToString("N0") units</div>
+            <div style="color: #666;">@Convert.ToDouble(data.Y).ToString("N0") units</div>
         </div>
     </div>
 </Template>
@@ -711,7 +740,7 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
 <!-- Verify visibility -->
 <AccumulationDataLabelSettings Visible="true">
     <!-- Check color contrast -->
-    <AccumulationDataLabelFont Color="Black" Size="14px"/>
+    <AccumulationChartDataLabelFont Color="Black" Size="14px"/>
 </AccumulationDataLabelSettings>
 
 <!-- Ensure chart size -->
@@ -740,7 +769,7 @@ Access data point information via the `AccumulationChartDataPointInfo` context:
 ```razor
 <!-- Enable text wrapping -->
 <AccumulationDataLabelSettings 
-    TextWrap="Syncfusion.Blazor.Charts.TextWrap.Wrap" 
+    TextWrap="Syncfusion.Blazor.TextWrap.Wrap" 
     MaxWidth="120"/>
 
 <!-- Abbreviate text in data source -->

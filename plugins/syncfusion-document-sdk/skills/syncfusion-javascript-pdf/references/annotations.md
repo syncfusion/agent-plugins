@@ -4,15 +4,33 @@
 
 1. [Overview](#overview)
 2. [Annotation Types](#annotation-types)
-3. [Cloud Border Styles](#cloud-border-styles)
-4. [Adding Annotations](#adding-annotations)
-5. [Modifying Annotations](#modifying-annotations)
-6. [Removing Annotations](#removing-annotations)
-7. [Flattening Annotations](#flattening-annotations)
-8. [Import and Export](#import-and-export)
-9. [Best Practices](#best-practices)
-10. [Common Gotchas](#common-gotchas)
-11. [Related References](#related-references)
+   - [Popup Annotation](#popup-annotation)
+   - [Free Text Annotation](#free-text-annotation)
+   - [Line Annotation](#line-annotation)
+   - [Shape Annotations](#shape-annotations)
+   - [Rubber Stamp Annotation](#rubber-stamp-annotation)
+   - [Ink Annotation](#ink-annotation)
+   - [Text Markup Annotations](#text-markup-annotations)
+   - [File Attachment Annotation](#file-attachment-annotation)
+   - [URI Annotation](#uri-annotation)
+   - [Document Link Annotation](#document-link-annotation)
+   - [File Link Annotation](#file-link-annotation)
+   - [Multimedia and Other Annotation Types](#multimedia-and-other-annotation-types)
+   - [Watermark Annotation](#watermark-annotation)
+   - [Redaction Annotation](#redaction-annotation)
+3. [Custom Appearance in Stamp Annotation](#custom-appearance-in-stamp-annotation)
+4. [Measurement Annotations](#measurement-annotations)
+   - [Adding Measurement Annotations](#adding-measurement-annotations)
+   - [Modifying Measurement Annotations](#modifying-measurement-annotations)
+5. [Cloud Border Styles](#cloud-border-styles)
+6. [Adding Annotations](#adding-annotations)
+7. [Modifying Annotations](#modifying-annotations)
+8. [Removing Annotations](#removing-annotations)
+9. [Flattening Annotations](#flattening-annotations)
+10. [Import and Export](#import-and-export)
+11. [Best Practices](#best-practices)
+12. [Common Gotchas](#common-gotchas)
+13. [Related References](#related-references)
 
 ## Overview
 
@@ -183,6 +201,373 @@ let annotation: PdfTextMarkupAnnotation = new PdfTextMarkupAnnotation('Water Mar
     textMarkUpColor: { r: 0, g: 128, b: 255}
 });
 page.annotations.add(annotation);
+document.save('output.pdf');
+document.destroy();
+```
+
+### File Attachment Annotation
+
+Embed external files within a PDF document using `PdfAttachmentAnnotation`:
+
+```typescript
+import {
+  PdfDocument,
+  PdfPage,
+  PdfAttachmentAnnotation,
+  PdfAttachment,
+  PdfAttachmentIcon,
+  PdfAnnotationBorder,
+  PdfBorderStyle
+} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+
+let attachment: PdfAttachmentAnnotation = new PdfAttachmentAnnotation(
+  { x: 300, y: 200, width: 30, height: 30 },
+  new PdfAttachment(imageData, 'Nature.jpg'), // imageData: Uint8Array or Base64 string
+  {
+    text: 'Attachment',
+    icon: PdfAttachmentIcon.pushPin,
+    color: { r: 255, g: 0, b: 0 },
+    opacity: 1,
+    border: new PdfAnnotationBorder({ width: 1, hRadius: 0, vRadius: 0, style: PdfBorderStyle.solid })
+  }
+);
+page.annotations.add(attachment);
+
+document.save('output.pdf');
+document.destroy();
+```
+
+#### Document attachments and launch actions
+
+Files can also be embedded at document level with `PdfAttachment` and `document.attachments` (works for new and existing documents). Set `mimeType` and `description` as needed.
+
+```typescript
+import { PdfDocument, PdfPage, PdfAttachment, PdfButtonField, PdfJavaScriptAction } from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+let fileName: string = 'input.txt';
+let attachment: PdfAttachment = new PdfAttachment(attachmentData, fileName);
+attachment.mimeType = 'text/plain';
+attachment.description = 'Input text file';
+document.attachments.add(attachment);
+// Button that opens the embedded file; the name must match the attachment file name exactly
+let button: PdfButtonField = new PdfButtonField(page, 'OpenAttachment', { x: 20, y: 20, width: 140, height: 30 });
+button.text = 'Open attachment';
+button.actions.mouseUp = new PdfJavaScriptAction('this.exportDataObject({ cName: "' + fileName + '", nLaunch: 2 });');
+document.form.add(button);
+document.save('Output.pdf');
+document.destroy();
+```
+
+### URI Annotation
+
+Create clickable links to external web addresses or online resources using `PdfUriAnnotation`:
+
+```typescript
+import { PdfDocument, PdfPage, PdfUriAnnotation } from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+
+let uriAnnotation: PdfUriAnnotation = new PdfUriAnnotation(
+  { x: 100, y: 150, width: 200, height: 100 },
+  'https://www.syncfusion.com'
+);
+page.annotations.add(uriAnnotation);
+
+document.save('output.pdf');
+document.destroy();
+```
+
+### Document Link Annotation
+
+Create internal navigation links that jump to a specific page and destination using `PdfDocumentLinkAnnotation`:
+
+```typescript
+import {
+  PdfDocument,
+  PdfPage,
+  PdfDocumentLinkAnnotation,
+  PdfDestination,
+  PdfDestinationMode,
+  PdfAnnotationBorder,
+  PdfBorderStyle
+} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+
+let linkAnnotation: PdfDocumentLinkAnnotation = new PdfDocumentLinkAnnotation(
+  { x: 80, y: 100, width: 120, height: 18 },
+  new PdfDestination(page, { x: 0, y: 0 }, { mode: PdfDestinationMode.fitToPage }),
+  {
+    color: { r: 0, g: 128, b: 0 },
+    opacity: 1,
+    border: new PdfAnnotationBorder({ width: 1, hRadius: 0, vRadius: 0, style: PdfBorderStyle.solid })
+  }
+);
+page.annotations.add(linkAnnotation);
+
+document.save('output.pdf');
+document.destroy();
+```
+
+### Watermark Annotation
+
+Add visible watermark overlays to a PDF page using `PdfWatermarkAnnotation`:
+
+```typescript
+import { PdfDocument, PdfPage, PdfWatermarkAnnotation } from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+
+let watermarkAnnotation: PdfWatermarkAnnotation = new PdfWatermarkAnnotation(
+  'Water Mark',
+  { x: 50, y: 100, width: 100, height: 50 }
+);
+watermarkAnnotation.color = { r: 0, g: 0, b: 0 };
+page.annotations.add(watermarkAnnotation);
+
+document.save('output.pdf');
+document.destroy();
+```
+
+### Redaction Annotation
+
+Mark sensitive areas of a PDF for permanent removal using `PdfRedactionAnnotation`:
+
+```typescript
+import {
+  PdfDocument,
+  PdfPage,
+  PdfRedactionAnnotation,
+  PdfFontFamily,
+  PdfFontStyle
+} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+
+let redactionAnnotation: PdfRedactionAnnotation = new PdfRedactionAnnotation(
+  { x: 100, y: 100, width: 100, height: 100 },
+  {
+    borderColor: { r: 255, g: 0, b: 0 },
+    repeatText: true,
+    overlayText: 'CONFIDENTIAL',
+    font: document.embedFont(PdfFontFamily.helvetica, 10, PdfFontStyle.regular),
+    textColor: { r: 0, g: 0, b: 0 }
+  }
+);
+page.annotations.add(redactionAnnotation);
+
+document.save('output.pdf');
+document.destroy();
+```
+
+### File Link Annotation
+
+Link to an external file with `PdfFileLinkAnnotation`; the `action` option takes a JavaScript string.
+
+```typescript
+import { PdfDocument, PdfPage, PdfFileLinkAnnotation } from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+let fileLink: PdfFileLinkAnnotation = new PdfFileLinkAnnotation(
+  { x: 100, y: 150, width: 120, height: 18 },
+  'logo.png',
+  {
+    text: 'Open attachment',
+    author: 'Syncfusion',
+    subject: 'File Link Annotation',
+    color: { r: 0, g: 0, b: 255 },
+    action: "app.alert('Launching file')"
+  }
+);
+page.annotations.add(fileLink);
+document.save('output.pdf');
+document.destroy();
+```
+
+### Multimedia and Other Annotation Types
+
+All of these are added with `page.annotations.add(annotation)`. Media data is a `Uint8Array`.
+
+```typescript
+import { PdfDocument, PdfPage, Pdf3DAnnotation, Pdf3DAnnotationType, Pdf3DActivationMode, Pdf3DProjectionType, PdfSoundAnnotation, PdfSoundIcon, PdfRichMediaAnnotation, PdfRichMediaContentType, PdfRichMediaActivationMode, PdfRichMediaPresentationStyle, PdfMovieAnnotation, PdfMoviePlayMode, PdfScreenAnnotation, PdfScreenAnnotationHighlightMode, PdfScreenAnnotationTrigger, PdfTrapNetAnnotation, PdfProjectionAnnotation, PdfPrinterMarkAnnotation, PdfPrinterMarkType } from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+
+// 3D annotation from U3D model bytes
+page.annotations.add(new Pdf3DAnnotation(
+  { x: 50, y: 50, width: 300, height: 250 },
+  {
+    data: modelBytes,
+    type: Pdf3DAnnotationType.U3D,
+    views: [{ name: 'Front', projection: Pdf3DProjectionType.Perspective }],
+    defaultView: 0,
+    activation: { mode: Pdf3DActivationMode.PageOpen, showToolbar: true }
+  }
+));
+
+// Sound annotation from WAV bytes
+page.annotations.add(new PdfSoundAnnotation(
+  { x: 50, y: 320, width: 24, height: 24 },
+  { data: wavBytes, fileName: 'sound.wav', icon: PdfSoundIcon.Speaker }
+));
+
+// Rich media annotation from video bytes
+page.annotations.add(new PdfRichMediaAnnotation(
+  { x: 50, y: 360, width: 320, height: 240 },
+  videoBytes,
+  {
+    fileName: 'video.mp4',
+    mimeType: 'video/mp4',
+    contentType: PdfRichMediaContentType.Video,
+    activationMode: PdfRichMediaActivationMode.PageVisible,
+    presentationStyle: PdfRichMediaPresentationStyle.Embedded
+  }
+));
+
+// Movie annotation
+page.annotations.add(new PdfMovieAnnotation(
+  { x: 50, y: 50, width: 320, height: 240 },
+  movieBytes,
+  { fileName: 'movie.mp4', mimeType: 'video/mp4', showControls: true, playMode: PdfMoviePlayMode.Once, volume: 0.5 }
+));
+
+// Screen annotation
+page.annotations.add(new PdfScreenAnnotation(
+  { x: 50, y: 50, width: 320, height: 240 },
+  mediaBytes,
+  {
+    fileName: 'video.mp4',
+    mimeType: 'video/mp4',
+    highlightMode: PdfScreenAnnotationHighlightMode.Invert,
+    activationTrigger: PdfScreenAnnotationTrigger.MouseUp,
+    deactivationTrigger: PdfScreenAnnotationTrigger.MouseExit
+  }
+));
+
+// Trap network annotation covering the page
+let trap: PdfTrapNetAnnotation = new PdfTrapNetAnnotation({ x: 0, y: 0, width: page.size.width, height: page.size.height });
+trap.lastModified = 'D:20240101120000Z'; // PDF date string
+page.annotations.add(trap);
+
+// Projection annotation
+let projection: PdfProjectionAnnotation = new PdfProjectionAnnotation({ x: 100, y: 100, width: 200, height: 100 });
+projection.author = 'Reviewer';
+projection.subject = 'Projection';
+page.annotations.add(projection);
+
+// Printer mark (crop marks)
+page.annotations.add(new PdfPrinterMarkAnnotation(
+  { x: 0, y: 0, width: page.size.width, height: page.size.height },
+  { type: PdfPrinterMarkType.Crop, color: { r: 0, g: 0, b: 0 }, lineLength: 18, lineWidth: 0.5 }
+));
+
+document.save('output.pdf');
+document.destroy();
+```
+
+## Custom Appearance in Stamp Annotation
+
+Embed a custom raster image or vector graphic into the normal appearance template of a rubber stamp using `PdfRubberStampAnnotation`:
+
+```typescript
+import {
+  PdfDocument,
+  PdfPage,
+  PdfRubberStampAnnotation,
+  PdfImage,
+  PdfBitmap
+} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument(data);
+let page: PdfPage = document.getPage(0) as PdfPage;
+
+// Create image from byte array
+let image: PdfImage = new PdfBitmap(imageBytes);
+
+// Create rubber stamp annotation
+let stamp: PdfRubberStampAnnotation = new PdfRubberStampAnnotation({ x: 50, y: 100, width: 100, height: 50 });
+
+// Draw custom image into normal appearance template
+stamp.appearance.normal.graphics.drawImage(image, { x: 0, y: 0, width: 100, height: 50 });
+page.annotations.add(stamp);
+
+document.save('output.pdf');
+document.destroy();
+```
+
+## Measurement Annotations
+
+Measurement annotations display real-world dimensions for distances (Line), circular dimensions/radius (Circle), areas (Square), and angular measurements (Angle) directly on a PDF page.
+
+### Adding Measurement Annotations
+
+Add a line measurement annotation using `PdfLineAnnotation` configured with `measurementUnit` and `PdfAnnotationCaption`:
+
+```typescript
+import {
+  PdfDocument,
+  PdfPage,
+  PdfLineAnnotation,
+  PdfAnnotationLineEndingStyle,
+  PdfLineEndingStyle,
+  PdfAnnotationCaption,
+  PdfLineCaptionType,
+  PdfMeasurementUnit
+} from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument();
+let page: PdfPage = document.addPage();
+
+let lineAnnotation: PdfLineAnnotation = new PdfLineAnnotation(
+  { x: 80, y: 420 },
+  { x: 150, y: 420 },
+  {
+    text: 'Line Measurement',
+    author: 'Syncfusion',
+    color: { r: 255, g: 0, b: 0 },
+    innerColor: { r: 255, g: 255, b: 0 },
+    lineEndingStyle: new PdfAnnotationLineEndingStyle({
+      begin: PdfLineEndingStyle.circle,
+      end: PdfLineEndingStyle.diamond
+    }),
+    opacity: 0.5,
+    measurementUnit: PdfMeasurementUnit.centimeter
+  }
+);
+
+// Assign line caption type
+lineAnnotation.caption = new PdfAnnotationCaption({ cap: true, type: PdfLineCaptionType.inline });
+page.annotations.add(lineAnnotation);
+
+document.save('output.pdf');
+document.destroy();
+```
+
+### Modifying Measurement Annotations
+
+Modify existing measurement annotations by updating `unit` and setting `measure = true`:
+
+```typescript
+import { PdfDocument, PdfPage, PdfLineAnnotation, PdfMeasurementUnit } from '@syncfusion/ej2-pdf';
+
+let document: PdfDocument = new PdfDocument(data);
+let page: PdfPage = document.getPage(0);
+
+let annotation: PdfLineAnnotation = page.annotations.at(0) as PdfLineAnnotation;
+annotation.unit = PdfMeasurementUnit.centimeter;
+annotation.measure = true;
+
 document.save('output.pdf');
 document.destroy();
 ```

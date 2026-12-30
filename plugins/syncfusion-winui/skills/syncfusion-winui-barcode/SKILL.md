@@ -3,7 +3,7 @@ name: syncfusion-winui-barcode
 description: Implement Syncfusion WinUI Barcode (SfBarcode) control to generate and display machine-readable barcodes in desktop applications. Use this when working with barcodes, QR codes, or product labeling systems. This skill covers symbology types (DataMatrix, Code39, Code128, Codabar, UPC), barcode customization, text alignment, rotation, and visual encoding for WinUI applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Barcodes (SfBarcode)
@@ -53,12 +53,12 @@ Use this when you need to:
 - Understand the minimal code required (Value + Symbology)
 
 **Topics Covered:**
-- Creating WinUI 3 desktop application
-- NuGet package installation
-- Namespace configuration in XAML and C#
-- Basic SfBarcode declaration
-- Setting symbology (CodabarBarcode example)
-- Initial working example
+- Create WinUI 3 desktop application
+- Install the NuGet package
+- Configure namespaces in XAML and C#
+- Declare a basic SfBarcode
+- Set symbology (CodabarBarcode example)
+- Follow the initial working example
 
 ### Symbology Types
 📄 **Read:** [references/symbology-types.md](references/symbology-types.md)
@@ -71,10 +71,10 @@ Use this when you need to:
 - Encode different data types (numeric-only, alphanumeric, full ASCII, binary)
 
 **Covered Symbologies:**
-- **1D Barcodes:** Codabar, Code11, Code32, Code39, Code39Extended, Code93, Code93Extended, Code128A/B/C, UPC, GS1Code128
-- **2D Barcodes:** QRBarcode, DataMatrixBarcode, Pdf417Barcode
-- Character set tables for each type
-- Industry-specific use cases
+- 1D Barcodes: Choose Codabar, Code11, Code32, Code39, Code39Extended, Code93, Code93Extended, Code128A/B/C, UPC, GS1Code128
+- 2D Barcodes: Choose QRBarcode, DataMatrixBarcode, Pdf417Barcode
+- Check character set tables for each type
+- Review industry-specific use cases
 
 ### Text Customization
 📄 **Read:** [references/text-customization.md](references/text-customization.md)
@@ -87,11 +87,11 @@ Use this when you need to:
 - Control text visibility with ShowValue property
 
 **Customization Options:**
-- Value property (encoded text)
-- ShowValue (display toggle)
-- TextSpacing (gap between bars and text)
-- HorizontalTextAlignment
-- VerticalTextAlignment
+- Set the Value property (encoded text)
+- Set ShowValue (display toggle)
+- Set TextSpacing (gap between bars and text)
+- Set HorizontalTextAlignment
+- Set VerticalTextAlignment
 
 ### Visual Customization
 📄 **Read:** [references/visual-customization.md](references/visual-customization.md)
@@ -104,11 +104,11 @@ Use this when you need to:
 - Ensure scanner readability with proper contrast
 
 **Customization Features:**
-- Background and Foreground colors
-- Module width for 1D barcodes
-- AutoModule for 2D barcodes
-- RotationAngle with BarcodeRotation enum
-- Scanner contrast considerations
+- Set Background and Foreground colors
+- Set module width for 1D barcodes
+- Enable AutoModule for 2D barcodes
+- Set RotationAngle with the BarcodeRotation enum
+- Consider scanner contrast
 
 ### Symbology-Specific Settings
 📄 **Read:** [references/symbology-settings.md](references/symbology-settings.md)
@@ -122,9 +122,9 @@ Use this when you need to:
 - Add start/stop symbols for barcode readers
 
 **Configuration Options:**
-- **1D Settings:** EnableCheckSum, ShowCheckSum, EncodeStartStopSymbols
-- **DataMatrix:** Encoding (ASCII/ASCIINumeric/Auto/Base256), MatrixSize (30+ size options)
-- **QR Code:** QRVersion (1-40 or Auto), ErrorCorrectionLevel (Low/Medium/Quartile/High), InputMode (Numeric/AlphaNumeric/Binary)
+- **1D Settings:** Set EnableCheckSum, ShowCheckSum, EncodeStartStopSymbols
+- **DataMatrix:** Set Encoding (ASCII/ASCIINumeric/Auto/Base256), MatrixSize (30+ size options)
+- **QR Code:** Set QRVersion (1-40 or Auto), ErrorCorrectionLevel (Low/Medium/Quartile/High), InputMode (Numeric/AlphaNumeric/Binary)
 
 ## Quick Start
 

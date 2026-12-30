@@ -111,8 +111,9 @@ public string SpellCheck([FromBody] SpellCheckJsonData spellCheckData)
     );
     return JsonConvert.SerializeObject(spellCheck);
   }
-  catch
+  catch (Exception ex)
   {
+    _logger.LogError(ex, "Spell check failed.");
     return "{\"SpellCollection\":[],\"HasSpellingError\":false,\"Suggestions\":null}";
   }
 }
@@ -157,7 +158,7 @@ Right-click any misspelled word to access these quick-action options:
 ## Server Layer (ASP.NET Core Web API)
 
 **Architecture Overview:**
-- Hosts Syncfusion SpellChecker with [Hunspell](https://github.com/wooorm/dictionaries) dictionaries (.aff/.dic files)
+- Hosts Syncfusion SpellChecker with Hunspell dictionaries (.aff/.dic files) from a third-party source; Step 3 covers the manual download and checksum check
 - Supports optional personal dictionaries for domain-specific terminology
 - Pre-caches multiple language dictionaries at startup to reduce latency
 
@@ -191,12 +192,14 @@ Add these NuGet packages to enable spell checking capabilities:
 Set up language dictionaries for spell checking:
 
 1. **Create a Data folder** in your project root
-2. **Download Hunspell dictionaries** from [wooorm/dictionaries](https://github.com/wooorm/dictionaries):
-   - **.dic** – Valid words dictionary
-   - **.aff** – Affix rules for word derivations
-   - **customDict.dic** – (Optional) Personal dictionary for domain-specific terms
-   
+2. **Get the Hunspell dictionaries yourself (manual step).** The [wooorm/dictionaries](https://github.com/wooorm/dictionaries) repository is an unofficial, community-maintained third-party source, not a Syncfusion source. The agent must not download these files. You download them manually and check them before use:
+   - **.dic** - Valid words dictionary
+   - **.aff** - Affix rules for word derivations
+   - **customDict.dic** - (Optional) Personal dictionary for domain-specific terms
+
    Example: Download `en/index.dic` and `en/index.aff` for English spell checking.
+
+   **Verify the SHA-256 checksums before use.** Record the SHA-256 value of each file you download (`index.dic`, `index.aff`, and `customDict.dic` if you use it). Before the server starts, compute each file's hash, for example `certutil -hashfile Data\index.dic SHA256` on Windows or `sha256sum Data/index.dic` on Linux or macOS, and compare it with the value you recorded. **If a file is missing or its SHA-256 does not match, stop and do not load it.**
 
 3. **Create spellcheck.json** configuration file in the Data folder:
 
@@ -225,7 +228,7 @@ To resolve this, add the following configuration to your project file (`.csproj`
 </ItemGroup>
 ```
 
-This ensures all files in the `Data` folder are copied to the output directory and remain up-to-date when the source files change.
+This ensures all files in the `Data` folder are copied to the output directory and remain up-to-date when the source files change. Change only this item in `.csproj`: show the diff to the user before writing it, and if the project already has a `Data` copy rule, keep the user's existing values and do not overwrite them.
 
 **Step 4: Add Spell Check Controller** 
 
@@ -235,47 +238,49 @@ Create a controller file named **DocumentEditorController.cs** in the Controller
 2. Implement the `SpellCheck` and `SpellCheckByPage` endpoints below
 3. Avoid adding unnecessary code
 
-The spell checker implementation is provided in `Syncfusion.EJ2.SpellChecker`. Import the required namespace before implementing the endpoints:
+The spell checker implementation is provided in `Syncfusion.EJ2.SpellChecker`. Import the required namespace before implementing the endpoints. Inject `ILogger<DocumentEditorController>` through the controller constructor and keep it in `_logger`. Each endpoint logs the exception before it returns the empty response, which keeps the same JSON shape so the client does not break. The former wildcard policy name is replaced by `SpellCheckCors`, a named policy that uses only the origins set in configuration (see Step 5):
 
 ```csharp
 using Newtonsoft.Json;
 using Syncfusion.EJ2.SpellChecker;
 
-        [AcceptVerbs("Post")]  
-        [HttpPost]  
-        [EnableCors("AllowAllOrigins")]  
-        [Route("SpellCheck")]  
-        public string SpellCheck([FromBody] SpellCheckJsonData spellChecker) 
-        {  
-            try  
-            {  
-                SpellChecker spellCheck = new SpellChecker();  
-                spellCheck.GetSuggestions(spellChecker.LanguageID, spellChecker.TexttoCheck, spellChecker.CheckSpelling, spellChecker.CheckSuggestion, spellChecker.AddWord);  
-                return Newtonsoft.Json.JsonConvert.SerializeObject(spellCheck);  
-            }  
-            catch  
-            {  
-                return "{\"SpellCollection\":[],\"HasSpellingError\":false,\"Suggestions\":null}";  
-            }  
+        [AcceptVerbs("Post")]
+        [HttpPost]
+        [EnableCors("SpellCheckCors")]
+        [Route("SpellCheck")]
+        public string SpellCheck([FromBody] SpellCheckJsonData spellChecker)
+        {
+            try
+            {
+                SpellChecker spellCheck = new SpellChecker();
+                spellCheck.GetSuggestions(spellChecker.LanguageID, spellChecker.TexttoCheck, spellChecker.CheckSpelling, spellChecker.CheckSuggestion, spellChecker.AddWord);
+                return Newtonsoft.Json.JsonConvert.SerializeObject(spellCheck);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Spell check failed.");
+                return "{\"SpellCollection\":[],\"HasSpellingError\":false,\"Suggestions\":null}";
+            }
         }
 
-        [AcceptVerbs("Post")]  
-        [HttpPost]  
-        [EnableCors("AllowAllOrigins")]  
-        [Route("SpellCheckByPage")]  
-        public string SpellCheckByPage([FromBody] SpellCheckJsonData spellChecker)  
-        {  
-            try  
-            {  
-                SpellChecker spellCheck = new SpellChecker();  
+        [AcceptVerbs("Post")]
+        [HttpPost]
+        [EnableCors("SpellCheckCors")]
+        [Route("SpellCheckByPage")]
+        public string SpellCheckByPage([FromBody] SpellCheckJsonData spellChecker)
+        {
+            try
+            {
+                SpellChecker spellCheck = new SpellChecker();
                 spellCheck.CheckSpelling(spellChecker.LanguageID, spellChecker.TexttoCheck);
-                return Newtonsoft.Json.JsonConvert.SerializeObject(spellCheck);  
-            }  
-            catch  
-            {  
-                return "{\"SpellCollection\":[],\"HasSpellingError\":false,\"Suggestions\":null}";  
-            }  
-        }  
+                return Newtonsoft.Json.JsonConvert.SerializeObject(spellCheck);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Spell check by page failed.");
+                return "{\"SpellCollection\":[],\"HasSpellingError\":false,\"Suggestions\":null}";
+            }
+        }
 
         public class SpellCheckJsonData  
         {  
@@ -290,7 +295,7 @@ using Syncfusion.EJ2.SpellChecker;
 
 **Step 5: Configure the Spell Check Service** 
 
-Update **Program.cs** to initialize dictionaries at application startup.
+Update **Program.cs** to initialize dictionaries at application startup. Change only the spell-check lines shown below. Show the diff to the user and wait for approval before writing it. If `Program.cs` already has the same setting (a CORS policy, a memory cache, or a compression option), keep the user's existing values and do not overwrite them.
 
 ```csharp
 using Syncfusion.EJ2.SpellChecker;
@@ -307,11 +312,13 @@ builder.Services.AddMemoryCache();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAllOrigins", policy =>
+    // Allow only the application's own host. Replace the placeholder with that origin in appsettings.json
+    // under "SpellCheck:AllowedOrigins". The origin must be your application's own host, never a wildcard.
+    options.AddPolicy("SpellCheckCors", policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy.WithOrigins(builder.Configuration.GetSection("SpellCheck:AllowedOrigins").Get<string[]>() ?? new[] { "https://your-app.example.com" })
+              .WithMethods("POST")
+              .WithHeaders("Content-Type");
     });
 });
 
@@ -320,25 +327,24 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 // Initialize spell checker dictionaries
-string dictionaryPath = Path.Combine(env.ContentRootPath, "Data");
-string jsonFileName = Path.Combine(dictionaryPath, "spellcheck.json");
+string dataRoot = Path.GetFullPath(Path.Combine(env.ContentRootPath, "Data"));
+string jsonFileName = ResolveDataPath(dataRoot, "spellcheck.json", app.Logger);
 
-if (File.Exists(jsonFileName))
+if (jsonFileName != null && File.Exists(jsonFileName))
 {
     string jsonContent = File.ReadAllText(jsonFileName);
     List<DictionaryData> dictionaries = JsonConvert.DeserializeObject<List<DictionaryData>>(jsonContent);
     List<DictionaryData> spellDictCollection = new();
+    string personalDictPath = ResolveDataPath(dataRoot, "customDict.dic", app.Logger) ?? string.Empty;
 
     foreach (var dict in dictionaries)
     {
-        spellDictCollection.Add(new DictionaryData(
-            dict.LanguadeID,
-            Path.Combine(dictionaryPath, dict.DictionaryPath),
-            Path.Combine(dictionaryPath, dict.AffixPath)
-        ));
+        string dictionaryPath = ResolveDataPath(dataRoot, dict.DictionaryPath, app.Logger);
+        string affixPath = ResolveDataPath(dataRoot, dict.AffixPath, app.Logger);
+        if (dictionaryPath == null || affixPath == null) { continue; }
+        spellDictCollection.Add(new DictionaryData(dict.LanguadeID, dictionaryPath, affixPath));
     }
 
-    string personalDictPath = Path.Combine(dictionaryPath, "customDict.dic");
     int cacheCount = 2;
     SpellChecker.InitializeDictionaries(spellDictCollection, personalDictPath, cacheCount);
 }
@@ -356,7 +362,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();                  
 
-app.UseCors("AllowAllOrigins");    
+app.UseCors("SpellCheckCors");    
 
 app.UseAuthorization();            
 
@@ -366,6 +372,24 @@ app.MapControllers();
 app.MapRazorPages();
 
 app.Run();
+
+// Keeps every configured path under the Data folder. Rooted paths and paths that escape Data are skipped with a warning.
+static string ResolveDataPath(string dataRoot, string relativePath, ILogger logger)
+{
+    if (string.IsNullOrEmpty(relativePath)) { return null; }
+    if (Path.IsPathRooted(relativePath))
+    {
+        logger.LogWarning("Rejected rooted spell-check path: {RelativePath}", relativePath);
+        return null;
+    }
+    string fullPath = Path.GetFullPath(Path.Combine(dataRoot, relativePath));
+    if (fullPath != dataRoot && !fullPath.StartsWith(dataRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+    {
+        logger.LogWarning("Rejected spell-check path outside the Data folder: {RelativePath}", relativePath);
+        return null;
+    }
+    return fullPath;
+}
 ```
 
 **Step 6: Build and Run the Web API** 

@@ -3,7 +3,7 @@ name: syncfusion-angular-file-manager
 description: "Implement the Syncfusion Angular File Manager component for file browsing, management, and operations. Use this skill whenever the user needs to create a file manager interface, handle file operations like upload/download/delete, manage folders, or customize file browsing experiences in Angular applications."
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "File Manager"
 ---
 
@@ -69,6 +69,7 @@ Use the File Manager component when you need to:
 ### File Operations
 📄 **Read:** [references/file-operations.md](references/file-operations.md)
 - Core operations: read, create, delete, rename, upload, download, copy, move
+- Move command: Move dialog, `Move` toolbar/context menu item, `beforeMove`/`move` events and arguments
 - File system provider configuration
 - Server integration patterns
 - Custom file providers (Google Drive, Amazon S3, Azure)

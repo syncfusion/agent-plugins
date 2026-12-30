@@ -3,7 +3,7 @@ name: syncfusion-javascript-dropdowns
 description: Comprehensive guide for implementing Syncfusion TypeScript dropdown components including AutoComplete, ComboBox, Mention, Dropdownlist, Multiselect, ListBox, and MultiColumn ComboBox. Use this when building selection interfaces, data binding, filtering, cascading dropdowns, dual list transfer, custom templates, and accessible dropdown experiences.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Dropdowns"
   components: "AutoComplete, ComboBox, DropDownList, MultiSelect, ListBox, Mention, MultiColumnComboBox"
 ---
@@ -287,6 +287,7 @@ The Syncfusion TypeScript MultiSelect component is a feature-rich dropdown that 
 - Value templates for display area
 - Group templates for grouped items
 - Header and footer templates
+- Summary tag template for compact display of bulk selections (`summaryTagTemplate` + `summaryTagCount`, CheckBox mode only)
 - CSS customization and styling
 
 #### Performance: Virtual Scrolling
@@ -455,6 +456,8 @@ multiSelect.appendTo('#select');
 | `valueTemplate` | `string \| Function` | `null` | Custom HTML for selected display |
 | `placeholder` | `string` | `null` | Input placeholder text |
 | `showSelectAll` | `boolean` | `false` | Show Select All option in CheckBox mode |
+| `summaryTagCount` | `number` | `0` | Threshold above which `summaryTagTemplate` replaces individual chips (CheckBox mode only) |
+| `summaryTagTemplate` | `string` | `'${selectedCount} items selected'` | Custom summary template for bulk selection (CheckBox mode only) |
 | `enableGroupCheckBox` | `boolean` | `false` | Enable group header checkboxes in CheckBox mode |
 | `maximumSelectionLength` | `number` | `1000` | Limit number of selectable items |
 | `allowCustomValue` | `boolean` | `false` | Allow entering values not in the list |
@@ -1115,6 +1118,7 @@ The Syncfusion TypeScript ListBox component renders a scrollable list of items f
 - Custom item rendering with `itemTemplate`
 - Enable/disable individual items with `enableItems()` or `fields.disabled`
 - Full programmatic API: `addItems`, `removeItems`, `selectItems`, `moveTo`, `moveAllTo`, `getDataList`
+- Virtualization for large datasets with `ListBox.Inject(VirtualScroll)` + `enableVirtualization: true` + a fixed `height`
 
 ---
 
@@ -1157,6 +1161,13 @@ The Syncfusion TypeScript ListBox component renders a scrollable list of items f
 - Drag-and-drop within a single list and between two lists using `scope`
 - Enable/disable items with `enableItems()` or `fields.disabled`
 - Fixed height with scroll
+
+#### Virtualization
+📄 **Read:** [references/listbox-virtualization.md](references/listbox-virtualization.md)
+- `enableVirtualization: true` with a fixed `height` for large datasets
+- Module injection with `ListBox.Inject(VirtualScroll)` before instantiation
+- Virtualization with checkbox selection and filtering
+- Programmatic add/remove/select with virtualization on
 
 #### Dual ListBox (Transfer List)
 📄 **Read:** [references/listbox-dual-list-box.md](references/listbox-dual-list-box.md)

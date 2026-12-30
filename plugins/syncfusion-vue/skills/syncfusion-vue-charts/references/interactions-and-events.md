@@ -202,6 +202,8 @@ Link multiple charts so they zoom/pan together.
 
 ### Two Synchronized Charts
 
+> The first series below uses `emptyPointSettings: { mode: 'Drop' }`. For empty point behaviour (`mode`, `xValueMode`, `xValueText`, category removal) see [empty-points.md](empty-points.md).
+
 ```vue
 <template>
   <div class="control-section">
@@ -212,7 +214,7 @@ Link multiple charts so they zoom/pan together.
           :titleStyle='titleStyle' :zoomComplete='zoomComplete' ref="chart1">
           <e-series-collection>
             <e-series :dataSource='seriesData' type='Line' xName='USD' yName='EUR' width=2
-              :emptyPointSetting='emptyPointSettings'> </e-series>
+              :emptyPointSettings='emptyPointSettings'> </e-series>
           </e-series-collection>
         </ejs-chart>
       </div>

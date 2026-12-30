@@ -4,7 +4,7 @@ description: Comprehensive guide for implementing Syncfusion Angular Calendar co
 metadata:
   author: "Syncfusion Inc"
   category: "Calendars"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion Angular Calendars
@@ -457,6 +457,13 @@ The DatePicker combines a text input with a popup calendar picker. Users can typ
 - Navigating between calendar views
 - Month and year selection patterns
 - Use cases for different view configurations
+
+#### Search Navigation
+📄 **Read:** [references/datepicker-search-navigation.md](references/datepicker-search-navigation.md)
+- `[enableSearchNavigation]` to open the popup and navigate to a typed date
+- `[searchNavigationDelay]` debounce (0 to 5000 ms, default 200)
+- `(searchNavigating)` (cancellable) and `(searchNavigated)` events
+- Parsing rules, out-of-range boundaries, Enter, Escape and Down Arrow behaviour
 
 #### Masking and Editing
 📄 **Read:** [references/masking-and-editing.md](references/datepicker-masking-and-editing.md)
@@ -1311,6 +1318,13 @@ Read the following references based on your specific needs:
 - Timezone offset handling
 - Full screen mode for mobile devices
 - Clear button visibility and behavior
+
+#### Search Navigation
+📄 **Read:** [references/datetimepicker-search-navigation.md](references/datetimepicker-search-navigation.md)
+- `[enableSearchNavigation]` so typing a date and time moves the calendar to it
+- `[searchNavigationDelay]` debounce (0 to 5000 ms, default 200)
+- `(searchNavigating)` (cancellable) and `(searchNavigated)` events
+- Typed date and time rules, out-of-range boundaries, and keyboard behaviour
 
 #### Styling & Customization
 📄 **Read:** [references/styling-and-customization.md](references/datetimepicker-styling-and-customization.md)

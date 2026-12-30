@@ -3,7 +3,7 @@ name: syncfusion-javascript-accumulation-chart
 description: Implements Syncfusion JavaScript accumulation charts (Pie, Doughnut, Funnel, Pyramid) for proportional and percentage-based visualizations. Use when displaying categorical or proportional data. Covers legend and label configuration, interactivity, accessibility, and customization. Works with TypeScript (modules) and JavaScript (CDN/ES5).
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 
 ---
@@ -247,7 +247,7 @@ Use this reference for:
 - Label field mapping.
 - Value and percentage labels.
 - Connector lines.
-- Smart labels.
+- Smart labels, including smart placement of outside Pie and Doughnut labels (EJ2 36.1.1).
 - Text trimming and wrapping.
 - Label templates.
 - Overlap prevention.

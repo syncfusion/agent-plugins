@@ -3,7 +3,7 @@ name: syncfusion-blazor-docx-editor
 description: 'Use this skill when a user asks how to generate, integrate, or implement a Word‑like document editor in Blazor using Syncfusion. Trigger it for requests involving the Syncfusion Blazor Document Editor, Blazor‑based integration, document editing and formatting, comments and track changes, working with tables and images, managing headers and footers, applying document protection, and building end‑to‑end document workflows in Blazor applications.'
 metadata:
   author: Syncfusion Inc
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 
@@ -86,6 +86,7 @@ All code snippets and examples are in the `references/` folder. Each file contai
 | spell-check.md                       | Enable and configure spell checking                |
 | customize-toolbar.md                 | Customize and control toolbar items                |
 | find-and-replace.md                  | Find and replace text                              |
+| table-position.md                    | Get the position of the table containing the current selection |
 | paste-formatting.md                  | Preserve clipboard formatting with paste support   |
 ---
 

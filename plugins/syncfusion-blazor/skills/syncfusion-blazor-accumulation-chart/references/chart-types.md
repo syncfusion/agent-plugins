@@ -49,7 +49,7 @@ Syncfusion Blazor Accumulation Charts support four distinct chart types, each de
 | Chart Type | Best For | Key Features |
 |-----------|----------|--------------|
 | **Pie** | Proportional data, market share | Full circle, simple distribution |
-| **Doughnut** | Multiple series, center content | Inner radius, center label support |
+| **Doughnut** (Pie with `InnerRadius`) | Multiple series, center content | Set `InnerRadius` on a `Pie` series; there is no `Type="Doughnut"` value. Center label support |
 | **Funnel** | Stage-based processes, conversions | Narrowing segments, neck customization |
 | **Pyramid** | Hierarchical data, rankings | Triangle shape, linear or surface mode |
 
@@ -649,6 +649,34 @@ Same behavior as funnel gaps - creates separation between horizontal segments.
 Separates a segment horizontally from the pyramid.
 
 ---
+
+## Series Members in One Example
+
+```razor
+<SfAccumulationChart>
+    <AccumulationChartSeriesCollection>
+        <AccumulationChartSeries DataSource="@Data" XName="X" YName="Y" Name="Share"
+                                 Type="AccumulationType.Pie"
+                                 Radius="80%" InnerRadius="30%"
+                                 StartAngle="0" EndAngle="360"
+                                 BorderRadius="4" Opacity="0.9" Visible="true"
+                                 Explode="true" ExplodeIndex="1" ExplodeOffset="10%" ExplodeAll="false"
+                                 GroupTo="5" GroupMode="GroupMode.Point"
+                                 Palettes="@(new string[] { "#2563eb", "#16a34a", "#f59e0b" })"
+                                 PointColorMapping="Color"
+                                 EnableTooltip="true" TooltipMappingName="Label"
+                                 SelectionStyle="selected-slice"
+                                 LegendShape="LegendShape.Circle">
+            <AccumulationChartAnimation Enable="true" Duration="1000" Delay="0" />
+            <AccumulationChartSeriesBorder Color="#ffffff" Width="1" />
+            <AccumulationDataLabelSettings Visible="true" Name="X" />
+            <AccumulationChartEmptyPointSettings Mode="EmptyPointMode.Gap" Fill="#cccccc" />
+        </AccumulationChartSeries>
+    </AccumulationChartSeriesCollection>
+</SfAccumulationChart>
+```
+
+Funnel/pyramid-only members: `Width`, `Height`, `NeckWidth`, `NeckHeight`, `GapRatio`, `PyramidMode`. `Query` applies when `DataSource` is an `SfDataManager`. `LegendItemTemplate` is covered in [legend.md](legend.md). Defaults: [api-reference.md](api-reference.md).
 
 ## Choosing the Right Chart Type
 

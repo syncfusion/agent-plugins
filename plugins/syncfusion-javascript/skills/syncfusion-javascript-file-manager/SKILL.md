@@ -3,7 +3,7 @@ name: syncfusion-javascript-file-manager
 description: Build file management interfaces with Syncfusion JavaScript FileManager component. Use this when creating file browsers, implementing file operations, enabling upload/download functionality, customizing toolbars and context menus, configuring drag-and-drop, and implementing data binding for file systems. Covers virtualization, access control, localization, and enterprise-grade file operations.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "File Management"
 ---
 
@@ -116,7 +116,7 @@ Then create a basic HTML container:
 
 ### File Operations & API Integration
 📄 **Read:** [references/file-operations.md](references/file-operations.md)
-- **Topics:** Upload/download, CRUD operations, directory upload, search functionality
+- **Topics:** Upload/download, CRUD operations, Move command (Move dialog, `Move` toolbar/context menu item, `beforeMove`/`move` events), directory upload, search functionality
 
 📄 **Read:** [references/file-operations-detailed.md](references/file-operations-detailed.md)
 - **Topics:** Complete request/response parameters, all 11 operations, error codes, TypeScript types
@@ -547,7 +547,7 @@ filemanager.refresh();
 | `beforeDelete` | DeleteEventArgs | Before delete operation | Fires before file/folder deletion |
 | `beforeRename` | RenameEventArgs | Before rename operation | Fires before file/folder rename |
 | `beforeFolderCreate` | FolderCreateEventArgs | Before folder creation | Fires before new folder creation |
-| `beforeMove` | MoveEventArgs | Before move/paste operation | Fires when file begins to move |
+| `beforeMove` | MoveEventArgs | Before Move command, move/paste or drag-drop | Fires before items move; set `args.cancel = true` to prevent |
 | `beforeDownload` | BeforeDownloadEventArgs | Before download request | Fires before sending download request |
 | `beforeImageLoad` | BeforeImageLoadEventArgs | Before image retrieval | Fires before getting image/thumbnail |
 
@@ -558,7 +558,7 @@ filemanager.refresh();
 | `delete` | DeleteEventArgs | After deletion | Fires after successful file/folder deletion |
 | `rename` | RenameEventArgs | After rename complete | Fires when file/folder is renamed |
 | `folderCreate` | FolderCreateEventArgs | After folder created | Fires when new folder is created |
-| `move` | MoveEventArgs | After paste operation | Fires when file/folder is pasted |
+| `move` | MoveEventArgs | After server responds to move request | Fires for Move command, paste and drag-drop; with the Move dialog `targetPath` is the source folder |
 
 #### File Access Events
 

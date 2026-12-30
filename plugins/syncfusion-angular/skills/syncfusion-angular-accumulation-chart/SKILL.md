@@ -3,7 +3,7 @@ name: syncfusion-angular-accumulation-chart
 description: Implement and customize Syncfusion Angular Accumulation Charts (Pie, Doughnut, Pyramid, Funnel) with data binding, labels, legends, and tooltips. Use this when creating accumulation charts, configuring chart types, customizing data visualization, adding annotations, or handling interactive chart events in Angular applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -55,6 +55,7 @@ The Accumulation Chart supports multiple series types within a single component:
 - Data label positioning (inside, outside, auto)
 - Label formatting and custom templates
 - Label visibility and intersection handling
+- Smart placement of outside labels on Pie/doughnut (EJ2 36.1.1): labels avoid the title and legend, may be hidden or trimmed when there is no room, and how to tune it
 - Legend placement and customization
 - Legend click events and interactions
 

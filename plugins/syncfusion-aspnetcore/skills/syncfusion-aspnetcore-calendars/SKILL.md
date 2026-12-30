@@ -4,7 +4,7 @@ description: Comprehensive guide for implementing Syncfusion ASP.NET Core Calend
 metadata:
   author: "Syncfusion Inc"
   category: "Calendars"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion ASP.NET Core Calendars
@@ -228,6 +228,13 @@ The **DatePicker** is a graphical user interface control that allows users to se
 - Full keyboard interaction tables (input and calendar popup)
 - Screen reader support and RTL
 
+#### Search Navigation
+📄 **Read:** [references/datepicker-search-navigation.md](references/datepicker-search-navigation.md)
+- `enableSearchNavigation` to open the popup and navigate to a typed date
+- `searchNavigationDelay` debounce (0 to 5000 ms, default 200)
+- `searchNavigating` (cancellable) and `searchNavigated` events
+- Parsing rules, out-of-range boundaries, Enter, Escape and Down Arrow behaviour
+
 #### How-To Guides
 📄 **Read:** [references/datepicker-how-to.md](references/datepicker-how-to.md)
 - Client-side validation with `FormValidator`
@@ -396,6 +403,13 @@ The **DateTimePicker** is a graphical user interface control that allows users t
 - WAI-ARIA attributes (`aria-expanded`, `aria-disabled`, `aria-activedescendant`)
 - Full keyboard interaction tables (input, calendar popup, and time popup)
 - Screen reader support and RTL
+
+#### Search Navigation
+📄 **Read:** [references/datetimepicker-search-navigation.md](references/datetimepicker-search-navigation.md)
+- Type a date, or a date and time, to navigate the calendar
+- `enableSearchNavigation` and `searchNavigationDelay`
+- `searchNavigating` (cancellable) and `searchNavigated` events
+- Typed date and time rules, Enter and Escape behaviour
 
 #### How-To Guides
 📄 **Read:** [references/datetimepicker-how-to.md](references/datetimepicker-how-to.md)

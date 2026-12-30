@@ -577,12 +577,12 @@ The following options are available:
 - `RelocateVertically`: Relocates overlapping data labels vertically.
 - `RelocateHorizontally`: Relocates overlapping data labels horizontally.
 
-The `RelocateVertically` and `RelocateHorizontally` options enable the Smart Data Label feature and are supported only for the following series types:
+The `RelocateVertically` and `RelocateHorizontally` options and the chart-level `enableSmartLabels` property both relocate overlapping data labels. The series type decides which one to use:
 
-- `StackingColumn`
-- `StackingColumn100`
-- `StackingBar`
-- `StackingBar100`
+- **`StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100`:** Set `labelIntersectAction` to `RelocateVertically` or `RelocateHorizontally`. `enableSmartLabels` is not required.
+- **Other cartesian series:** Set `enableSmartLabels` to `true` on the chart. The chart then searches for a free position around each point, whatever the `labelIntersectAction` value. Without it, the relocate options do not move these labels.
+
+See [Smart Labels](smart-labels.md) for the placement rules and limits.
 
 These options improve readability by relocating overlapping data labels and connecting them to their corresponding data points using connector lines.
 
@@ -630,7 +630,7 @@ const marker: Object = {
       pointerShape: 'Arrow',
       border: { color: '#808080', width: 1, dashArray: '2,2' },
       connectorLineStyle: { color: '#808080', width: 1 },
-      offset: 10
+      offset: 0.5
     }
   }
 };
@@ -671,7 +671,7 @@ const marker: Object = {
 };
 ```
 
-> **Note:** Smart data labels are supported only for the `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` series. The `offset` property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
+> **Note:** The `labelIntersectAction` relocate options move labels only in the `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` series. For other cartesian series, use `enableSmartLabels`. The `offset` property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
 
 ### Stack Labels
 
@@ -1100,9 +1100,11 @@ Use values appropriate for the number of visible series. Excessive spacing can m
 
 ## Empty Points
 
-Data points with `null` or `undefined` Y-values are treated as empty points.
+Data points with `null`, `undefined` or `NaN` Y-values are treated as empty points.
 
 The supported empty-point modes are `Gap`, `Zero`, `Drop`, and `Average`. The default mode is `Gap`. There is no `Interpolate` empty-point mode in the EJ2 Chart API.
+
+`emptyPointSettings` also has `xValueMode` (`EmptyXValueMode`: `'Gap'` | `'Drop'` | `'Show'`, default `'Gap'`) and `xValueText` (`string`, default `''`) for points whose **x** value is `null` or `undefined`. They work only on a `Category` axis. See [empty-points.md](empty-points.md) for full behaviour, the Drop category removal rules and samples.
 
 ### Handling Missing Data
 
@@ -1184,7 +1186,7 @@ emptyPointSettings: {
 
 #### Drop
 
-Ignores the empty point during rendering.
+Hides the empty point and does not join it to its neighbours. On a `Category` or `DateTimeCategory` axis, the category is removed when every visible `Drop` series is empty there. See [mode Drop Removes Categories](empty-points.md#mode-drop-removes-categories).
 
 ```typescript
 emptyPointSettings: {
@@ -1651,6 +1653,7 @@ For frequent updates:
 - Do not use `Interpolate`.
 - Do not use an unsupported `visible` property.
 - Use `Drop` when the empty point should be omitted.
+- For null **x** values on a Category axis, use `xValueMode` and `xValueText`. See [empty-points.md](empty-points.md).
 
 ### Multi-Axis Series Is Not Displayed
 

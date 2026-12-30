@@ -74,6 +74,22 @@ const marker: Object = {
 };
 ```
 
+## Empty Point Settings
+
+Set on `series[].emptyPointSettings`. Full guide: [empty-points.md](empty-points.md).
+
+### `EmptyPointSettingsModel`
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `EmptyPointMode` | `'Gap'` | Handling of empty **y**-values: `Gap`, `Zero`, `Drop`, `Average`. |
+| `xValueMode` | `EmptyXValueMode` | `'Gap'` | Handling of null **x**-values: `Gap`, `Drop`, `Show`. Category axis only. |
+| `xValueText` | `string` | `''` | Category label for null-x points when `xValueMode` is `'Show'`. |
+| `fill` | `string` | `''` | Fill of empty points. |
+| `border` | `BorderModel` | `{ color: '', width: 0 }` | Border of empty points. |
+
+API: [EmptyPointSettingsModel](https://ej2.syncfusion.com/vue/documentation/api/chart/emptyPointSettingsModel/), [EmptyPointMode](https://ej2.syncfusion.com/vue/documentation/api/chart/emptyPointMode/), [SeriesModel.emptyPointSettings](https://ej2.syncfusion.com/vue/documentation/api/chart/seriesModel/#emptypointsettings).
+
 ## Stack Labels
 
 `stackLabels` is a Chart-level setting that displays aggregate totals for visible stacks. Zero-total stacks render at the value-axis baseline, including null values normalized to zero and positive/negative values that cancel.

@@ -3,7 +3,7 @@ name: syncfusion-aspnetmvc-docx-editor
 description: 'Use this skill when a user asks how to generate, integrate, or implement a Word‑like document editor in ASP.NET MVC using Syncfusion. Trigger it for requests involving the Syncfusion ASP.NET MVC Document Editor, ASP.NET MVC‑based editor integration, document editing and formatting, comments and track changes, working with tables and images, managing headers and footers, applying document protection, and building end‑to‑end document workflows in ASP.NET MVC applications.'
 metadata:
   author: Syncfusion Inc
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion ASP.NET MVC DOCX Editor
@@ -56,7 +56,7 @@ For example, the Document Editor Container component is added to the `~/Views/Ho
 
 ## Generate ASP.NET MVC (C#) Code for the User's Project
 
-**Trigger keywords:** "code", "snippet", "how to", "show me", "sample", "example code", "generate code", "implement", "add to view", "configure documenteditor", "create", "asp.net mvc document editor", "docx editor", "document editor", "track changes", "load docx", "export pdf", "comments", "accept changes", "insert table", "insert image", "table of contents", "protect document", "content control"
+**Trigger keywords:** "code", "snippet", "how to", "show me", "sample", "example code", "generate code", "implement", "add to view", "configure documenteditor", "create", "asp.net mvc document editor", "docx editor", "document editor", "track changes", "load docx", "export pdf", "comments", "accept changes", "insert table", "insert image", "table of contents", "protect document", "content control", "format painter"
 
 **Workflow:**
 1. Analyze the user's request to identify the feature (e.g., track changes, restrict editing, toolbar customization).
@@ -92,9 +92,14 @@ All code snippets and examples are in the `references/` folder. Each file contai
 | find-and-replace.md                  | Find and Replace Text                    |
 | form-fields.md                       | Create and Manage Form Fields            |
 | paste-formatting.md                  | Preserve paste formatting (server-side)  |
+| table-position.md                    | Get the position of the table containing the current selection |
+| format-painter.md                    | Copy and apply formatting using Format Painter (UI, shortcuts, and API) |
 | insert-text-box.md                   | Insert Text Box Dialog                  |
 | ribbon.md                            | Initialize documentEditor with Ribbon UI |
 | track-changes.md                     | Track Changes and Manage Revisions       |
+| text-format.md                        | Text formatting, including automatic sentence capitalization |
+| export-pdf.md                        | Export the document as PDF on the client side |
+| import.md                            | Import DOCX and HTML on the client side                |
 | collaborative-editing-mvc.md | Collaborative editing with Collaboration Client and Server (ASP.NET CoMVCre backend) |
 
 ## Key Rules for Code Generation

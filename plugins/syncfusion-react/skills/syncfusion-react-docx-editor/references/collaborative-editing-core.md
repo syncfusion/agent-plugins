@@ -170,7 +170,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddCollaborationServer(options =>
 {
     options.ConnectionString = 
-        builder.Configuration.GetConnectionString("Redis") ?? "localhost:6379";
+        builder.Configuration.GetConnectionString("Redis") ?? "<your-redis-connection-string>";
     // options.SaveThreshold = 100; // default
 });
 
@@ -192,7 +192,7 @@ app.Run();
 ```
 
 **Settings**
-- `ConnectionString` — Redis connection (localhost:6379)
+- `ConnectionString` — Redis connection string (no default; load it from user secrets or an environment variable)
 - `SaveThreshold` — Operations before auto-save (default: 100)
 - `ConnectionType` — SignalR or WebSocket
 
@@ -221,12 +221,12 @@ app.Run();
 
 ## Configure Redis Connection
 
-Add your Redis connection string in `appsettings.json`. Replace the placeholder with your actual Redis connection string (e.g. `localhost:6379` for local development, or your production Redis host:port with auth).
+Do not put a Redis connection string, host, port or password in `appsettings.json` or in source code. Load the real value from user secrets (`dotnet user-secrets set "ConnectionStrings:Redis" "<value>"`) or from an environment variable (`ConnectionStrings__Redis`). The sample reads it from `ConnectionStrings:Redis` and has no default. Replace the placeholder only in your local secret store.
 
 ```json
 {
   "ConnectionStrings": {
-    "Redis": "<Your redis connection string>"
+    "Redis": "<your-redis-connection-string>"
   }
 }
 ```

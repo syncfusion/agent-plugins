@@ -58,9 +58,9 @@ Enable data labels by setting the `Visible` property to `"true"` in the `Chart3D
 
 ## Label Position
 
-Control label placement using the `Position` property in `Chart3DDataLabel` with values (Top, Middle, Bottom):
+Control label placement using the `Position` property in `Chart3DDataLabel` with values (Top, Middle, Bottom). The default is `Middle`:
 
-### Top Position (Default)
+### Top Position
 
 The `Position` property set to `Chart3DDataLabelPosition.Top` places labels above the data points:
 

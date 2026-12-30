@@ -16,9 +16,9 @@ Plugins that help AI coding agents build with Syncfusion components. Each plugin
 | [`syncfusion-winforms`](plugins/syncfusion-winforms) | WinForms components; PDF Viewer, Spreadsheet Editor |
 | [`syncfusion-winui`](plugins/syncfusion-winui) | WinUI components |
 | [`syncfusion-uwp`](plugins/syncfusion-uwp) | PDF Viewer, DOCX Editor, Spreadsheet Editor |
-| [`syncfusion-document-sdk`](plugins/syncfusion-document-sdk) | Document SDK (16 skills) |
+| [`syncfusion-document-sdk`](plugins/syncfusion-document-sdk) | Document SDK (17 skills) |
 
-Every plugin also contains the [Syncfusion onboarding skill](https://github.com/syncfusion/agent-onboarding-skill). It detects your project's platform and suggests the matching plugin.
+Every plugin also has the commands `/syncfusion-setup` and `/syncfusion-upgrade`, for clients that support plugin commands. Setup checks the project's platform and suggests the matching plugin.
 
 ## Install
 

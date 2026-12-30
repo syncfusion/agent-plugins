@@ -1,9 +1,9 @@
 ---
 name: syncfusion-vue-stock-chart
-description: Comprehensive guide for implementing Syncfusion Stock Chart component in Vue 3 applications. Always use this skill when users mention stock chart, financial data visualization, OHLC series, candlestick charts, technical indicators (EMA, SMA, RSI, MACD, Bollinger Bands), trend lines, range/period selectors, stock market data visualization, Vue Stock Chart component. Trigger immediately for any stock chart related queries, even without explicit component name mention.
+description: Comprehensive guide for implementing Syncfusion Stock Chart component in Vue 3 applications. Always use this skill when users mention stock chart, financial data visualization, OHLC series, candlestick charts, technical indicators (EMA, SMA, RSI, MACD, Bollinger Bands), trend lines, range/period selectors, stock market data visualization, Vue Stock Chart component. Trigger immediately for any stock chart related queries, even without explicit component name mention. Also use for live streaming or real-time stock updates with `setData` and `addPoint`.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization - Financial Charts"
 ---
 
@@ -127,6 +127,16 @@ Refer to the following documentation files based on your specific need:
 - Performance optimization techniques
 - Lazy loading and virtualization
 - Theme customization and CSS variables
+
+### Live Stock Chart with `setData` and `addPoint`
+📄 **Read:** [references/addpoint-and-setdata.md](references/addpoint-and-setdata.md)
+- Resolving the series with `getCandleSeries()` (StockChart vs inner Chart fallback)
+- Building the updated candle for `setData` (preserve `open`, only `high`/`low` grow/shrink)
+- Building the new candle for `addPoint` (`open = previous.close`)
+- Tick loop with `setInterval` and the `UPDATES_PER_CANDLE` rollover counter
+- Pairing the series API with reactive `seriesData` mutations
+- WebSocket / polling variants of the same pattern
+- Common mistakes (calling before `loaded`, mutating only the array, forgetting teardown)
 
 ## Quick Start Example
 

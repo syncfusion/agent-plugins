@@ -1,4 +1,4 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Basic Implementation](#basic-implementation)
@@ -10,6 +10,9 @@
    - [Available Placeholders](#available-placeholders)
    - [Advanced Hover Examples](#advanced-hover-examples)
    - [Interactive Example](#interactive-example)
+- [Format and Hover Format](#format-and-hover-format)
+- [Center Label Template](#center-label-template)
+- [Member Reference](#member-reference)
 - [Font Customization](#font-customization)
    - [Font Properties](#font-properties)
    - [Typography Best Practices](#typography-best-practices)
@@ -90,16 +93,9 @@ Add center label using `AccumulationChartCenterLabel` with the `Text` property:
 ```
 
 **Key requirements:**
-- Series must have `InnerRadius` > 0% (donut chart)
-- Recommended `InnerRadius`: 40-70% for optimal space
+- Series must have `InnerRadius` > 0 (donut chart)
 - Use `<br>` tags for multi-line text
-
-**Default appearance:**
-- Text centered horizontally and vertically
-- Font size: 14px
-- Color: Theme text color
-- Font weight: Normal
-- No background or border
+- Text is centered; `XOffset`/`YOffset` default to `0`
 
 ## Text Content
 
@@ -195,7 +191,8 @@ Display dynamic text when hovering over chart segments using `HoverTextFormat`:
 ```razor
 <AccumulationChartCenterLabel 
     Text="Department<br>Expenses<br>2024"
-    HoverTextFormat="${point.x}<br><b>${point.y:C0}</b><br>${point.percentage:F1}% of total">
+    HoverTextFormat="${point.x}<br><b>${point.y}</b><br>${point.percentage}% of total"
+    HoverFormat="C0">
 </AccumulationChartCenterLabel>
 ```
 
@@ -254,6 +251,55 @@ Display dynamic text when hovering over chart segments using `HoverTextFormat`:
 6. User moves mouse away
 7. Center label returns to: "2024 Sales / Hover for details"
 
+## Format and Hover Format
+
+- `Format` shows the total of visible points: a .NET numeric format (`C0`, `N0`, `#,##0.0`) or a pattern with `{value}` (optionally `{value:C0}`), e.g. `Format="Total: {value}"`. When no point is visible, `Text` is shown. `${point.*}` tokens are not replaced in `Format`.
+- `HoverFormat` is a .NET numeric format applied to the active point's Y value (replaces `${point.y}` inside `HoverTextFormat`; with no `HoverTextFormat` the label shows only the formatted Y). Invalid formats fall back to `G`; the `P` format multiplies by 100.
+
+```razor
+<AccumulationChartCenterLabel Format="Total: {value:C0}" HoverTextFormat="${point.x}<br>${point.y}" HoverFormat="C2" />
+```
+
+## Center Label Template
+
+`Template` (no point active) and `HoverTemplate` (a point is hovered, tapped or keyboard-focused) are `RenderFragment<AccumulationChartDataPointInfo>`. Context members: `X`, `Y`, `Percentage`, `Label`, `Data` (`PointInfo`).
+
+- In `Template`, `Y` is the total of visible points (`null` when none visible), `Percentage` is 100 (0 when none visible); `X`, `Label`, `Data` are `null`.
+- In `HoverTemplate`, the context matches the data label template context of the active point.
+- While a point is active the first available wins: `HoverTemplate`, `HoverTextFormat`, `HoverFormat`, then `Template`, `Format`, `Text`.
+
+```razor
+@using Syncfusion.Blazor.Charts
+
+<SfAccumulationChart>
+    <AccumulationChartSeriesCollection>
+        <AccumulationChartSeries DataSource="@Data" XName="X" YName="Y" InnerRadius="60%" />
+    </AccumulationChartSeriesCollection>
+    <AccumulationChartCenterLabel>
+        <Template><div>Total: @Convert.ToDouble(context.Y).ToString("N0")</div></Template>
+        <HoverTemplate><div>@context.X: @context.Percentage.ToString("0.#")%</div></HoverTemplate>
+    </AccumulationChartCenterLabel>
+</SfAccumulationChart>
+```
+
+**Template limits:**
+- Rendered only when the series `InnerRadius` is greater than zero and the center area is at least 24 x 24 px; otherwise the text content renders.
+- Templates take precedence over `Format` and `Text`; `AccumulationChartCenterLabelFont` does not apply to templates (use CSS).
+- The overlay ignores pointer events: buttons/links inside are not clickable.
+- Hover updates need an interactive render mode.
+
+## Member Reference
+
+| Member | Type | Default | Effect |
+|--------|------|---------|--------|
+| `Text` | string | empty | Static text (`<br>` for lines) |
+| `Format` | string | empty | Total of visible points |
+| `HoverTextFormat` | string | empty | Text while a point is active |
+| `HoverFormat` | string | empty | Number format for hover Y |
+| `Template` / `HoverTemplate` | `RenderFragment<AccumulationChartDataPointInfo>` | `null` | Custom content |
+| `XOffset` / `YOffset` | double | `0` | Position shift |
+| `AccumulationChartCenterLabelFont` | child | – | `Size`, `FontFamily`, `FontWeight`, `FontStyle` (default `normal`), `Color` |
+
 ## Font Customization
 
 Customize center label typography using `AccumulationChartCenterLabelFont`:
@@ -273,11 +319,11 @@ Customize center label typography using `AccumulationChartCenterLabelFont`:
 
 | Property | Type | Description | Default | Example Values |
 |----------|------|-------------|---------|----------------|
-| Size | string | Font size with unit | "14px" | "16px", "1.2rem", "14pt" |
-| FontWeight | string | Text weight | "Normal" | "Normal", "Bold", "600", "700" |
-| FontFamily | string | Font stack | Theme font | "'Inter', sans-serif" |
-| FontStyle | string | Style variant | "Normal" | "Normal", "Italic", "Oblique" |
-| Color | string | Text color | Theme color | "#2563eb", "rgb(37, 99, 235)" |
+| Size | string | Font size with unit | Inherits from the theme | "16px", "1.2rem", "14pt" |
+| FontWeight | string | Text weight | Inherits from the theme | "Normal", "Bold", "600", "700" |
+| FontFamily | string | Font stack | Inherits from the theme | "'Inter', sans-serif" |
+| FontStyle | string | Style variant | "normal" | "Normal", "Italic", "Oblique" |
+| Color | string | Text color | Inherits from the theme | "#2563eb", "rgb(37, 99, 235)" |
 
 ### Typography Best Practices
 
@@ -508,7 +554,7 @@ Fine-tune center label position using `XOffset` and `YOffset` properties:
 ## Troubleshooting
 
 **Text not visible:**
-- Verify `InnerRadius` > 40% (sufficient center space)
+- Verify `InnerRadius` is greater than 0 and leaves enough center space
 - Check text color contrasts with background
 - Ensure font size isn't too small or too large
 - Verify chart dimensions accommodate text

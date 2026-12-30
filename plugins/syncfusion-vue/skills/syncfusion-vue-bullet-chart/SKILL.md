@@ -3,7 +3,7 @@ name: syncfusion-vue-bullet-chart
 description: Comprehensive guide for implementing the Syncfusion Vue Bullet Chart component in Vue 2 and Vue 3 applications. Always use this skill when the user needs to implement, configure, or customize a Syncfusion Bullet Chart component, display performance metrics with target comparison, create quality range bands, enable tooltips, or needs troubleshooting for Bullet Chart setup and features. Immediately trigger for any Syncfusion Vue Bullet Chart requirement.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 

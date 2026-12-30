@@ -75,7 +75,7 @@ When binding flat data, the chart applies the following deterministic validation
 - **Self-references and cycles** — A row whose `ParentIdMemberPath` resolves to its own id, or whose parent chain contains itself, invalidates the hierarchy. The chart does not attempt to recover or break cycles.
 - **Unresolvable parents** — A row whose `ParentIdMemberPath` resolves to a value that does not match any other row's normalized id invalidates the hierarchy. Whitespace or case mismatches are not normalized away.
 - **Multiple roots** — Multiple rows whose `ParentIdMemberPath` resolves to null, empty, or whitespace are valid; whitespace values are trimmed to empty before comparison. Each root is attached to the synthetic hidden root at the center of the chart.
-- **Depth** — For best readability and render performance, keep the hierarchy depth to no more than **20** levels. The chart can render deeper hierarchies, but rings become visually thin and individual segments hard to distinguish well before that limit.
+- **Depth** — The hard maximum hierarchy depth is **100**; keep it to no more than **20** levels for usability and performance, since rings become visually thin.
 
 > **Non-leaf rows:** Since the chart aggregates child values up the hierarchy, non-leaf rows (rows that have children) typically set their `ValueMemberPath` field to `0` or leave it unset. The chart computes the parent's displayed value from its descendants at render time. Leaf rows must carry the actual numeric value.
 
@@ -102,6 +102,17 @@ Numeric values are read as `double`. The chart formats values with `CultureInfo.
 ## Updating data
 
 Update `DataSource` to add, remove, or change rows. The chart rebuilds the hierarchy on the next render and preserves node identity by `IdMemberPath`. Existing selections and drill focus are reset when the focused id is no longer present in the rebuilt hierarchy.
+
+## Data adaptors
+
+Data adaptors are not supported. `SfSunburstChart` binds to an in-memory `IEnumerable<TItem>` through `DataSource`; to use remote data, fetch it yourself and assign the result to `DataSource`.
+
+**Requires:** `@using Syncfusion.Blazor.Charts`, package `Syncfusion.Blazor.Charts`, `AddSyncfusionBlazor()` registered.
+
+## Troubleshooting
+
+- Missing/duplicate ids, cycles and unresolvable parents invalidate the whole hierarchy (see rules above); maximum hierarchy depth is 100.
+- All four member paths must be set; `TItem` must be specified.
 
 ## See also
 

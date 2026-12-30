@@ -3,7 +3,7 @@ name: syncfusion-dotnet-powerpoint
 description: Create, edit, format, and convert PowerPoint (.pptx) presentations using Syncfusion Presentation for .NET. Use this skill for PowerPoint processing and presentation automation when the user asks to generate slides, modify PPTX content, insert text or images, build presentations programmatically, or convert PowerPoint to PDF using C# code or CSX execution.
 metadata:
   author: Syncfusion Inc
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # PowerPoint (PPTX) Presentation Processing
@@ -104,7 +104,7 @@ All templates and snippets are in the `references/` folder:
 | **list.md** | Create numbered, bulleted, picture, and multi-level lists |
 | **chart.md** | Create and edit chart in presentation |
 | **animation-transition.md** | Add, modify slide transition and annimation effect in presentation |
-| **comments.md** | Add, Reply, Modify, Delete commments in presentation |
+| **comments.md** | Add, reply, read, modify, resolve, delete classic and modern comments (slide item, selected text, `ModernCommentStatus`, `Clear()`) |
 | **header-footer.md** | Add, edit, and remove headers and footers including slide numbers and dates |
 | **notes.md** | Add, edit, format, and remove speaker notes in presentations |
 | **ole-objects.md** | Insert, extract, and manage OLE objects (Excel, Word, Visio) in slides |

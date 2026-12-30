@@ -1,4 +1,4 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [1. Data Binding](#1-data-binding)
    - [Basic Data Binding with List<T>](#basic-data-binding-with-listt)
@@ -163,7 +163,7 @@ Complete guide to data handling, binding, manipulation, and optimization pattern
     <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category"/>
     <ChartSeriesCollection>
         <ChartSeries XName="ProductName" YName="Price" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column">
-            <SfDataManager Url="https://api.example.com/products" Adaptor="Adaptors.WebApiAdaptor"/>
+            <SfDataManager Url="https://api.example.com/products" Adaptor="Syncfusion.Blazor.Adaptors.WebApiAdaptor"/>
         </ChartSeries>
     </ChartSeriesCollection>
 </SfChart>
@@ -383,10 +383,10 @@ Complete guide to data handling, binding, manipulation, and optimization pattern
 
 ```razor
 <SfChart>
-    <ChartEvents OnPointDragComplete="HandleDragComplete"/>
+    <ChartEvents OnDataEditCompleted="HandleDragComplete"/>
     <ChartSeriesCollection>
         <ChartSeries DataSource="@dragData" XName="Month" YName="Sales" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column">
-            <ChartDataEditSettings Enable="true" Mode="EditMode.Y"/>
+            <ChartDataEditSettings Enable="true" MinY="0" MaxY="100"/>
         </ChartSeries>
     </ChartSeriesCollection>
 </SfChart>
@@ -402,12 +402,38 @@ Complete guide to data handling, binding, manipulation, and optimization pattern
         new SalesData { Month = "Mar", Sales = 34 }
     };
 
-    private void HandleDragComplete(IDragCompleteEventArgs args)
+    private void HandleDragComplete(DataEditingEventArgs args)
     {
-        lastEditMessage = $"Point {args.X} updated to value {args.Y}";
+        lastEditMessage = $"Point {args.PointIndex} changed from {args.OldValue} to {args.NewValue}";
     }
 }
 ```
+
+---
+
+## Data Adaptors (SfDataManager)
+
+Remote data uses `SfDataManager` (`@using Syncfusion.Blazor.Data`; `Syncfusion.Blazor.Adaptors` enum) as a child of `SfChart` or `ChartSeries`, with `Query` (`Syncfusion.Blazor.Data.Query`) on the same component.
+
+| Member | Type | Effect |
+|---|---|---|
+| `SfChart.DataSource` / `ChartSeries.DataSource` | `IEnumerable<object>` | Local data, or a data manager. |
+| `SfChart.Query` / `ChartSeries.Query` | `Query` | Applied only when data comes from `SfDataManager`. |
+| `SfDataManager.Url`, `Adaptor` | – | e.g. `Adaptor="Syncfusion.Blazor.Adaptors.ODataV4Adaptor"`, `WebApiAdaptor`. |
+
+```razor
+<SfChart Query="@ChartQuery">
+    <SfDataManager Url="https://services.odata.org/V4/Northwind/Northwind.svc/Orders"
+                   Adaptor="Syncfusion.Blazor.Adaptors.ODataV4Adaptor" />
+    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category" />
+    <ChartSeriesCollection>
+        <ChartSeries XName="OrderID" YName="Freight" Type="ChartSeriesType.Column" />
+    </ChartSeriesCollection>
+</SfChart>
+@code { Query ChartQuery = new Query().Take(10); }
+```
+
+**Troubleshooting:** with `ODataAdaptor` or `UrlAdaptor` and no `Query`, the chart adds `RequiresCount()` and reads the `DataResult`; supply your own `Query` to control this. `Query` is ignored for local lists.
 
 ---
 
@@ -419,9 +445,9 @@ Complete guide to data handling, binding, manipulation, and optimization pattern
 <SfChart>
     <ChartSeriesCollection>
         <ChartSeries DataSource="@unsortedData" XName="Category" YName="Value" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column">
-            <ChartSeriesSort Enable="true" Direction="SortDirection.Ascending"/>
         </ChartSeries>
     </ChartSeriesCollection>
+    <ChartSorting PropertyName="Category" Direction="ListSortDirection.Ascending"/>
 </SfChart>
 
 @code {
@@ -446,9 +472,9 @@ Complete guide to data handling, binding, manipulation, and optimization pattern
 <SfChart>
     <ChartSeriesCollection>
         <ChartSeries DataSource="@salesByRegion" XName="Region" YName="Revenue" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Bar">
-            <ChartSeriesSort Enable="true" Direction="SortDirection.Descending"/>
         </ChartSeries>
     </ChartSeriesCollection>
+    <ChartSorting PropertyName="Revenue" Direction="ListSortDirection.Descending"/>
 </SfChart>
 
 @code {
@@ -795,7 +821,7 @@ Complete guide to data handling, binding, manipulation, and optimization pattern
 
 ```razor
 <SfChart>
-    <ChartEvents OnScrollEnd="HandleScrollEnd"/>
+    <ChartEvents OnScrollChanged="HandleScrollEnd"/>
     <ChartSeriesCollection>
         <ChartSeries DataSource="@visibleData" XName="Index" YName="Value" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Line"/>
     </ChartSeriesCollection>

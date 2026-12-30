@@ -17,7 +17,7 @@
 
 The appearance of the `Blazor Sunburst Chart` controls how segments, rings, and the surrounding chart area are rendered. Configure it through properties on `SfSunburstChart` and the `SunburstChartBorder` and `SunburstChartMargin` child components.
 
-> **Default values:** `Theme` is `Bootstrap5`, `Background` is `null` (uses the theme background), `SunburstChartBorder.Color` is `transparent`, `SunburstChartBorder.Width` is `0`, the default margins are `10` on each side, `Radius` is `1`, `InnerRadius` is `0.2`, `StartAngle` is `0`, and `EndAngle` is `360`.
+> **Default values:** `Theme` is `Material`, `Background` is `null` (uses the theme background), `SunburstChartBorder.Color` is `transparent`, `SunburstChartBorder.Width` is `0`, the default margins are `10` on each side, `Radius` is `1`, `InnerRadius` is `0.2`, `StartAngle` is `0`, and `EndAngle` is `360`.
 
 ## Built-in Themes
 
@@ -174,7 +174,7 @@ The chart exposes a heading through `Title` and an optional secondary line throu
 
 ## Customize Title and Subtitle
 
-Customize the title and subtitle appearance using the `SunburstTitleSettings` and `SunburstSubtitleSettings` child components. These provide font family, size, weight, style, color, opacity, and alignment options that override the active theme defaults.
+Customize the title and subtitle appearance using the `SunburstTitleSettings` and `SunburstSubtitleSettings` child components. These provide position, font family, size, weight, style, color, and accessibility options that override the active theme defaults.
 
 ### `SunburstTitleSettings` properties
 
@@ -185,9 +185,10 @@ Customize the title and subtitle appearance using the `SunburstTitleSettings` an
 | `FontWeight` | `string` | Theme default | Font weight for the title (`"Normal"`, `"Bold"`, `"Bolder"`, `"Lighter"`, or a numeric value like `"600"`). |
 | `FontStyle` | `string` | Theme default | Font style for the title (`"Normal"`, `"Italic"`, `"Oblique"`). |
 | `Color` | `string` | Theme default | Text color for the title (any valid CSS color — hex, named, RGB, RGBA). |
-| `Opacity` | `double` | `1` | Opacity of the title text, from `0` (fully transparent) to `1` (fully opaque). |
-| `TextAlignment` | `Alignment` | `Alignment.Center` | Horizontal alignment of the title within the chart area. Accepted values: `Alignment.Near` (left), `Alignment.Center`, `Alignment.Far` (right). |
-| `TextOverflow` | `TextOverflow` | `TextOverflow.None` | Controls how the title text behaves when it exceeds the available width. Accepted values: `TextOverflow.None`, `TextOverflow.Wrap`, `TextOverflow.Trim`. |
+| `Position` | `SunburstTitlePosition?` | not set | Placement of the title: `Top`, `Bottom`, `Left`, or `Right`. |
+| `Focusable` | `bool` | `true` | Whether the title can receive keyboard focus. |
+| `AccessibilityDescription` | `string` | not set | Accessible name announced for the title. |
+| `AccessibilityRole` | `string` | not set | Accessibility role applied to the title. |
 
 ### `SunburstSubtitleSettings` properties
 
@@ -198,9 +199,10 @@ Customize the title and subtitle appearance using the `SunburstTitleSettings` an
 | `FontWeight` | `string` | Theme default | Font weight for the subtitle (`"Normal"`, `"Bold"`, `"Bolder"`, `"Lighter"`, or numeric). |
 | `FontStyle` | `string` | Theme default | Font style for the subtitle (`"Normal"`, `"Italic"`, `"Oblique"`). |
 | `Color` | `string` | Theme default | Text color for the subtitle. |
-| `Opacity` | `double` | `1` | Opacity of the subtitle text, from `0` to `1`. |
-| `TextAlignment` | `Alignment` | `Alignment.Center` | Horizontal alignment of the subtitle. Accepted values: `Alignment.Near`, `Alignment.Center`, `Alignment.Far`. |
-| `TextOverflow` | `TextOverflow` | `TextOverflow.None` | Overflow behavior for the subtitle text: `TextOverflow.None`, `TextOverflow.Wrap`, `TextOverflow.Trim`. |
+| `Position` | `SunburstTitlePosition?` | not set | Placement of the subtitle: `Top`, `Bottom`, `Left`, or `Right`. |
+| `Focusable` | `bool` | `true` | Whether the subtitle can receive keyboard focus. |
+| `AccessibilityDescription` | `string` | not set | Accessible name announced for the subtitle. |
+| `AccessibilityRole` | `string` | not set | Accessibility role applied to the subtitle. |
 
 ### Example
 
@@ -218,15 +220,22 @@ Customize the title and subtitle appearance using the `SunburstTitleSettings` an
     <SunburstTitleSettings FontFamily="Segoe UI"
                            Size="20px"
                            FontWeight="Bold"
+                           FontStyle="Normal"
                            Color="#1A1A1A"
-                           TextAlignment="Alignment.Center">
+                           Position="SunburstTitlePosition.Top"
+                           Focusable="true"
+                           AccessibilityDescription="Population by region"
+                           AccessibilityRole="heading">
     </SunburstTitleSettings>
     <SunburstSubtitleSettings FontFamily="Segoe UI"
                               Size="14px"
                               FontWeight="Normal"
                               FontStyle="Italic"
                               Color="#666666"
-                              TextAlignment="Alignment.Center">
+                              Position="SunburstTitlePosition.Top"
+                              Focusable="true"
+                              AccessibilityDescription="Fiscal year"
+                              AccessibilityRole="heading">
     </SunburstSubtitleSettings>
 </SfSunburstChart>
 ```

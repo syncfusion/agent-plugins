@@ -3,7 +3,7 @@ name: syncfusion-react-accumulation-chart
 description: Implement Syncfusion React Accumulation Charts including Pie, Doughnut, Funnel, and Pyramid chart types. Use this skill when users need circular data visualization, percentage-based charts, or proportional data displays. Covers data labels, legends, tooltips, grouping, smart labels, drill-down charts, explode effects, theming, accessibility, export/print capabilities, and dynamic data updates.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -94,7 +94,8 @@ The Syncfusion React Accumulation Chart component provides four primary chart ty
 - Enabling data labels (visible property, AccumulationDataLabel injection)
 - Positioning labels (Inside vs Outside)
 - Rotating data labels (angle and enableRotation)
-- Smart labels to prevent overlapping (enableSmartLabels)
+- Smart labels to prevent overlapping (enableSmartLabels, default true)
+- Smart placement of outside Pie/Doughnut labels (EJ2 36.1.1): plot-area clamping, title/legend avoidance, hiding labels that do not fit
 - Formatting label text (n, p, c number formats)
 - Custom data label templates with HTML
 - Connector line customization (type, color, width, length, dashArray)

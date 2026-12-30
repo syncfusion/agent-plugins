@@ -14,7 +14,7 @@ This guide walks through adding the `Blazor Sunburst Chart` component to a Blazo
 
 ## Prerequisites
 
-- .NET 8/9/10 SDK
+- .NET 8 SDK or later
 - A Blazor Server App created from the `blazor` template:
 
 ```bash

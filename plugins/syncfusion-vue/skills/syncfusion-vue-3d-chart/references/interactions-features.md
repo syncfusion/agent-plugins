@@ -1,6 +1,7 @@
 # Interactions and Features
 
 ## Table of Contents
+- [Data Labels](#data-labels)
 - [Tooltip Configuration](#tooltip-configuration)
 - [Selection](#selection)
 - [User Interactions](#user-interactions)
@@ -8,6 +9,411 @@
 - [Chart Events](#chart-events)
 
 ---
+
+## Data Labels
+
+Data labels display information about data points directly on the 3D Chart. Configure data labels through the `dataLabel` property of the series and inject the `DataLabel3D` module through the `chart3d` provider.
+
+### Enable Data Labels
+
+Enable data labels by setting the `visible` property of `dataLabel` to `true`.
+
+```vue
+<template>
+  <div id="app">
+    <ejs-chart3d id="container" :primaryXAxis="primaryXAxis">
+      <e-chart3d-series-collection>
+        <e-chart3d-series
+          :dataSource="chartData"
+          type="Column"
+          xName="month"
+          yName="sales"
+          name="Sales"
+          :dataLabel="dataLabel">
+        </e-chart3d-series>
+      </e-chart3d-series-collection>
+    </ejs-chart3d>
+  </div>
+</template>
+
+<script>
+import {
+  Chart3DComponent,
+  Chart3DSeriesCollectionDirective,
+  Chart3DSeriesDirective,
+  ColumnSeries3D,
+  Category3D,
+  DataLabel3D
+} from '@syncfusion/ej2-vue-charts';
+
+export default {
+  name: 'App',
+  components: {
+    'ejs-chart3d': Chart3DComponent,
+    'e-chart3d-series-collection': Chart3DSeriesCollectionDirective,
+    'e-chart3d-series': Chart3DSeriesDirective
+  },
+  data() {
+    return {
+      chartData: [
+        { month: 'Jan', sales: 35 },
+        { month: 'Feb', sales: 42 },
+        { month: 'Mar', sales: 38 },
+        { month: 'Apr', sales: 48 }
+      ],
+      primaryXAxis: {
+        valueType: 'Category'
+      },
+      dataLabel: {
+        visible: true
+      }
+    };
+  },
+  provide: {
+    chart3d: [ColumnSeries3D, Category3D, DataLabel3D]
+  }
+};
+</script>
+
+<style>
+#container {
+  height: 350px;
+}
+</style>
+```
+
+### Position Data Labels
+
+Use the `position` property to place data labels at the top, middle, or bottom of a data point.
+
+The following positions are available:
+
+- `Top`: Positions the data label at the top of the data point.
+- `Middle`: Positions the data label at the center of the data point.
+- `Bottom`: Positions the data label at the bottom of the data point.
+
+```vue
+<script>
+export default {
+  data() {
+    return {
+      dataLabel: {
+        visible: true,
+        position: 'Top'
+      }
+    };
+  }
+};
+</script>
+```
+
+### Format Data Labels
+
+Use the `format` property to apply a number format or add custom text to the displayed value.
+
+The following example adds `K` after each value:
+
+```vue
+<script>
+export default {
+  data() {
+    return {
+      dataLabel: {
+        visible: true,
+        position: 'Top',
+        format: '{value}K'
+      }
+    };
+  }
+};
+</script>
+```
+
+Global number formats can also be applied:
+
+```vue
+<script>
+export default {
+  data() {
+    return {
+      dataLabel: {
+        visible: true,
+        position: 'Top',
+        format: 'n2'
+      }
+    };
+  }
+};
+</script>
+```
+
+Common number formats include:
+
+- `n2`: Displays the value with two decimal places.
+- `n0`: Displays the value without decimal places.
+- `c2`: Displays the value in currency format with two decimal places.
+- `p1`: Displays the value in percentage format with one decimal place.
+- `{value}K`: Displays the value with a custom `K` suffix.
+
+### Customize Data Label Appearance
+
+Use the `font`, `fill`, `border`, `margin`, and `opacity` properties to customize the appearance of data labels.
+
+```vue
+<script>
+export default {
+  data() {
+    return {
+      dataLabel: {
+        visible: true,
+        position: 'Top',
+        fill: '#ffffff',
+        opacity: 0.9,
+        font: {
+          fontFamily: 'Segoe UI',
+          fontStyle: 'Normal',
+          fontWeight: '600',
+          size: '13px',
+          color: '#333333'
+        },
+        border: {
+          color: '#808080',
+          width: 1
+        },
+        margin: {
+          left: 5,
+          right: 5,
+          top: 5,
+          bottom: 5
+        }
+      }
+    };
+  }
+};
+</script>
+```
+
+### Use a Data Label Template
+
+Use the `template` property to display custom HTML content in a data label. The `${point.x}` and `${point.y}` placeholders represent the x-value and y-value of the corresponding point.
+
+```vue
+<template>
+  <div id="app">
+    <ejs-chart3d id="container" :primaryXAxis="primaryXAxis">
+      <e-chart3d-series-collection>
+        <e-chart3d-series
+          :dataSource="chartData"
+          type="Column"
+          xName="month"
+          yName="sales"
+          name="Sales"
+          :dataLabel="dataLabel">
+        </e-chart3d-series>
+      </e-chart3d-series-collection>
+    </ejs-chart3d>
+  </div>
+</template>
+
+<script>
+import {
+  Chart3DComponent,
+  Chart3DSeriesCollectionDirective,
+  Chart3DSeriesDirective,
+  ColumnSeries3D,
+  Category3D,
+  DataLabel3D
+} from '@syncfusion/ej2-vue-charts';
+
+export default {
+  name: 'App',
+  components: {
+    'ejs-chart3d': Chart3DComponent,
+    'e-chart3d-series-collection': Chart3DSeriesCollectionDirective,
+    'e-chart3d-series': Chart3DSeriesDirective
+  },
+  data() {
+    return {
+      chartData: [
+        { month: 'Jan', sales: 35 },
+        { month: 'Feb', sales: 42 },
+        { month: 'Mar', sales: 38 },
+        { month: 'Apr', sales: 48 }
+      ],
+      primaryXAxis: {
+        valueType: 'Category'
+      },
+      dataLabel: {
+        visible: true,
+        position: 'Top',
+        template: '<div style="background:#333;color:#fff;padding:4px 8px;border-radius:3px;">${point.x}: ${point.y}</div>'
+      }
+    };
+  },
+  provide: {
+    chart3d: [ColumnSeries3D, Category3D, DataLabel3D]
+  }
+};
+</script>
+
+<style>
+#container {
+  height: 350px;
+}
+</style>
+```
+
+### Handle Overlapping Data Labels
+
+Use the `labelIntersectAction` property to specify how overlapping data labels are handled.
+
+The following options are available:
+
+- `None`: Displays all data labels without changing their positions, even when they overlap.
+- `RelocateVertically`: Relocates overlapping data labels vertically.
+- `RelocateHorizontally`: Relocates overlapping data labels horizontally.
+
+The `RelocateVertically` and `RelocateHorizontally` options enable the Smart Data Label feature. These options are supported only for the `StackingColumn` and `StackingBar` series.
+
+Smart data labels improve readability by relocating overlapping labels and connecting the relocated labels to their corresponding data points using connector lines.
+
+Use the `smartLabelSettings` property to customize relocated data labels. The following settings are available:
+
+- `background`: Specifies the background color of the relocated data label.
+- `pointerShape`: Specifies the pointer shape of the relocated data label.
+- `border`: Customizes the color, width, and dash array of the data label border.
+- `connectorLineStyle`: Customizes the color and width of the connector line.
+- `offset`: Specifies the relocation distance. This property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
+
+The following example demonstrates vertical relocation in a stacking column chart:
+
+```vue
+<template>
+  <div id="app">
+    <ejs-chart3d
+      id="container"
+      height="260px"
+      :primaryXAxis="primaryXAxis"
+      :primaryYAxis="primaryYAxis"
+      :title="title">
+      <e-chart3d-series-collection>
+        <e-chart3d-series :dataSource="chartData" type="StackingColumn" xName="quarter" yName="productA" name="Product A" :dataLabel="dataLabel"></e-chart3d-series>
+        <e-chart3d-series :dataSource="chartData" type="StackingColumn" xName="quarter" yName="productB" name="Product B" :dataLabel="dataLabel"></e-chart3d-series>
+        <e-chart3d-series :dataSource="chartData" type="StackingColumn" xName="quarter" yName="productC" name="Product C" :dataLabel="dataLabel"></e-chart3d-series>
+        <e-chart3d-series :dataSource="chartData" type="StackingColumn" xName="quarter" yName="productD" name="Product D" :dataLabel="dataLabel"></e-chart3d-series>
+        <e-chart3d-series :dataSource="chartData" type="StackingColumn" xName="quarter" yName="productE" name="Product E" :dataLabel="dataLabel"></e-chart3d-series>
+        <e-chart3d-series :dataSource="chartData" type="StackingColumn" xName="quarter" yName="productF" name="Product F" :dataLabel="dataLabel"></e-chart3d-series>
+      </e-chart3d-series-collection>
+    </ejs-chart3d>
+  </div>
+</template>
+
+<script>
+import {
+  Chart3DComponent,
+  Chart3DSeriesCollectionDirective,
+  Chart3DSeriesDirective,
+  StackingColumnSeries3D,
+  Category3D,
+  DataLabel3D
+} from '@syncfusion/ej2-vue-charts';
+
+export default {
+  name: 'App',
+  components: {
+    'ejs-chart3d': Chart3DComponent,
+    'e-chart3d-series-collection': Chart3DSeriesCollectionDirective,
+    'e-chart3d-series': Chart3DSeriesDirective
+  },
+  data() {
+    return {
+      chartData: [
+        { quarter: 'Q1', productA: 1.1, productB: 1.2, productC: 1.1, productD: 1.2, productE: 1.1, productF: 1.2 },
+        { quarter: 'Q2', productA: 1.2, productB: 1.1, productC: 1.2, productD: 1.1, productE: 1.2, productF: 1.1 },
+        { quarter: 'Q3', productA: 1.1, productB: 1.1, productC: 1.2, productD: 1.2, productE: 1.1, productF: 1.2 },
+        { quarter: 'Q4', productA: 1.2, productB: 1.2, productC: 1.1, productD: 1.1, productE: 1.2, productF: 1.1 }
+      ],
+      primaryXAxis: {
+        valueType: 'Category',
+        title: 'Quarter'
+      },
+      primaryYAxis: {
+        title: 'Sales',
+        minimum: 0,
+        maximum: 8,
+        interval: 1
+      },
+      dataLabel: {
+        visible: true,
+        position: 'Middle',
+        format: 'Value: {value}',
+        font: {
+          size: '14px'
+        },
+        labelIntersectAction: 'RelocateVertically',
+        smartLabelSettings: {
+          background: '#ffffff',
+          pointerShape: 'Arrow',
+          border: {
+            color: '#808080',
+            width: 1,
+            dashArray: '2,2'
+          },
+          connectorLineStyle: {
+            color: '#808080',
+            width: 1
+          },
+          offset: 10
+        }
+      },
+      title: 'Quarterly Sales'
+    };
+  },
+  provide: {
+    chart3d: [StackingColumnSeries3D, Category3D, DataLabel3D]
+  }
+};
+</script>
+
+<style>
+#container {
+  height: 260px;
+}
+</style>
+```
+
+To relocate overlapping data labels horizontally, set `labelIntersectAction` to `RelocateHorizontally`:
+
+```vue
+<script>
+export default {
+  data() {
+    return {
+      dataLabel: {
+        visible: true,
+        position: 'Middle',
+        labelIntersectAction: 'RelocateHorizontally',
+        smartLabelSettings: {
+          background: '#ffffff',
+          pointerShape: 'Arrow',
+          border: {
+            color: '#808080',
+            width: 1,
+            dashArray: '2,2'
+          },
+          connectorLineStyle: {
+            color: '#808080',
+            width: 1
+          }
+        }
+      }
+    };
+  }
+};
+</script>
+```
+
+> **Note:** Smart data labels are supported only for the `StackingColumn` and `StackingBar` series. The `offset` property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
 
 ## Tooltip Configuration
 

@@ -9,11 +9,11 @@ description: >-
   print, export, or ensure accessibility for the Syncfusion Blazor Sunburst Chart.
   Trigger it for any mention of Sunburst Chart, multi-level pie, hierarchical
   ring chart, or SfSunburstChart in a Blazor Server, Blazor WebAssembly, or
-  Blazor Web App (.NET 8/9/10 interactivity) context, even when the user just
+  Blazor Web App (.NET 8 or later interactivity) context, even when the user just
   asks for "a chart that shows hierarchy" or "a pie with rings".
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -42,6 +42,7 @@ This skill guides you through setup across all Blazor hosting models, data bindi
   - [Events](#events)
   - [Print and Export](#print-and-export)
   - [Accessibility](#accessibility)
+  - [API Reference](#api-reference)
 - [Quick Start](#quick-start)
 - [Common Patterns](#common-patterns)
   - [Enable legend, tooltip, and data labels together](#enable-legend-tooltip-and-data-labels-together)
@@ -59,9 +60,10 @@ This skill guides you through setup across all Blazor hosting models, data bindi
 - Enable and style data labels, legend, highlight, selection, drill-down with breadcrumbs, and tooltips.
 - Subscribe to drill, click, selection, legend, data-label, segment, tooltip, loaded, and export events.
 - Print the chart or export it as PNG, JPEG, SVG, PDF, XLSX, or CSV.
+- Look up any public member in the API reference. Data adaptors/`DataManager` and templates are not supported by this control.
 - Meet WCAG 2.2 AA, Section 508, screen reader, keyboard, and ARIA accessibility requirements.
 
-Package: `Syncfusion.Blazor.Charts` NuGet. Platform: Blazor (.NET 8/9/10).
+Package: `Syncfusion.Blazor.Charts` NuGet. Platform: Blazor (.NET 8 or later).
 
 ## Documentation and Navigation Guide
 
@@ -134,7 +136,7 @@ Package: `Syncfusion.Blazor.Charts` NuGet. Platform: Blazor (.NET 8/9/10).
 
 ### Drill-Down
 📄 **Read:** [references/drill-down.md](references/drill-down.md)
-- `SunburstDrillSettings.Enable` activates drill-down (double-click, double-tap, or Enter).
+- `SunburstDrillSettings.Enable` activates drill-down (double-click or `Enter` on a focused segment, or breadcrumb click).
 - Breadcrumb position belongs to `SunburstDrillSettings` (`BreadcrumbHorizontalAlignment`, `BreadcrumbVerticalAlignment`); appearance and accessibility belong to the nested `SunburstBreadcrumbSettings` child component.
 
 ### Tooltip
@@ -160,8 +162,13 @@ Package: `Syncfusion.Blazor.Charts` NuGet. Platform: Blazor (.NET 8/9/10).
 ### Accessibility
 📄 **Read:** [references/accessibility.md](references/accessibility.md)
 - WCAG 2.2 AA, Section 508, screen reader, keyboard, and ARIA support.
-- WAI-ARIA roles and attributes for segments, levels, breadcrumbs, and legend.
-- Keyboard navigation table (Tab, arrows, Home, End, Enter, Space).
+- WAI-ARIA roles and accessible names for the chart, segments, title, breadcrumbs, and legend.
+- `Focusable` and focus-border parameters for keyboard access.
+- Keyboard keys: `Tab`, arrow keys between segments, legend items and breadcrumbs, `Enter` to drill down, `Space` to select, `Alt` + `J` to focus the chart.
+
+### API Reference
+📄 **Read:** [references/api-reference.md](references/api-reference.md)
+- Every public parameter, event, method, child component, and enum.
 
 ## Quick Start
 
@@ -275,7 +282,7 @@ A common real-world request combines custom colors, an interactive legend, reada
 | `ParentIdMemberPath` | `SfSunburstChart` | Property name for each row's parent ID (required) |
 | `LabelMemberPath` | `SfSunburstChart` | Property name for each segment's label text (required) |
 | `ValueMemberPath` | `SfSunburstChart` | Numeric property for each segment's value (required) |
-| `Theme` | `SfSunburstChart` | Built-in theme (`Theme.Bootstrap5`, `Fluent`, etc.) |
+| `Theme` | `SfSunburstChart` | Built-in theme (default `Theme.Material`; e.g. `Theme.Bootstrap5`, `Theme.Fluent2`) |
 | `Palette` | `SfSunburstChart` | Custom color array for root-level segments |
 | `Radius` / `InnerRadius` | `SfSunburstChart` | Ring geometry ratios (0-1) |
 | `StartAngle` / `EndAngle` | `SfSunburstChart` | Angular span in degrees |
@@ -286,8 +293,7 @@ A common real-world request combines custom colors, an interactive legend, reada
 ## See also
 
 - Syncfusion Blazor Charts NuGet package: `Syncfusion.Blazor.Charts`
-- [Getting Started — Blazor Server App](references/getting-started.md)
-- [Getting Started — Blazor Web App](references/getting-started-web-app.md)
-- [Getting Started — Standalone WebAssembly](references/getting-started-wasm.md)
+- [Getting Started](references/getting-started.md), [Getting Started (WebAssembly)](references/getting-started-wasm.md), [Getting Started (Web App)](references/getting-started-web-app.md)
 - [Working with Data](references/working-with-data.md)
 - [Appearance](references/appearance.md)
+- [API Reference](references/api-reference.md)

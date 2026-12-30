@@ -3,7 +3,7 @@ name: syncfusion-maui-tab-view
 description: Implements Syncfusion .NET MAUI Tab View (SfTabView) controls for tab navigation interfaces and tabbed content layouts. Use when working with tab controls, tab navigation, nested tabs, or swipeable content in .NET MAUI applications. This skill covers tab bar customization, tab item configuration, swipe gestures, events, and visual customization including indicators and Liquid Glass effects.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion .NET MAUI Tab View
@@ -72,6 +72,7 @@ The Syncfusion .NET MAUI Tab View (SfTabView) is an advanced tab navigation cont
 ### Tab Item Configuration
 📄 **Read:** [references/tab-item-configuration.md](references/tab-item-configuration.md)
 - Header content with text and icons
+- Custom header views using HeaderContent (any .NET MAUI view as the tab header)
 - ImagePosition for icon placement (Left, Top, Right, Bottom)
 - Font and text styling (FontSize, FontFamily, FontAttributes, TextColor)
 - Badge and notification indicators with BadgeText and BadgeSettings
@@ -103,6 +104,7 @@ The Syncfusion .NET MAUI Tab View (SfTabView) is an advanced tab navigation cont
 📄 **Read:** [references/swiping-gestures.md](references/swiping-gestures.md)
 - Enabling swipe navigation
 - EnableSwiping property
+- SwipingSensitivity to control swipe gesture sensitivity (default 5)
 - Touch gesture configuration
 - Platform-specific behavior
 - Accessibility considerations

@@ -17,7 +17,7 @@ Complete guide for installing, configuring, and creating your first Syncfusion B
 ## Prerequisites
 
 **System Requirements:**
-- .NET SDK 6.0, 7.0, or 8.0+
+- .NET 8 or later
 - Visual Studio 2022 (or Visual Studio Code with C# extension)
 - Modern web browser (Chrome, Firefox, Edge, Safari)
 
@@ -697,7 +697,7 @@ Set at the top of individual .razor pages:
 
 3. Ensure ValueType matches data:
    - Use `ValueType.Category` for string X-axis
-   - Use `ValueType.Numeric` or `ValueType.Double` for numeric X-axis
+   - Use `ValueType.Double` for a numeric X-axis (`DateTime`, `Category`, `Logarithmic` and `DateTimeCategory` are the other values)
 
 ### Script Loading Errors
 

@@ -3,7 +3,7 @@ name: syncfusion-winui-polar-charts
 description: Implementation guide for Syncfusion WinUI Polar Chart (SfPolarChart) control. Use this when working with polar charts, radar charts, or spider charts for radial data visualization in WinUI applications. This skill covers line and area series for visualizing data in terms of values and angles, multi-dimensional data comparison, and directional data visualization with PolarLineSeries and PolarAreaSeries.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Polar Charts in WinUI
@@ -56,81 +56,81 @@ Use this skill when the user needs to:
 
 ### Getting Started
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
-- Installation and NuGet package setup (`Syncfusion.Chart.WinUI`)
-- Basic polar chart implementation in XAML and C#
-- Creating data models and view models
-- Binding data to series (ItemsSource, XBindingPath, YBindingPath)
-- Setting up primary and secondary axes
-- Complete working example from scratch
+- Install the NuGet package (`Syncfusion.Chart.WinUI`)
+- Implement a basic polar chart in XAML and C#
+- Create data models and view models
+- Bind data to series (ItemsSource, XBindingPath, YBindingPath)
+- Set up primary and secondary axes
+- Follow the complete working example from scratch
 
 ### Series Types
 📄 **Read:** [references/series-types.md](references/series-types.md)
-- **PolarLineSeries:** Line-based polar series
-- **PolarAreaSeries:** Filled area polar series
-- **Grid line types:** Circle vs Polygon (radar/spider chart)
-- **Closing paths:** IsClosed property for open/closed series
-- **Multiple series:** Displaying multiple datasets together
-- Series customization and styling
+- PolarLineSeries: Draw line-based polar series
+- PolarAreaSeries: Draw filled area polar series
+- Grid line types: Choose Circle or Polygon (radar/spider chart)
+- Closing paths: Set the IsClosed property for open/closed series
+- Multiple series: Display multiple datasets together
+- Customize and style series
 
 ### Axis Configuration
 📄 **Read:** [references/axis-configuration.md](references/axis-configuration.md)
-- **CategoryAxis:** Index-based axis for categorical data
-- **NumericalAxis:** Numeric values with range customization
-- **DateTimeAxis:** Time-based data plotting
-- **LogarithmicAxis:** Logarithmic scale for large value ranges
-- Axis range customization (Minimum, Maximum, Interval)
-- Axis events (ActualRangeChanged, LabelCreated)
+- CategoryAxis: Use an index-based axis for categorical data
+- NumericalAxis: Plot numeric values with range customization
+- DateTimeAxis: Plot time-based data
+- LogarithmicAxis: Use a logarithmic scale for large value ranges
+- Customize the axis range (Minimum, Maximum, Interval)
+- Handle axis events (ActualRangeChanged, LabelCreated)
 
 ### Axis Customization
 📄 **Read:** [references/axis-customization.md](references/axis-customization.md)
-- **Axis labels:** Rotation, formatting, custom templates
-- **Axis titles/headers:** Adding and styling axis headers
-- Label style customization (fonts, colors, margins)
-- Header templates for advanced customization
-- Label format strings for different data types
+- Axis labels: Rotate, format, and apply custom templates
+- Axis titles/headers: Add and style axis headers
+- Customize label style (fonts, colors, margins)
+- Apply header templates for advanced customization
+- Format labels for different data types
 
 ### Title and Legend
 📄 **Read:** [references/title-legend.md](references/title-legend.md)
-- **Chart title:** Header property and customization
-- Title alignment (left, center, right)
-- **Legend configuration:** Icons, spacing, placement
-- Checkbox legends for toggling series
+- Chart title: Set the Header property and customize it
+- Align the title (left, center, right)
+- Legend configuration: Set icons, spacing, placement
+- Toggle series with checkbox legends
 - Toggle series visibility interactively
-- Legend templates and background styling
+- Apply legend templates and background styling
 
 ### Data Labels
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
-- Enabling data labels (ShowDataLabels property)
-- Label context (YValue, XValue, Percentage)
-- Customization (fonts, colors, borders, margins)
-- Data label templates for advanced layouts
+- Enable data labels (ShowDataLabels property)
+- Choose label context (YValue, XValue, Percentage)
+- Customize fonts, colors, borders, margins
+- Apply data label templates for advanced layouts
 - Format strings and rotation
-- UseSeriesPalette for color coordination
-- Connector lines between labels and data points
+- Set UseSeriesPalette for color coordination
+- Draw connector lines between labels and data points
 
 ### Appearance and Styling
 📄 **Read:** [references/appearance.md](references/appearance.md)
-- **Default palette brushes**
-- **Custom palette brushes:** Define your own color schemes
-- **Gradient support:** LinearGradientBrush and RadialGradientBrush
-- Applying gradients to entire charts or individual series
-- Series Fill property customization
-- Theme integration
+- Default palette brushes: Use the built-in colors
+- Custom palette brushes: Define your own color schemes
+- Gradient support: Apply LinearGradientBrush and RadialGradientBrush
+- Apply gradients to entire charts or individual series
+- Customize the series Fill property
+- Integrate themes
 
 ### Start Angle and Positioning
 📄 **Read:** [references/start-angle.md](references/start-angle.md)
-- StartAngle property (Rotate0, Rotate90, Rotate180, Rotate270)
-- Changing rendering position of the chart
+- Set the StartAngle property (Rotate0, Rotate90, Rotate180, Rotate270)
+- Change rendering position of the chart
 - Use cases for different starting angles
-- Aligning charts with specific orientations
+- Align charts with specific orientations
 
 ### Troubleshooting
 📄 **Read:** [references/troubleshooting.md](references/troubleshooting.md)
-- Common setup and installation issues
-- Data binding problems and solutions
-- Rendering and display issues
-- Performance optimization tips
-- Best practices and FAQ
+- Resolve common setup and installation issues
+- Fix data binding problems
+- Resolve rendering and display issues
+- Apply performance optimization tips
+- Follow best practices and the FAQ
 
 ## Quick Start Example
 

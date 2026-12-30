@@ -1,4 +1,4 @@
-﻿# Accessibility and Internationalization Reference
+# Accessibility and Internationalization Reference
 
 ## Table of Contents
 
@@ -6,6 +6,7 @@
    - [ARIA Labels and Roles](#aria-labels-and-roles)
    - [Keyboard Navigation](#keyboard-navigation)
    - [Screen Reader Support](#screen-reader-support)
+   - [Descriptive Titles and Legend Description](#descriptive-titles-and-legend-description)
    - [High Contrast Modes](#high-contrast-modes)
    - [Focus Management](#focus-management)
 - [Internationalization (i18n)](#internationalization-i18n)
@@ -100,15 +101,8 @@ Complete keyboard support following WCAG 2.2 guidelines.
     <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
     
     <ChartZoomSettings EnableSelectionZooming="true" 
-                       EnableMouseWheelZooming="true">
-        <ChartZoomToolbarButtons>
-            <ChartZoomToolbarButton>Zoom</ChartZoomToolbarButton>
-            <ChartZoomToolbarButton>ZoomIn</ChartZoomToolbarButton>
-            <ChartZoomToolbarButton>ZoomOut</ChartZoomToolbarButton>
-            <ChartZoomToolbarButton>Pan</ChartZoomToolbarButton>
-            <ChartZoomToolbarButton>Reset</ChartZoomToolbarButton>
-        </ChartZoomToolbarButtons>
-    </ChartZoomSettings>
+                       EnableMouseWheelZooming="true"
+                       ToolbarItems="@(new List<ToolbarItems> { ToolbarItems.Zoom, ToolbarItems.ZoomIn, ToolbarItems.ZoomOut, ToolbarItems.Pan, ToolbarItems.Reset })" />
     
     <ChartSeriesCollection>
         <ChartSeries DataSource="@GrowthData" XName="Year" YName="Rate" 
@@ -153,7 +147,7 @@ Optimize chart content for screen readers with descriptive labels.
 @using Syncfusion.Blazor.Charts
 
 <SfChart Title="Quarterly Revenue Report" 
-         Description="Bar chart showing quarterly revenue from Q1 to Q4">
+         AccessibilityDescription="Bar chart showing quarterly revenue from Q1 to Q4">
     <ChartPrimaryXAxis Title="Quarter" />
     <ChartPrimaryYAxis Title="Revenue in Millions" LabelFormat="c0" />
     
@@ -187,6 +181,66 @@ Optimize chart content for screen readers with descriptive labels.
         public double Amount { get; set; }
     }
 }
+```
+
+### Descriptive Titles and Legend Description
+
+Accessibility description properties exist on the chart, title, subtitle, legend, series, trendline, axes, annotations and zoom settings.
+
+| Component | Members |
+|-----------|---------|
+| `SfChart` | `AccessibilityDescription`, `AccessibilityRole`, `Focusable`, `TabIndex` |
+| `ChartTitleStyle` / `ChartSubTitleStyle` | `AccessibilityDescription`, `AccessibilityRole`, `Focusable` |
+| `ChartLegendSettings` | `AccessibilityDescriptionFormat`, `AccessibilityRole`, `Focusable`, `TabIndex` |
+| `ChartSeries` | `AccessibilityDescription`, `AccessibilityDescriptionFormat`, `AccessibilityRole`, `Focusable` |
+| `ChartTrendline` | `AccessibilityDescription`, `AccessibilityDescriptionFormat`, `AccessibilityRole`, `Focusable` |
+| `ChartPrimaryXAxis` / `ChartPrimaryYAxis` / `ChartAxis` | `Description`, `TabIndex` |
+| `ChartAnnotations` | `AccessibilityDescription`, `AccessibilityRole`, `Focusable` |
+| `ChartAnnotation` | `Description` |
+| `ChartZoomSettings` | `AccessibilityDescriptionFormat`, `AccessibilityRole`, `Focusable` |
+
+```razor
+<SfChart Title="Quarterly Revenue"
+         SubTitle="FY 2024"
+         AccessibilityDescription="Column chart of quarterly revenue"
+         AccessibilityRole="figure"
+         Focusable="true"
+         TabIndex="0">
+    <ChartTitleStyle AccessibilityDescription="Chart title" AccessibilityRole="heading" Focusable="true" />
+    <ChartSubTitleStyle AccessibilityDescription="Chart subtitle" AccessibilityRole="heading" Focusable="true" />
+    <ChartPrimaryXAxis Title="Quarter" Description="Quarter axis" TabIndex="1" ValueType="Syncfusion.Blazor.Charts.ValueType.Category" />
+    <ChartPrimaryYAxis Title="Revenue" Description="Revenue axis" TabIndex="2" />
+    <ChartLegendSettings Visible="true"
+                         AccessibilityDescriptionFormat="Selected the ${value} legend"
+                         AccessibilityRole="button"
+                         Focusable="true"
+                         TabIndex="0" />
+    <ChartZoomSettings EnableSelectionZooming="true"
+                       AccessibilityDescriptionFormat="Zoom toolbar"
+                       AccessibilityRole="toolbar"
+                       Focusable="true" />
+    <ChartAnnotations AccessibilityDescription="Annotations" AccessibilityRole="note" Focusable="true">
+        <ChartAnnotation X="Q2" Y="30" CoordinateUnits="Units.Point" Description="Peak quarter marker">
+            <ContentTemplate><div>Peak</div></ContentTemplate>
+        </ChartAnnotation>
+    </ChartAnnotations>
+    <ChartSeriesCollection>
+        <ChartSeries DataSource="@RevenueData" XName="Quarter" YName="Amount" Name="Revenue"
+                     Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column"
+                     AccessibilityDescription="Quarterly revenue series"
+                     AccessibilityDescriptionFormat="${series.name} : ${point.x}"
+                     AccessibilityRole="img"
+                     Focusable="true">
+            <ChartTrendlines>
+                <ChartTrendline Type="TrendlineTypes.Linear" Name="Trend"
+                                AccessibilityDescription="Linear trend of revenue"
+                                AccessibilityDescriptionFormat="${series.name}"
+                                AccessibilityRole="img"
+                                Focusable="true" />
+            </ChartTrendlines>
+        </ChartSeries>
+    </ChartSeriesCollection>
+</SfChart>
 ```
 
 ### High Contrast Modes
@@ -242,12 +296,6 @@ Implement proper focus indicators and management.
             <ChartEmptyPointSettings Mode="EmptyPointMode.Gap" />
         </ChartSeries>
     </ChartSeriesCollection>
-    
-    <ChartSelectionSettings Enable="true" Mode="Syncfusion.Blazor.Charts.SelectionMode.Point">
-        <ChartSelectionPattern>
-            <ChartSelectionPattern Type="SelectionPattern.Dots" />
-        </ChartSelectionPattern>
-    </ChartSelectionSettings>
 </SfChart>
 
 @code {
@@ -279,7 +327,7 @@ Configure chart to use specific locales for formatting.
 @using Syncfusion.Blazor.Charts
 @using System.Globalization
 
-<SfChart Title="International Sales" Locale="de-DE">
+<SfChart Title="International Sales">
     <ChartPrimaryXAxis Title="Monat" ValueType="Syncfusion.Blazor.Charts.ValueType.Category" />
     <ChartPrimaryYAxis Title="Verkäufe" LabelFormat="c2" />
     
@@ -607,7 +655,7 @@ Load and apply locale data dynamically.
     </select>
 </div>
 
-<SfChart Title="@ChartTitle" Locale="@SelectedLocale">
+<SfChart Title="@ChartTitle">
     <ChartPrimaryXAxis Title="@XAxisTitle" />
     <ChartPrimaryYAxis Title="@YAxisTitle" LabelFormat="c0" />
     
@@ -681,16 +729,10 @@ Ensure color choices meet WCAG 2.2 Level AA standards.
 ```razor
 @using Syncfusion.Blazor.Charts
 
-<SfChart Title="WCAG Compliant Chart">
+<SfChart Title="WCAG Compliant Chart" Palettes='new string[] { "#0066CC", "#E67300", "#00994D", "#CC0000" }'>
     <ChartPrimaryXAxis Title="Categories" />
     <ChartPrimaryYAxis Title="Values" />
     
-    <ChartPalettes>
-        <ChartPalette>#0066CC</ChartPalette>
-        <ChartPalette>#E67300</ChartPalette>
-        <ChartPalette>#00994D</ChartPalette>
-        <ChartPalette>#CC0000</ChartPalette>
-    </ChartPalettes>
     
     <ChartSeriesCollection>
         <ChartSeries DataSource="@ComplianceData" XName="Category" YName="Value" 
@@ -724,17 +766,10 @@ Use palettes designed for various types of color blindness.
 ```razor
 @using Syncfusion.Blazor.Charts
 
-<SfChart Title="Color-Blind Friendly Chart">
+<SfChart Title="Color-Blind Friendly Chart" Palettes='new string[] { "#0173B2", "#DE8F05", "#029E73", "#CC78BC", "#CA9161" }'>
     <ChartPrimaryXAxis Title="Years" />
     <ChartPrimaryYAxis Title="Growth Rate %" />
     
-    <ChartPalettes>
-        <ChartPalette>#0173B2</ChartPalette>
-        <ChartPalette>#DE8F05</ChartPalette>
-        <ChartPalette>#029E73</ChartPalette>
-        <ChartPalette>#CC78BC</ChartPalette>
-        <ChartPalette>#CA9161</ChartPalette>
-    </ChartPalettes>
     
     <ChartSeriesCollection>
         <ChartSeries DataSource="@SeriesA" XName="Year" YName="Rate" 
@@ -835,7 +870,7 @@ Provide pattern fills as alternatives to color coding.
 ```razor
 @using Syncfusion.Blazor.Charts
 
-<SfChart Title="Pattern-Based Chart">
+<SfChart Title="Pattern-Based Chart" SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Point" SelectionPattern="SelectionPattern.Dots">
     <ChartPrimaryXAxis Title="Segments" />
     <ChartPrimaryYAxis Title="Market Share %" />
     
@@ -845,14 +880,6 @@ Provide pattern fills as alternatives to color coding.
             <ChartSeriesBorder Width="2" Color="#000000" />
         </ChartSeries>
     </ChartSeriesCollection>
-    
-    <ChartSelectionSettings Enable="true">
-        <ChartSelectionPattern>
-            <ChartSelectionPattern Type="SelectionPattern.Dots" />
-            <ChartSelectionPattern Type="SelectionPattern.DiagonalForward" />
-            <ChartSelectionPattern Type="SelectionPattern.Crosshatch" />
-        </ChartSelectionPattern>
-    </ChartSelectionSettings>
 </SfChart>
 
 @code {
@@ -1051,7 +1078,7 @@ Recommended tools for validating chart accessibility:
 ```razor
 <!-- Fix: Add descriptive titles and labels -->
 <SfChart Title="Quarterly Sales Report" 
-         Description="Column chart showing sales data for each quarter">
+         AccessibilityDescription="Column chart showing sales data for each quarter">
     <ChartPrimaryXAxis Title="Quarter" />
     <ChartPrimaryYAxis Title="Sales in USD" />
 </SfChart>
@@ -1069,7 +1096,7 @@ Recommended tools for validating chart accessibility:
 
 ```razor
 <!-- Fix: Enable proper selection and zoom features -->
-<ChartSelectionSettings Enable="true" Mode="Syncfusion.Blazor.Charts.SelectionMode.Point" />
+<!-- SelectionMode is a parameter on SfChart: <SfChart SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Point"> -->
 <ChartZoomSettings EnableSelectionZooming="true" />
 ```
 

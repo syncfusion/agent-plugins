@@ -3,13 +3,19 @@ name: syncfusion-aspnetmvc-grid
 description: Implements Syncfusion EJ2 ASP.NET MVC Grid component for feature-rich data tables and grids. Use this when working with data display, sorting, filtering, grouping, aggregates, editing, or exporting. This skill covers grid configuration, CRUD operations, virtual scrolling or infinite scrolling,  hierarchy grids, state persistence, and advanced data management features for data-intensive applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Grids"
 ---
 
 # Syncfusion ASP.NET MVC Grid
 
 The Syncfusion EJ2 ASP.NET MVC Grid is a powerful data presentation component that provides comprehensive data management capabilities. It enables developers to create interactive, feature-rich data grids with built-in support for editing, filtering, sorting, grouping, paging, exporting, and much more.
+
+## ⚠️ Security & Trust Boundary
+ 
+- The Grid skill does not perform any remote data access.
+- All external API interaction is handled by a separate DataManager skill outside this skill’s trust boundary.
+
 
 ## When to Use This Skill
 
@@ -110,7 +116,6 @@ Use this skill when:
 - Text wrapping (AllowTextWrap)
 - Cell styling and customization
 - Cell events (QueryCellInfo)
-- DisableHtmlEncode property
 
 📄 **Read:** [references/frozen.md](references/frozen.md)
 - Freeze columns at grid edges
@@ -223,6 +228,15 @@ Use this skill when:
 - Custom toolbar items
 - Toolbar templates
 - Item customization and events
+
+📄 **Read:** [references/tool-panel.md](references/tool-panel.md)
+- Collapsible sidebar (`Columns`, `Filters`, `Edit`, `Custom` panels)
+- Column reordering and drag-and-drop grouping/aggregates
+- Bulk editing from the sidebar
+
+📄 **Read:** [references/status-bar.md](references/status-bar.md)
+- Built-in panels (`TotalRowCount`, `FilteredRowCount`, `TotalAndFilteredRowCount`, `SelectedRowCount`, `SelectedCellAggregates`)
+- Custom status bar panels and runtime access (`getStatusPanel`)
 
 📄 **Read:** [references/style-and-appearance.md](references/style-and-appearance.md)
 - Theme selection and application

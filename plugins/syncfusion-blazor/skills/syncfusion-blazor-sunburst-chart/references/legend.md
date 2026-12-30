@@ -79,7 +79,10 @@ The legend is hidden by default. Set `Visible` to `true` to render it.
                             ShapeWidth="14"
                             ShapeHeight="14"
                             ItemPadding="12"
-                            ToggleVisibility="true">
+                            ToggleVisibility="true"
+                            Focusable="true"
+                            AccessibilityDescription="Toggle a region on or off"
+                            AccessibilityRole="button">
         <SunburstLegendBorder Color="#BDBDBD" Width="1" />
         <SunburstLegendTextStyle FontSize="13px"
                                  FontFamily="Segoe UI"
@@ -105,6 +108,14 @@ When `ToggleVisibility` is `true`, selecting a legend item hides or restores its
                             ToggleVisibility="true" />
 </SfSunburstChart>
 ```
+
+**Requires:** `@using Syncfusion.Blazor.Charts`, package `Syncfusion.Blazor.Charts`, `AddSyncfusionBlazor()` registered.
+
+## Troubleshooting
+
+- Legend toggling is disabled while the chart is drilled down, or when `ToggleVisibility="false"`.
+- The legend is not rendered unless `Visible="true"` (default `false`).
+- `SunburstLegendClickEventArgs.Cancel` and `LegendItemRendering` (`Cancel`) are available to veto legend clicks or items; see [events](events.md).
 
 ## See also
 

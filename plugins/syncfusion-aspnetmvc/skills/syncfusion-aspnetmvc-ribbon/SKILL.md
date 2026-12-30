@@ -3,7 +3,7 @@ name: syncfusion-aspnetmvc-ribbon
 description: Implement the Syncfusion ASP.NET MVC Ribbon control with tabs, groups, and built-in items (Button, CheckBox, DropDown, SplitButton, ComboBox, ColorPicker, GroupButton, Gallery). Covers layouts (Classic/Simplified), backstage view, file menu, contextual tabs, keytips, tooltips, events, and dynamic methods. Use when building ribbon toolbars for ASP.NET MVC applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion ASP.NET MVC Ribbon Control
@@ -84,6 +84,7 @@ A comprehensive skill for implementing the Syncfusion EJ2 Ribbon control in ASP.
 📄 **Read:** [references/layouts-resizing.md](references/layouts-resizing.md)
 - Classic layout — item sizes (Large/Medium/Small), orientation (Row/Column)
 - Simplified layout — single-row mode, group overflow popup
+- Overflow priority for items (`OverflowPriority`, `RibbonOverflowPriority` values, overflow/restore order, group `Priority` difference)
 - Minimized state (`IsMinimized`)
 - Show/hide layout switcher (`HideLayoutSwitcher`)
 - Resize behavior and `AllowedSizes` / `ActiveSize`

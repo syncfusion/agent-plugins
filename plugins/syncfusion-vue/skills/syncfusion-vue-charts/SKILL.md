@@ -1,10 +1,10 @@
 ---
 name: syncfusion-vue-charts
-description: Implement interactive data visualization charts in Vue applications using Syncfusion Chart component. Always guide when users need to visualize data, create dashboards, display metrics, build analytics interfaces, or render multiple data series. Immediately assists with chart types, axes, legend, tooltips, customization, interactivity, and dynamic data updates.
+description: Implement interactive data visualization charts in Vue applications using Syncfusion Chart component. Use when users need to visualize data, create dashboards, display metrics, build analytics interfaces, render multiple data series, or explore WebGL GPU-accelerated rendering for large datasets. Covers chart types, axes, legends, tooltips, customization, interactivity, dynamic data updates, and WebGL Boost configuration. Also use for overlapping data labels, Smart Labels, or label relocation.
 metadata:
   author: "Syncfusion Inc"
   category: "Data Visualization"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion Vue Charts
@@ -18,6 +18,7 @@ This skill helps you whenever you need to:
 - **Build interactive interfaces** with zooming, selection, and events
 - **Customize chart appearance** with themes, colors, and styling
 - **Export or print** charts from your application
+- **WebGL GPU Acceleration:** Explore GPU-accelerated rendering for large datasets using the Boost module.
 
 ## What is the Vue Chart Component?
 
@@ -28,6 +29,7 @@ The Syncfusion Vue Chart is a powerful, interactive data visualization component
 - Multi-series support with synchronized rendering
 - Interactive features (zoom, pan, selection, crosshair)
 - Export to PDF/PNG/SVG and print functionality
+- WebGL Boost capabilities for GPU-accelerated rendering of large datasets (version 36.1.28 or later).
 - Real-time data updates without re-rendering the entire chart
 - Accessibility and localization support
 - Vue 2 and Vue 3 compatibility (with Composition and Options API)
@@ -102,6 +104,7 @@ provide("chart", [ColumnSeries, Category]);
 - Axis `Rotate45WithTrim` and `Rotate90WithTrim`
 - Data-label relocation and `SmartLabelSettingsModel`
 - Tooltip `args.data.rawData` behavior
+- `EmptyPointSettingsModel` with `xValueMode` and `xValueText`
 - Additional Resources
 
 ### WebMCP and AI Agent Integration
@@ -141,6 +144,26 @@ provide("chart", [ColumnSeries, Category]);
 - Logarithmic and date-time scales
 - Customizing axis appearance
 
+### Axis Break
+📄 **Read:** [references/axis-break.md](references/axis-break.md)
+- Hide an unused or large empty axis range with `breaks`
+- `enable`, `start`, `end`, and `gap`
+- `lineType`, `amplitude`, and `frequency` for break lines
+- `fill`, `opacity`, and `border` for gap appearance
+- Repeating breaks with `isRepeat`, `repeatEvery`, and `repeatUntil`
+
+### WebGL Boost Rendering
+
+📄 **Read:** [references/webgl-boost.md](references/webgl-boost.md)
+
+- The boostable series types
+- How the boost decision is made (chart and series thresholds)
+- Level of detail for x-sorted Line data
+- Reason codes for state and fallback events
+- Features that stay on SVG
+- Features that work on boosted series
+- Export and print behaviour
+
 ### Legend, Tooltip, and Crosshair
 📄 **Read:** [references/legend-and-tooltips.md](references/legend-and-tooltips.md)
 - Legend positioning and styling
@@ -157,6 +180,15 @@ provide("chart", [ColumnSeries, Category]);
 - Chart annotations (text, shapes, images)
 - Annotation positioning and styling
 - Dynamic updates to labels and annotations
+
+### Smart Labels
+
+📄 **Read:** [references/smart-labels.md](references/smart-labels.md)
+- Enable Smart Labels using `enableSmartLabels` and `marker.dataLabel`.
+- Prevent label overlapping using `labelIntersectAction`.
+- Relocate overlapping labels vertically or horizontally.
+- Customize label backgrounds, borders, connector lines, and pointer shapes.
+- Configure Smart Labels for supported chart series and dynamic data updates.
 
 ### Customization and Styling
 📄 **Read:** [references/customization-and-styling.md](references/customization-and-styling.md)
@@ -175,6 +207,13 @@ provide("chart", [ColumnSeries, Category]);
 - Event system (pointRender, seriesRender, etc.)
 - Drag and drop interactions
 - Click and double-click handlers
+
+### Empty Points
+📄 **Read:** [references/empty-points.md](references/empty-points.md)
+- `emptyPointSettings.mode` (`Gap`, `Zero`, `Drop`, `Average`) for empty y-values
+- `xValueMode` (`Gap`, `Drop`, `Show`) and `xValueText` for null x-values (Category axis only)
+- `mode: 'Drop'` category removal on Category axes
+- Runtime updates, expected output and common mistakes
 
 ### Export and Data Management
 📄 **Read:** [references/export-and-data-management.md](references/export-and-data-management.md)

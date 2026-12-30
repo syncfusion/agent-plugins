@@ -1,6 +1,6 @@
 # syncfusion-aspnetcore
 
-Syncfusion ASP.NET Core plugin for coding agents. It pairs the Syncfusion remote MCP endpoint with 70 skills from the ASP.NET Core skill pack, the assigned folded SDK skills and the Syncfusion onboarding skill.
+Syncfusion ASP.NET Core plugin for coding agents. It pairs the Syncfusion remote MCP endpoint with 71 skills from the ASP.NET Core skill pack and the assigned folded SDK skills.
 
 This plugin follows [Agent Plugins 1.0](https://agent-plugins.org/specification). The files under `.claude-plugin/`, `mcp.json` and `.mcp.json` are generated; do not edit them by hand.
 
@@ -60,7 +60,8 @@ Add this to your client's own MCP configuration, not to the plugin's files. Some
 ## Contents
 
 - `plugin.json` and `mcp.json`: Agent Plugins 1.0 manifest and MCP server configuration.
-- `skills/`: 70 skills.
+- `skills/`: 71 skills.
+- `commands/`: `/syncfusion-setup` and `/syncfusion-upgrade`. Copilot reads its copy in `com.github.copilot/commands/`.
 - `.claude-plugin/plugin.json` and `.mcp.json`: generated Claude Code variant.
 - `CHANGELOG.md`: changes in each version.
 

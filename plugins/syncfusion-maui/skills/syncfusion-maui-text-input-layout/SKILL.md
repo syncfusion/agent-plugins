@@ -3,7 +3,7 @@ name: syncfusion-maui-text-input-layout
 description: Implements Syncfusion .NET MAUI Text Input Layout (SfTextInputLayout). Use when adding decorative elements like floating labels, icons, assistive labels, or containers to Entry, Editor, Autocomplete, or ComboBox controls. Covers text input layout setup, hint labels, helper text, error messages, character counter, and password visibility toggle.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing .NET MAUI Text Input Layout
@@ -73,6 +73,8 @@ Use this skill when users need to:
 ### Hints and Assistive Labels
 📄 **Read:** [references/hints-and-labels.md](references/hints-and-labels.md)
 - Hint/floating label (Hint, ShowHint)
+- Custom hint view (HintView) for rich hint content such as icons and styled text
+- Hint truncation (HintLineBreakMode) to wrap or truncate long hint text
 - Fixed hint position (IsHintAlwaysFloated)
 - Helper text (HelperText, ShowHelperText)
 - Error text (ErrorText, HasError)

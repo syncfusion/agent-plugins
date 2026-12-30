@@ -3,7 +3,7 @@ name: syncfusion-winui-linear-gauge
 description: Implements Syncfusion WinUI Linear Gauge (SfLinearGauge) control for data visualization in desktop applications. Use this when building progress indicators, temperature displays, or data measurement gauges in WinUI. This skill covers axis configuration, pointer types (bar and shape), range customization, and animation.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # WinUI Linear Gauge (SfLinearGauge)
@@ -54,66 +54,66 @@ Use this skill when you need to:
 
 ### Getting Started
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
-- Creating a WinUI 3 desktop application
-- Installing Syncfusion.Gauge.WinUI NuGet package
-- Adding Linear Gauge control in XAML
-- Adding Linear Gauge control in C#
-- Adding axis to the gauge
-- Adding ranges for value visualization
-- Adding bar pointers
-- Adding marker pointers (shape and content)
-- Complete working example
+- Create a WinUI 3 desktop application
+- Install Syncfusion.Gauge.WinUI NuGet package
+- Add Linear Gauge control in XAML
+- Add Linear Gauge control in C#
+- Add axis to the gauge
+- Add ranges for value visualization
+- Add bar pointers
+- Add marker pointers (shape and content)
+- Follow the complete working example
 
 ### Axis Customization
 📄 **Read:** [references/axis-customization.md](references/axis-customization.md)
-- Setting minimum and maximum values
-- Configuring intervals between labels
-- Axis direction customization (IsInversed)
-- Mirrored axis support (IsMirrored)
-- Axis orientation (horizontal/vertical)
-- Maximum labels count per 100 pixels
-- Axis line styling (stroke, thickness, color)
-- Axis line visibility control
-- Label customization (fonts, colors, formats)
-- Label templates for custom appearance
-- Label visibility and placement (inside/outside)
-- Label position and offset adjustment
-- Tick customization (major and minor ticks)
-- Tick styling and dashed patterns
-- Tick placement and offset
-- Custom scale ranges (logarithmic, etc.)
+- Set minimum and maximum values
+- Configure intervals between labels
+- Customize axis direction (IsInversed)
+- Mirror the axis (IsMirrored)
+- Set axis orientation (horizontal/vertical)
+- Limit the maximum labels count per 100 pixels
+- Style the axis line (stroke, thickness, color)
+- Control axis line visibility
+- Customize labels (fonts, colors, formats)
+- Apply label templates for custom appearance
+- Set label visibility and placement (inside/outside)
+- Adjust label position and offset
+- Customize ticks (major and minor)
+- Style ticks and dashed patterns
+- Set tick placement and offset
+- Define custom scale ranges (logarithmic, etc.)
 
 ### Ranges
 📄 **Read:** [references/ranges.md](references/ranges.md)
-- Setting start and end values for ranges
-- Range width customization (StartWidth, MidWidth, EndWidth)
-- Equal vs. different width ranges
-- Background color customization
-- Gradient brush support with multiple stops
-- Range position (inside/outside/cross axis)
-- Using range colors for axis elements
-- Range child content support for labels
+- Set start and end values for ranges
+- Customize range width (StartWidth, MidWidth, EndWidth)
+- Choose equal or different width ranges
+- Customize the background color
+- Apply gradient brushes with multiple stops
+- Set range position (inside/outside/cross axis)
+- Use range colors for axis elements
+- Add child content to ranges for labels
 
 ### Pointers
 📄 **Read:** [references/pointers.md](references/pointers.md)
-- Overview of three pointer types
-- Bar Pointer implementation and customization
-- Shape Pointer with built-in and custom shapes
-- Content Pointer for text, images, and icons
-- Multiple pointers on single gauge
-- Pointer dragging and interactivity
-- Pointer events (ValueChangeStarted, ValueChanging, ValueChanged, ValueChangeCompleted)
-- Pointer positioning and anchoring
-- Pointer sizing and styling
+- Review the three pointer types
+- Implement and customize the Bar Pointer
+- Use the Shape Pointer with built-in and custom shapes
+- Use the Content Pointer for text, images, and icons
+- Add multiple pointers to a single gauge
+- Enable pointer dragging and interactivity
+- Handle pointer events (ValueChangeStarted, ValueChanging, ValueChanged, ValueChangeCompleted)
+- Position and anchor pointers
+- Size and style pointers
 
 ### Animation
 📄 **Read:** [references/animation.md](references/animation.md)
-- Enabling pointer animation
-- Animation duration configuration
-- Animation easing functions
-- Applying animation to bar pointers
-- Applying animation to marker pointers
-- Custom animation timing and effects
+- Enable pointer animation
+- Configure animation duration
+- Apply animation easing functions
+- Apply animation to bar pointers
+- Apply animation to marker pointers
+- Customize animation timing and effects
 
 ## Quick Start Example
 
@@ -156,37 +156,9 @@ using Syncfusion.UI.Xaml.Gauges;
 </Window>
 ```
 
-### 3. Or Create Programmatically (C#)
+For creating the gauge in C# code, see [references/getting-started.md](references/getting-started.md).
 
-```csharp
-using Syncfusion.UI.Xaml.Gauges;
-
-namespace GaugeApp
-{
-    public sealed partial class MainWindow : Window
-    {
-        public MainWindow()
-        {
-            this.InitializeComponent();
-            
-            // Create gauge programmatically
-            SfLinearGauge sfLinearGauge = new SfLinearGauge();
-            sfLinearGauge.Axis.Minimum = 0;
-            sfLinearGauge.Axis.Maximum = 100;
-            sfLinearGauge.Axis.Interval = 10;
-            
-            // Add bar pointer
-            BarPointer barPointer = new BarPointer();
-            barPointer.Value = 60;
-            sfLinearGauge.Axis.BarPointers.Add(barPointer);
-            
-            this.Content = sfLinearGauge;
-        }
-    }
-}
-```
-
-### 4. Set Pointer Value (Optional)
+### 3. Set Pointer Value (Optional)
 
 ```csharp
 // Update pointer value

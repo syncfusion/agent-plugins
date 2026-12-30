@@ -1,9 +1,9 @@
 ---
 name: syncfusion-blazor-charts
-description: Implement Syncfusion Blazor Chart (SfChart) component for comprehensive data visualization. Use this when creating line charts, bar/column charts, area charts, financial charts, or statistical visualizations. This skill covers 30+ chart types including scatter plots, bubble charts, candlestick charts, and specialized charts like waterfall, histogram, and polar charts for Blazor applications.
+description: Implement Syncfusion Blazor Chart (SfChart) component for comprehensive data visualization. Use this when creating line charts, bar/column charts, area charts, financial charts, or statistical visualizations. Also use it for drill down with breadcrumbs, point selection and highlighting, legend toggle and linked series visibility, and data adaptors with SfDataManager. This skill covers 30+ chart types including scatter plots, bubble charts, candlestick charts, and specialized charts like waterfall, histogram, and polar charts for Blazor applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -23,7 +23,7 @@ Use this skill when you need to:
 - **Display comparative data** with stacked or grouped charts
 - **Show range-based data** with range area/column charts
 - **Create polar or radar charts** for circular data representation
-- **Add interactive features** like tooltips, zooming, crosshair, selection
+- **Add interactive features** like tooltips, zooming, crosshair, selection, highlighting, drill down, linked legend visibility
 - **Customize chart appearance** with themes, gradients, annotations
 - **Handle dynamic data** with live updates and data editing
 - **Implement accessible charts** with ARIA support and internationalization
@@ -237,6 +237,20 @@ Topics covered:
 - Zoom toolbar configuration
 - Pan functionality
 - User interaction events
+- Selection and highlighting members (SelectionMode, HighlightMode, patterns, legend highlight)
+
+### Drill Down
+
+📄 **Read:** [references/drill-down.md](references/drill-down.md)
+
+Use this when: drilling into a point to a deeper data level, showing a breadcrumb, or handling `OnDrillDownStarting`/`OnDrillUpCompleted`, `DrillUpAsync`, `ResetDrillDownLevelAsync`, `DrillDownField`.
+
+### Linked Series Visibility, Legend Toggle, Data Adaptors
+
+- Linked legend items (`LegendGroup`), `ToggleVisibility`, legend `EnableHighlight`: [references/legend.md](references/legend.md)
+- Remote data with `SfDataManager` adaptors and `Query`: [references/data-handling.md](references/data-handling.md)
+
+- `NoDataTemplate`: [references/api-reference.md](references/api-reference.md)
 
 ---
 
@@ -341,18 +355,6 @@ Use this for common implementation scenarios:
 - Adding threshold lines
 - Custom tooltip tables
 
-Topics covered:
-- Dynamic series management
-- Axis visibility control
-- Date conversion techniques
-- Dynamic point updates
-- Lazy loading patterns
-- Live chart implementation
-- Selection data retrieval
-- Chart synchronization
-- Threshold line implementation
-- Custom tooltip tables
-
 ---
 
 ## Public Methods Reference
@@ -430,18 +432,23 @@ The `SfChart` component provides several public methods for programmatic control
 <ChartCrosshairSettings Enable="true">
     <ChartCrosshairLine Width="1" Color="#666"></ChartCrosshairLine>
 </ChartCrosshairSettings>
-
-<!-- ❌ WRONG - DashArray NOT supported on ChartCrosshairLine -->
-<ChartCrosshairLine Width="1" Color="#666" DashArray="5,5"></ChartCrosshairLine>
 ```
 
 **Supported ChartCrosshairLine Properties:**
 - `Width` - Line width (number)
 - `Color` - Line color (string)
 
-**NOT Supported:**
-- ❌ `DashArray` - Will cause runtime error
-- ❌ `Opacity` - Not available on this component
+`ChartCrosshairLine` accepts only `Width` and `Color`. `DashArray` is set on `ChartCrosshairSettings` itself:
+
+```razor
+<!-- ✅ CORRECT - DashArray on ChartCrosshairSettings -->
+<ChartCrosshairSettings Enable="true" DashArray="5,5">
+    <ChartCrosshairLine Width="1" Color="#666"></ChartCrosshairLine>
+</ChartCrosshairSettings>
+
+<!-- ❌ WRONG - ChartCrosshairLine has no DashArray -->
+<ChartCrosshairLine DashArray="5,5"></ChartCrosshairLine>
+```
 
 #### Striplines - Use Plural Form
 ```razor
@@ -638,11 +645,13 @@ Here's a minimal example to create a column chart with data:
   - `EnablePinchZooming` - Enable pinch zoom (touch devices)
   - `EnablePan` - Enable panning
   - `Mode` - Zoom mode (X, Y, XY)
-- `SelectionMode` - Selection behavior (see SelectionMode enum)
+- `SelectionMode` - Selection behavior (see SelectionMode enum); also `SelectionPattern`, `AllowMultiSelection`, `HighlightMode`, `HighlightPattern`
+- `ChartDrillSettings` / `ChartBreadcrumbSettings` - Drill down (see [drill-down.md](references/drill-down.md))
+- `ChartSeries.LegendGroup` - Link series to one legend item
 - `ChartCrosshairSettings` - Crosshair configuration
   - `Enable` - Show/hide crosshair
   - `LineType` - Crosshair line type (Vertical, Horizontal, Both)
-  - `ChartCrosshairLine` - Line style (Width, Color ONLY - NO DashArray)
+  - `ChartCrosshairLine` - Line style (Width, Color)
 
 ### Visual Elements
 - `ChartMarker` - Data point markers

@@ -67,7 +67,7 @@ Category axes display text labels for discrete categories. Ideal for comparing v
 
 ### Category Axis with Label Placement
 
-Control label placement using the `LabelPlacement` property with options BetweenTicks or OnTicks. This property determines where labels are positioned relative to axis ticks.
+Control label placement using the `LabelPlacement` property with options BetweenTicks or OnTicks (default `OnTicks`). This property determines where labels are positioned relative to axis ticks.
 
 ```cshtml
 @using Syncfusion.Blazor.Chart3D
@@ -731,8 +731,7 @@ Create multiple axes using the `Chart3DAxes` collection and configure secondary 
    - Choose intervals that make sense for your data
 
 3. **Label Placement**:
-   - Use BetweenTicks (default) for most scenarios
-   - Use OnTicks when precise alignment is needed
+   - Default is `OnTicks`; set `BetweenTicks` for category axes so labels sit between ticks.
 
 4. **Performance Considerations**:
    - Avoid too many axis labels (use appropriate intervals)

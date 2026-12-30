@@ -16,6 +16,7 @@
 - [Selection and Highlighting](#selection-and-highlighting)
   - [Enable Selection](#enable-selection)
   - [Selection Events](#selection-events)
+  - [Shape Selected Coordinates](#shape-selected-coordinates)
   - [Enable Highlighting](#enable-highlighting)
 - [Event Handling](#event-handling)
   - [Common Events](#common-events)
@@ -558,6 +559,100 @@ components: {
 };
 </script>
 ```
+
+### Shape Selected Coordinates
+
+The `shapeSelected` event arguments include `x` and `y`. They hold the viewport coordinates (`clientX` and `clientY`) of the interaction that selected the shape. Use them to place a popup, context menu or annotation at the selected shape.
+
+Check that `x` and `y` exist before you use them. Set the popup position with `px` units and `position: fixed`, so the popup uses the same coordinate space as `x` and `y`.
+
+```vue
+<template>
+  <div id="app">
+    <div class="wrapper">
+      <ejs-maps :layers="layers" @shapeSelected="onShapeSelected">
+      </ejs-maps>
+      <div
+        v-if="popup.visible"
+        class="shape-popup"
+        :style="{ left: popup.x + 'px', top: popup.y + 'px' }">
+        {{ popup.text }}
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import { MapsComponent, Selection } from '@syncfusion/ej2-vue-maps';
+import { world_map } from './world-map.js';
+
+export default {
+  name: "App",
+  components: {
+    "ejs-maps": MapsComponent
+  },
+  provide: {
+    maps: [Selection]
+  },
+  data () {
+    return {
+      layers: [{
+        shapeData: world_map,
+        shapeDataPath: 'name',
+        shapePropertyPath: 'name',
+        selectionSettings: {
+          enable: true,
+          fill: 'green',
+          border: { color: 'white', width: 2 }
+        }
+      }],
+      popup: {
+        visible: false,
+        x: 0,
+        y: 0,
+        text: ''
+      }
+    }
+  },
+  methods: {
+    onShapeSelected(args) {
+      if (args.x === undefined || args.y === undefined) {
+        this.popup.visible = false;
+        return;
+      }
+      // Vue template interpolation sets text, so no innerHTML is used.
+      this.popup = {
+        visible: true,
+        x: args.x,
+        y: args.y,
+        text: 'X: ' + args.x + ', Y: ' + args.y
+      };
+    }
+  }
+}
+</script>
+
+<style>
+  .wrapper {
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .shape-popup {
+    position: fixed;
+    z-index: 1000;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    pointer-events: none;
+  }
+</style>
+```
+
+Use Vue text interpolation (`{{ }}`) or `textContent` for popup text. Do not use `v-html` or `innerHTML`. Shape and property values come from data, so they must not be inserted as HTML.
 
 ### Enable Highlighting
 

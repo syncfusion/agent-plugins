@@ -3,7 +3,7 @@ name: syncfusion-dotnet-pdf
 description: Create, read, edit, secure, sign, and convert PDF documents (.pdf) using Syncfusion PDF Library for .NET. Use this skill for PDF processing and document automation when the user asks to generate PDF files, modify PDF content, add security or signatures, extract text or images, merge or split PDFs, or perform PDF/A conversion using C# code or CSX execution.
 metadata:
   author: Syncfusion Inc
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 ## PDF Document Processing
@@ -14,11 +14,11 @@ Create, read, write, and convert PDF files using the Syncfusion PDF Library. Thi
  
 ## Key Capabilities
  
-- **Create & Edit:** PDF files from scratch, text, images (various formats), tables, shapes, paragraphs, headings, styles, lists, hyperlinks, bookmarks, headers/footers, watermarks, template management, metadata editing
+- **Create & Edit:** PDF files from scratch, text, images (various formats), bitmap image stencil masking (`PdfStencilMask`), tables, shapes, paragraphs, headings, styles, lists, hyperlinks, bookmarks, headers/footers, watermarks, template management, metadata editing
 - **Forms & Interactive Elements:** Create, fill, and flatten forms (AcroForms and XFA), bookmarks, annotations, attachments, buttons, and content controls
-- **Advanced Features:** Comments, layers (add, remove, flatten), PDF portfolios, JavaScript execution, 3D model embedding and interaction, rich media content (audio/video), optical character recognition (Tesseract engine), text redaction, image redaction, digital signatures and validation
+- **Advanced Features:** Comments, layers (add, remove, flatten), PDF portfolios, JavaScript execution, 3D model embedding and interaction, rich media content (audio/video), optical character recognition (Tesseract engine), text redaction, image redaction, digital signatures (including quantum-safe ML-DSA and composite certificates) and validation
 - **Conversion:** SVG to PDF, XPS to PDF, PDF to PDF/A conformance
-- **Extraction:** Extract text and images from PDF documents
+- **Extraction:** Extract text and images from PDF documents; retrieve character glyph bounding boxes with `TextGlyph.GlyphBox` in `ExtractText` and `MatchedItem.TextGlyphs` in `FindText`
 - **Security:** Password encryption/decryption, advanced encryption standards, document protection with editable ranges, macro management, digital signing capabilities
 - **Barcodes & Standards:** 1D barcodes, 2D barcodes, ZUGFeRD invoice support, PDF/A-1B, PDF/A-1A, PDF/A-2B, PDF/A-2A, PDF/A-2U, PDF/A-3B, PDF/A-3A, PDF/A-3U, PDF/A-4, PDF/A-4E, PDF/A-4F, PDF/X1-A conformances, Accessible PDF/Tagged PDF (PDF/UA) with Section 508 compliance
 - **Additional Operations:** Merge and split PDF files, open and modify existing PDF files, compress PDF files, corrupted PDF detection.
@@ -75,25 +75,25 @@ All templates and snippets are in the `references/` folder:
 |---|---|
 | **template.csx** | Core CSX script template (used in Mode 2) |
 | **document-structure.md** | Document lifecycle: create, save, close; sections and page setup |
-| **open-pdf.md** | Open existing PDFs from file stream, byte array, encrypted files, corrupted documents, and cloud storage (Azure Blob, AWS S3, Google Drive, Google Cloud Storage, Dropbox) |
+| **open-pdf.md** | Open existing PDFs from file stream, byte array, encrypted files, corrupted documents, and cloud storage (Azure Blob, AWS S3, Google Drive, Google Cloud Storage, Dropbox); configure per-stream and document-wide decompression memory limits using PdfLoadOptions.MaxDecompressedStreamSize and PdfLoadOptions.MaxDocumentDecompressedSize |
 | **save-pdf.md** | Save new and loaded PDFs to file path, MemoryStream, byte array, and cloud storage (Azure Blob, AWS S3, Google Drive, Google Cloud Storage, Dropbox) |
 | **pages.md** | Add, insert, remove, rotate, rearrange, import, and configure pages; page count, blank detection, page labels, section numbering, PageAdded event, and page-level actions |
 | **pdf-graphics.md** | Working with PdfGraphics: text, images, and shapes |
 | **shapes.md** | Draw shapes: lines, rectangles, ellipses, polygons, arcs, bezier curves, paths |
 | **brushes.md** | Fill shapes with solid, linear gradient, radial gradient, tiling, and hatch brushes; PdfBrushes static colors; combine pen and brush |
-| **images.md** | Insert, draw, replace, remove, clip, transform, and paginate raster images (JPEG, PNG, BMP, GIF, TIFF, ICO); image masking; multi-page TIFF to PDF; unit conversion for image placement |
+| **images.md** | Insert, draw, replace, remove, clip, transform, and paginate raster images (JPEG, PNG, BMP, GIF, TIFF, ICO); bitmap stencil masking (`PdfStencilMask`: target alpha, packed samples, external mask sources, inversion); TIFF image masking; multi-page TIFF to PDF; unit conversion for image placement |
 | **text.md** | Draw text with standard, TrueType, OpenType, and CJK fonts; alignment, RTL, complex scripts, HTML styled text, multi-column, paginated text flow, ordered/unordered lists, string measurement, text clipping detection, and unit conversion |
 | **conversions.md** | Conversion guidance for scenarios such as complex HTML-to-PDF conversion that require converter APIs instead of direct drawing APIs |
 | **merge-pdf.md** | Merge multiple PDFs into one file |
 | **split-pdf.md** | Divide a single PDF into separate files |
-| **compress-pdf.md** | Reduce and optimize PDF file size |
-| **extract-text.md** | Retrieve text content from PDFs and find text within it|
+| **compress-pdf.md** | Reduce and optimize PDF file size; downsample images to a target DPI, choose a downsampling algorithm, and encode images as JPEG 2000 (`JPXDecode`) |
+| **extract-text.md** | Extract text with line, word, and character bounds; retrieve font-metric glyph boxes with `TextGlyph.GlyphBox`; find text and access matched glyphs through `MatchedItem.TextGlyphs` |
 | **extract-image.md** | Extract images and image metadata (bounds, index) from PDF pages and entire documents using PdfPageBase and PdfDocumentExtractor |
 | **ocr.md** | Perform OCR on scanned PDFs and images using Tesseract; supports region OCR, rotated pages, layout result, page segmentation modes, engine modes, image enhancement, whitelist/blacklist, Unicode, and image-to-PDF conversion |
 | **tables.md** | Build tables in PDFs using PdfGrid |
 | **headers-and-footers.md** | Add headers and footers with automatic fields and dynamic content |
 | **bookmarks.md** | Create and manage PDF bookmarks (outline navigation) |
-| **attachments.md** | Add, manage, and extract file attachments in PDFs |
+| **attachments.md** | Add, manage, and extract file attachments in PDFs; get and set attachment file keys using PdfAttachment.Key |
 | **security.md** | Encrypt and protect PDFs with passwords and permissions |
 | **actions.md** | Add interactive actions, triggers, and JavaScript to PDFs |
 | **hyperlinks.md** | Add web URL links, internal document navigation, and external file links using PdfTextWebLink, PdfDocumentLinkAnnotation, and PdfFileLinkAnnotation |
@@ -102,12 +102,12 @@ All templates and snippets are in the `references/` folder:
 | **layers.md** | Create and manage layers (optional content) in PDFs |
 | **metadata.md** | Work with document and image XMP metadata; properties schemas and custom fields |
 | **redact.md** | Redaction examples and usage (text/image/pattern/regex-based redaction) |
-| **digital-sign.md** | Digital signature examples: basic signing → advanced (TSA, LTV, external sign) |
+| **digital-sign.md** | Digital signature examples: basic signing → advanced (TSA, LTV, external sign); lock form fields when a signature field is signed; verify certificate chains and revocation data offline; quantum-safe ML-DSA-65 and composite ML-DSA-44 + Ed25519 signing and validation |
 | **import-export-annotation.md** | Import and export annotations (FDF, XFDF, JSON) — file, stream, and round-trip workflows |
 | **pdf-forms.md** | Create, fill, modify, flatten, and manage AcroForm fields (text box, combo box, radio button, list box, check box, signature, button); covers field properties, visibility, read-only, auto-naming, complex script, and appearance |
 | **import-export-form.md** | Import and export AcroForm field data (FDF, XFDF, JSON) — fill, export, round-trip, and flatten |
-| **annotations.md** | Add, modify, remove, flatten PDF annotations (popup, free text, line, stamp, ink, markup, URI, redaction, cloud border, and more) |
-| **barcode.md** | Add 1D (Code 39, EAN-13, EAN-8, Codabar, Code 93, Code 128, PDF417) and 2D (QR, DataMatrix) barcodes; export barcodes as images |
+| **annotations.md** | Add, modify, remove, flatten PDF annotations (popup, free text, line, stamp, ink, markup, URI, redaction, cloud border, and more); set native PDF name entries with `SetNameEntry` |
+| **barcode.md** | Add 1D (Code 39, EAN-13, EAN-8, Codabar, Code 93, Code 128, PDF417) and 2D (QR, DataMatrix) barcodes; export barcodes as images; add barcode form fields that encode other form field values |
 | **colorspace.md** | Work with DeviceGray, DeviceRGB, DeviceCMYK, and ICC-based color spaces for drawing and images |
 | **conformance.md** | Produce PDF/A (1B, 2B, 3B) and PDF/X compliant files; convert existing PDFs to conformance standards |
 | **named-destinations.md** | Add, modify, remove, and link named destinations for in-document and URL-based navigation |

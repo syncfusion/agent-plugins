@@ -1,9 +1,9 @@
 ---
 name: syncfusion-blazor-accumulation-chart
-description: Implement Syncfusion Blazor Accumulation Chart (SfAccumulationChart) for proportional data visualization. Use this when creating pie charts, doughnut charts, funnel charts, or pyramid charts. This skill covers data labels, legends, tooltips, slice grouping, and part-to-whole visualizations in Blazor applications.
+description: Implement Syncfusion Blazor Accumulation Chart (SfAccumulationChart) for proportional data visualization. Use this when creating pie charts, doughnut charts, funnel charts, or pyramid charts. This skill covers data labels, legends, tooltips, center label templates, selection, highlighting, data binding and adaptors, slice grouping, and part-to-whole visualizations in Blazor applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -31,12 +31,15 @@ Use this skill when you need to:
 - **Group small slices** to improve readability
 - **Handle user interactions** with tooltips, selection, and events
 - **Create accessible charts** with ARIA support and keyboard navigation
+- **Add center label templates** (`Template`/`HoverTemplate`) to doughnut charts
+- **Select or highlight points**, toggle legend visibility, and handle drill-down scenarios
+- **Bind remote data** with `SfDataManager`/data adaptors or show a no-data template
 
 ## Component Overview
 
 The Syncfusion Blazor Accumulation Chart component specializes in circular and triangular visualizations for proportional data:
 
-- **4 Chart Types:** Pie, Doughnut, Funnel, Pyramid
+- **Chart Types:** Pie (and Doughnut via `InnerRadius`), Funnel, Pyramid
 - **Data Labels:** Smart positioning, connector lines, templates, text wrapping
 - **Legends:** Customizable positioning, paging, click behavior
 - **Tooltips:** Formatted display, custom templates
@@ -46,7 +49,11 @@ The Syncfusion Blazor Accumulation Chart component specializes in circular and t
 - **Customization:** Gradients, annotations, themes, colors, borders
 - **Interactivity:** Selection, explosion, hover effects, animations
 - **Accessibility:** WCAG compliance, ARIA support, keyboard navigation
-- **Export:** Print support, image export
+- **Export:** Print support, image export (PNG, JPEG, SVG, PDF, XLSX, CSV)
+- **Selection and Highlighting:** `SelectionMode`, `IsMultiSelect`, `HighlightMode`, patterns, legend/tooltip highlight
+- **Data Binding:** Local data, `SfDataManager` remote data/adaptors, `Query`, `NoDataTemplate`
+- **Templates:** Center label (`Template`/`HoverTemplate`), data label, tooltip, legend item, no-data
+- **Drill Down:** Not built in; emulate with `OnPointClick` (see animation-events.md)
 
 ## Documentation and Navigation Guide
 
@@ -189,7 +196,7 @@ Topics covered:
 - Custom templates with HTML
 - Border, fill, and font styling
 - Animation settings
-- Shared tooltips (if applicable)
+- `EnableHighlight`, `EnableMarker`, `EnableTextWrap`, fade-out duration
 
 ---
 
@@ -205,11 +212,9 @@ Use this when:
 - Implementing hover-based center text updates
 
 Topics covered:
-- Center label Text property
-- TextStyle customization (font, size, color)
-- Dynamic text with templates
-- Hover-based text updates using events
-- Center label visibility control
+- Center label `Text`, `Format`, `HoverTextFormat`, `HoverFormat`
+- `Template` / `HoverTemplate` (center label template) and their limits
+- `AccumulationChartCenterLabelFont` (font, size, color), `XOffset`/`YOffset`
 - Use cases and best practices
 
 ---
@@ -252,15 +257,19 @@ Use this when:
 - Implementing custom interactions
 - Accessing chart lifecycle events
 - Working with series and point rendering events
+- Enabling point selection, multi-select, selection patterns, highlighting on hover
+- Drill-down scenarios (not built in)
 
 Topics covered:
 - **Animation:** Enable, duration, delay configuration
-- **Chart Events:** Load, Loaded, BeforeResize, Resized
-- **Point Events:** OnPointClick, OnPointMove, PointRender
-- **Series Events:** SeriesRender, OnLegendClick
-- **Data Label Events:** OnDataLabelRender, TextRender
-- **Selection:** OnSelectionComplete, selection mode
-- **Tooltip Events:** TooltipRender
+- **Chart Events:** Loaded, SizeChanged
+- **Point Events:** OnPointClick, OnPointRender
+- **Legend Events:** OnLegendItemRender, OnLegendClick
+- **Data Label Events:** OnDataLabelRender
+- **Selection:** OnSelectionChanged, SelectionMode, IsMultiSelect, SelectionPattern, SelectedDataIndexes
+- **Highlighting:** HighlightMode, HighlightPattern, HighlightColor, legend/tooltip EnableHighlight
+- **Tooltip/Export Events:** TooltipRender, Exporting, OnExportComplete, OnPrintComplete
+- **Drill Down:** not built in; emulate via OnPointClick
 - Event data structures and parameters
 - Practical event handling examples
 
@@ -281,13 +290,13 @@ Use this when:
 
 Topics covered:
 - **Accessibility:** WCAG 2.1 compliance features
-- **ARIA:** Role, label, and description attributes
+- **Descriptions:** `Description` on legend settings and annotations
 - **Keyboard:** Tab navigation and selection
 - **Screen Readers:** Alternative text and descriptions
 - **Printing:** Print method and configuration
-- **Export:** Image export (PNG, JPG, SVG)
-- **RTL:** Right-to-left language support
-- **Localization:** Culture-specific formatting
+- **Export:** PNG, JPEG, SVG, PDF, XLSX, CSV via `ExportAsync`
+- **RTL:** `EnableRtl`
+- **Culture:** formatting follows `CultureInfo.CurrentCulture`
 
 ---
 
@@ -306,12 +315,21 @@ Use this when:
 
 Topics covered:
 
-- **Common Enums:** AccumulationType, AccumulationLabelPosition, GroupMode, LegendPosition, ExportType
-- **Key Properties:** Type, InnerRadius, Radius, GroupTo, GroupMode, Visible, Enable
+- **Enums:** every public enum with values (AccumulationType, SelectionPattern, GroupMode, PyramidMode, ConnectorType, EmptyPointMode, ...)
+- **Parameters:** all chart, series and child-component parameters with defaults
+- **Events, Templates, Models:** full lists
 - **Public Methods:** ExportAsync, PrintAsync, Refresh, SetAnnotationValueAsync
 - **Critical Usage Notes:** Center label restrictions, GroupTo semantics, enum qualification
 - **Common Patterns:** Basic pie, doughnut with center label, grouping examples
 - **Troubleshooting:** Label overlap, center label issues, enum compilation errors
+
+---
+
+### Data Binding and Data Adaptors
+
+📄 **Read:** [references/data-binding.md](references/data-binding.md)
+
+Use this when: binding local or remote data, using `SfDataManager`/adaptors, filtering with `Query`, or showing a `NoDataTemplate`.
 
 ---
 
@@ -437,14 +455,14 @@ Here's a minimal pie chart implementation:
 - **Height/Width:** Chart dimensions
 - **Theme:** Visual theme (Bootstrap5, Material, Fluent, etc.)
 - **EnableAnimation:** Enable/disable load animation
-- **SelectionMode:** Point or Series selection
+- **SelectionMode:** `None` or `Point`
 - **Background:** Chart background color
 
 ### AccumulationChartSeries
 - **DataSource:** Data collection to visualize
 - **XName:** Property name for category/label
 - **YName:** Property name for values
-- **Type:** Pie (default), Doughnut, Funnel, Pyramid
+- **Type:** `Pie` (default; doughnut = `InnerRadius` > 0), `Funnel`, `Pyramid`
 - **InnerRadius:** Doughnut inner radius percentage
 - **Radius:** Overall chart radius
 - **StartAngle/EndAngle:** Arc positioning
@@ -484,7 +502,7 @@ await chart.ExportAsync(ExportType.PNG, "chart.png");
 ```
 
 **Parameters:**
-- `type` (ExportType): PNG, JPEG, SVG, or PDF
+- `type` (ExportType): PNG, JPEG, SVG, PDF, XLSX, or CSV
 - `fileName` (string): Name of the exported file
 - `orientation` (PdfPageOrientation?): PDF orientation (Portrait/Landscape), optional
 - `allowDownload` (bool): Whether to download the file, default is true

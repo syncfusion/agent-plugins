@@ -1,9 +1,9 @@
 ---
 name: syncfusion-aspnetcore-charts
-description: Implements Syncfusion ASP.NET Core Chart (SfChart) for data visualization. Use this when building charts, visualizing time-series or categorical data, or creating dashboards. Covers series configuration (line, bar, pie), axes, tooltips, legends, and customization for ASP.NET Core applications.
+description: Implements Syncfusion ASP.NET Core Chart (SfChart) for data visualization. Use when building charts, visualizing time-series or categorical data, creating dashboards, or optimizing large datasets with WebGL GPU acceleration. Covers series configuration, axes, tooltips, legends, customization, WebGL Boost settings, performance optimization, and interactive chart features for ASP.NET Core applications. Also use for overlapping data labels, Smart Labels, or label relocation.
 metadata:
     author: "Syncfusion Inc"
-    version: "34.1.29"
+    version: "36.1.28"
     category: "Data Visualization"
 ---
 
@@ -63,6 +63,7 @@ Use this skill when you need to:
 - Export charts to PDF, SVG, or image formats
 - Build dashboards with multiple chart components
 - Implement accessible charts with WCAG compliance
+- Explore WebGL GPU-accelerated rendering for large datasets.
 
 ## Component Overview
 
@@ -76,6 +77,7 @@ Use this skill when you need to:
 - **AI Agent Integration:** WebMCP enablement, settings, selected tools, exposure controls, and pre-execution handling
 - **Export:** PDF, SVG, PNG, JPEG, CSV formats
 - **Accessibility:** WCAG 2.0 compliant, keyboard navigation, RTL support
+- **WebGL Boost:** GPU-accelerated rendering capabilities for large datasets (version 36.1.28 or later).
 
 ## Documentation and Navigation Guide
 
@@ -142,6 +144,14 @@ Use this skill when you need to:
 - Axis title and styling
 - Range and interval customization
 
+### Axis Break
+📄 **Read:** [references/axis-break.md](references/axis-break.md)
+- Hide an unused or large empty axis range with `e-primaryyaxis-axisbreaks`
+- `enable`, `start`, `end`, and `gap`
+- `lineType`, `amplitude`, and `frequency` for break lines
+- `fill`, `opacity`, and `border` for gap appearance
+- Repeating breaks with `isRepeat`, `repeatEvery`, and `repeatUntil`
+
 📄 **Read:** [references/axis-labels.md](references/axis-labels.md)
 - Smart label management (trim, wrap, rotate, hide)
 - Multilevel labels for grouping
@@ -150,13 +160,32 @@ Use this skill when you need to:
 - Edge label handling
 - Label rotation and alignment
 
+### WebGL Boost Rendering
+
+📄 **Read:** [references/webgl-boost.md](references/webgl-boost.md)
+
+- The boostable series types
+- How the boost decision is made (chart and series thresholds)
+- Level of detail for x-sorted Line data
+- Reason codes for state and fallback events
+- Features that stay on SVG
+- Features that work on boosted series
+- Export and print behaviour
+
 ### Series Configuration
 📄 **Read:** [references/series-configuration.md](references/series-configuration.md)
 - Adding multiple series
 - Series types and properties
 - Combination charts (mixing chart types)
-- Empty points handling
+- Empty points handling (summary)
 - Series customization
+
+### Empty Points
+📄 **Read:** [references/empty-points.md](references/empty-points.md)
+- `mode` values: Gap, Zero, Average, Drop
+- `Drop` category removal on Category axes (multi-series rule, column centring)
+- `xValueMode`/`xValueText` for null x values (EJ2 36.1.1, verify against your package)
+- Expected output and common mistakes
 - Performance optimization
 
 ### Visual Elements
@@ -168,6 +197,13 @@ Use this skill when you need to:
 - Smart label arrangement
 - Customization (font, color, border)
 - Label connectors
+
+📄 **Read:** [references/smart-labels.md](references/smart-labels.md)
+- Enable Smart Labels using `enableSmartLabels` and `marker.dataLabel`.
+- Prevent label overlapping using `labelIntersectAction`.
+- Relocate overlapping labels vertically or horizontally.
+- Customize label backgrounds, borders, connector lines, and pointer shapes.
+- Configure Smart Labels for supported chart series and dynamic data updates.
 
 📄 **Read:** [references/markers-and-legends.md](references/markers-and-legends.md)
 - Data marker shapes and customization

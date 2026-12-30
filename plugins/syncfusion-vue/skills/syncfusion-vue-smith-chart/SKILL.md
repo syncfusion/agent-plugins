@@ -3,7 +3,7 @@ name: syncfusion-vue-smith-chart
 description: Implement Smith Chart visualization for high-frequency circuit analysis. Use this skill whenever the user needs to create Smith Charts, visualize transmission lines, plot impedance/admittance, configure series data, add markers/tooltips, or work with RF (radio frequency) and microwave engineering visualizations using Syncfusion Vue Smith Chart component.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 

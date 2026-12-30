@@ -20,7 +20,7 @@ Drill functionality is enabled and customized using the `SunburstDrillSettings` 
 
 Set `Enable` of `SunburstDrillSettings` to `true` to enable drill-down navigation.
 
-Users drill down by **double-clicking** a segment that contains child segments. Double-clicking the currently focused root segment drills up to its parent level. A single click never triggers drill — it only fires `OnMouseClick`. From a touchscreen, a double tap within 400 ms on the same segment drills. From the keyboard, `Enter` on a focused segment drills.
+Users drill down by **double-clicking** a segment that contains child segments, or by pressing `Enter` on a focused segment (the keyboard equivalent of a double-click). Double-clicking (or pressing `Enter` on) the currently focused root segment drills up to its parent level. A single click or `Space` never triggers drill. Clicking a breadcrumb item navigates back to that level.
 
 ```cshtml
 @using Syncfusion.Blazor.Charts
@@ -125,6 +125,15 @@ Positions the breadcrumbs at the bottom center of the chart and customizes their
 ```
 
 > Use the `DrillDownStarting` and `DrillUpStarting` events to execute custom logic or cancel a drill operation before navigation. Use the `DrillDownCompleted` and `DrillUpCompleted` events to respond after the drill operation is completed. See [Events](events.md).
+
+**Requires:** `@using Syncfusion.Blazor.Charts`, package `Syncfusion.Blazor.Charts`, `AddSyncfusionBlazor()` registered.
+
+## Troubleshooting
+
+- Drill is off unless `SunburstDrillSettings.Enable="true"`.
+- Breadcrumbs render only when `Enable` and `ShowBreadcrumbs` are true and the chart is drilled in.
+- Legend toggling is disabled while drilled down ([legend](legend.md)); drilling clears selection/highlight.
+- Drill is triggered by user interaction.
 
 ## See also
 

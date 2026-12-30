@@ -13,6 +13,7 @@
 - [Smart Labels](#smart-labels)
   - [Enable Smart Labels](#enable-smart-labels)
   - [How Smart Labels Work](#how-smart-labels-work)
+  - [Smart Placement of Outside Labels](#smart-placement-of-outside-labels)
 - [Connector Lines](#connector-lines)
   - [Basic Connector Line](#basic-connector-line)
   - [Curved Connector Lines](#curved-connector-lines)
@@ -222,7 +223,7 @@ Automatically arrange labels to prevent overlapping.
 
 ```vue
 <template>
-  <ejs-accumulationchart id="container" enableSmartLabels="true">
+  <ejs-accumulationchart id="container" :enableSmartLabels="true">
     <e-accumulation-series-collection>
       <e-accumulation-series 
         :dataSource="seriesData" 
@@ -262,10 +263,127 @@ export default {
 ```
 
 **How Smart Labels Work:**
-- Detects label overlap
-- Automatically repositions labels
-- Adds connector lines if needed
-- Optimizes for readability
+- `enableSmartLabels` is `true` by default, so you do not need to set it.
+- Overlapping labels are moved or hidden.
+- For Pie and doughnut charts with `position: 'Outside'`, see [Smart Placement of Outside Labels](#smart-placement-of-outside-labels).
+
+### Smart Placement of Outside Labels
+
+In EJ2 36.1.1 the placement of outside labels on Pie and doughnut charts was changed. No new property was added; existing properties behave differently.
+
+**When it applies** (all must be true):
+- `enableSmartLabels: true` (default)
+- `series.type: 'Pie'` (a doughnut is Pie with `innerRadius`)
+- `dataLabel.visible: true` (default is `false`)
+- `dataLabel.position: 'Outside'` (default is `'Inside'`)
+- `series.radius` is a percentage or pixel value, not a data-field name
+
+Modules: `PieSeries` and `AccumulationDataLabel` in `provide: { accumulationchart: [...] }`.
+
+**Behaviour:**
+1. Labels and connectors stay inside the plot area that remains after the title, subtitle and legend are laid out. They never cover the title, subtitle (multi-line, any `titleStyle.textAlignment`) or legend, and connectors never cross them. This also holds after a legend toggle and a resize.
+2. When the series `radius` is below 80%, `titleStyle.position` is `Top` and there is no `subTitle`, the title is drawn next to the pie. Only labels that touch the title move.
+3. A label first tries the slot just below the previous label on the same side. Then it searches up and down near its slice, at most max(2 × label height, pie radius) away. If nothing fits, the label is hidden instead of drawing a very long connector. Connector length is capped at about pie radius + connector length + label height.
+4. A connector does not touch another label, another connector, or the 12 px gap between a connector end and its label, and it does not pass through the pie.
+5. Labels near the top or bottom apex (within 30% of the radius from the vertical centre) may flip to the opposite side when a neighbour has no room. A label hidden in the first pass is tried again on the opposite side.
+6. A `dataLabel.template` label that overlaps nothing keeps its position. Its connector ends at the label edge.
+7. A moved label is fitted to the space: `textWrap: 'Wrap'` or `'AnyWhere'` wraps the text; `textWrap: 'Normal'` with `textOverflow: 'Ellipsis'` (default) trims with `...`; `textOverflow: 'Clip'` cuts the text. A label with no readable text left is hidden. With `textWrap` set to `Wrap`/`AnyWhere`, or with `maxWidth` set, every label is measured again at its final position. `maxWidth` (default `null`) is an upper limit on label width.
+8. With more than 30 points, the search uses bigger steps for performance.
+
+**Not affected:** Funnel, Pyramid, `position: 'Inside'`, `enableSmartLabels: false`, and Pie with `radius` mapped to a data field.
+
+**Backward compatibility:** There is no API change, but label positions can differ from older versions, and some labels that used to be drawn with very long connectors are now hidden. If labels are hidden, try these before turning smart labels off:
+- Increase the chart size.
+- Reduce the series `radius` (for example `'60%'`).
+- Use `textWrap: 'Wrap'` with `maxWidth`.
+- Reduce the number of slices with the legend or `groupTo`.
+
+**Complete example:**
+
+```vue
+<template>
+  <ejs-accumulationchart id="container" title="Browser Share" :enableSmartLabels="true">
+    <e-accumulation-series-collection>
+      <e-accumulation-series
+        :dataSource="seriesData"
+        type="Pie"
+        xName="x"
+        yName="y"
+        innerRadius="50%"
+        :dataLabel="dataLabel">
+      </e-accumulation-series>
+    </e-accumulation-series-collection>
+  </ejs-accumulationchart>
+</template>
+
+<script>
+import {
+  AccumulationChartComponent as EjsAccumulationchart,
+  AccumulationSeriesCollectionDirective as EAccumulationSeriesCollection,
+  AccumulationSeriesDirective as EAccumulationSeries,
+  PieSeries,
+  AccumulationDataLabel
+} from "@syncfusion/ej2-vue-charts";
+
+export default {
+  name: "App",
+  components: {
+    EjsAccumulationchart,
+    EAccumulationSeriesCollection,
+    EAccumulationSeries
+  },
+  data() {
+    return {
+      seriesData: [
+        { x: 'Chrome', y: 62, text: 'Chrome: 62%' },
+        { x: 'Safari', y: 21, text: 'Safari: 21%' },
+        { x: 'Edge', y: 11, text: 'Edge: 11%' },
+        { x: 'Firefox', y: 4, text: 'Firefox: 4%' },
+        { x: 'Opera', y: 2, text: 'Opera: 2%' }
+      ],
+      dataLabel: {
+        visible: true,
+        position: 'Outside',
+        name: 'text',
+        connectorStyle: { type: 'Line', length: '20px' }
+      }
+    }
+  },
+  provide: {
+    accumulationchart: [PieSeries, AccumulationDataLabel]
+  }
+}
+</script>
+
+<style>
+#container {
+  height: 400px;
+}
+</style>
+```
+
+Expected output: all five labels are drawn outside the doughnut, none covers the title, no labels overlap, and all stay inside the chart.
+
+**Tune or disable:**
+
+```js
+// Fit long labels into the free space
+dataLabel: {
+  visible: true,
+  position: 'Outside',
+  name: 'text',
+  textWrap: 'Wrap',      // 'Normal' (default), 'Wrap', 'AnyWhere'
+  maxWidth: 80,          // default null
+  textOverflow: 'Ellipsis' // default; 'Clip' cuts the text
+}
+```
+
+```vue
+<!-- Turn smart placement off (labels may overlap) -->
+<ejs-accumulationchart id="container" :enableSmartLabels="false"> ... </ejs-accumulationchart>
+```
+
+`xValueMode` and `xValueText` are Cartesian Chart empty point settings. They do not apply to accumulation charts.
 
 ---
 
@@ -350,8 +468,8 @@ export default {
 ```
 
 **Connector Properties:**
-- `type`: 'Line' or 'Curve'
-- `length`: Connector extension (pixels)
+- `type`: 'Line' (default) or 'Curve'
+- `length`: Connector length, in pixels (`'20px'`) or percent. Default `null`, rendered as 4%
 - `width`: Line width
 - `color`: Line color
 - `dashArray`: Pattern (e.g., '5,3' for dashed)
@@ -552,7 +670,7 @@ dataLabel: {
 }
 ```
 
-**Wrap Options:**
+**Wrap Options** (`textWrap`, default `'Normal'`; `maxWidth` default `null`):
 - `'Wrap'` - Specifies to break a word once it is too long to fit on a line by itself
 - `'Normal'` - Specifies to break words only at allowed break points
 - `'AnyWhere'` - Specifies to break a word at any point if there are no otherwise-acceptable break points in the line

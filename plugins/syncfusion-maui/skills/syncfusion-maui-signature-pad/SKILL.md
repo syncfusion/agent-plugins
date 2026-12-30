@@ -3,7 +3,7 @@ name: syncfusion-maui-signature-pad
 description: Implements Syncfusion .NET MAUI SignaturePad (SfSignaturePad) for capturing digital signatures with realistic handwritten appearance. Use when working with signature capture, digital signatures, electronic signatures, or signing documents in .NET MAUI applications. Covers stroke customization, saving signatures as images, signature point data retrieval, and signature validation.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing .NET MAUI SignaturePad
@@ -32,6 +32,7 @@ The SignaturePad provides a unique stroke rendering algorithm that creates reali
 - **Image Export:** Save signatures as `ImageSource` for document integration
 - **Point Data Retrieval:** Access raw signature points as `List<List<float>>` for custom processing
 - **Event Handling:** Respond to drawing start/completion, with cancellation support
+- **Signature Validation:** Check `IsEmpty` to verify a signature has been provided before continuing a workflow
 - **Clear Functionality:** Reset the signature pad programmatically
 - **Modern Effects:** Support for Liquid Glass Effect on compatible platforms
 - **Cross-Platform:** Consistent behavior across iOS, Android, macOS, and Windows
@@ -80,6 +81,7 @@ Use this reference when you need to:
 - Handle the `DrawStarted` event to validate or restrict drawing
 - Use `CancelEventArgs` to prevent signature drawing
 - Respond to `DrawCompleted` event for post-drawing processing
+- Check the `IsEmpty` property to validate whether a signature has been drawn
 - Implement the `Clear()` method to reset signatures
 - Create validation workflows with event handling
 - Build event-driven signature capture processes

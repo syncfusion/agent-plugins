@@ -25,66 +25,85 @@ The `Blazor Sunburst Chart` component follows accessibility guidelines and stand
 
 ## WAI-ARIA attributes
 
-The chart follows the WAI-ARIA tree view pattern to meet accessibility requirements.
+| Element | Role | Accessible name (`aria-label`) |
+|---|---|---|
+| Chart root | `region` (default) or `group`, from `AccessibilityRole` | `AccessibilityDescription`; when empty, a description composed from the title, subtitle and hierarchy. |
+| Segment | Chart `AccessibilityRole` | `{label}: {value}`; segments below the first level append the root label (`{label}: {value}, {root label}`). |
+| Legend item | `SunburstLegendSettings.AccessibilityRole`, otherwise `button` | Legend label; when `SunburstLegendSettings.AccessibilityDescription` is set, `{description} {label}`. |
+| Breadcrumb item | `SunburstBreadcrumbSettings.AccessibilityRole`, otherwise `button` | Breadcrumb text; when `SunburstBreadcrumbSettings.AccessibilityDescription` is set, `{description} {text}`. |
+| Title | `SunburstTitleSettings.AccessibilityRole`, otherwise `heading` (`aria-level="1"` for `heading`) | `SunburstTitleSettings.AccessibilityDescription`, otherwise the title text. |
+| Subtitle | `SunburstSubtitleSettings.AccessibilityRole`, otherwise `heading` (`aria-level="2"` for `heading`) | `SunburstSubtitleSettings.AccessibilityDescription`, otherwise the subtitle text. |
 
-| Element | Default description |
-|---|---|
-| Segment | Reads the hierarchy path and value of the focused segment. |
-| Level | Reads the level index and the category represented by the segments. |
-| Breadcrumb | Reads the current drill path from root to the active node. |
-| Legend | Reads the category name and is activated to show or hide the corresponding branch. |
-| Title | Reads the Sunburst Chart title. |
-| Subtitle | Reads the Sunburst Chart subtitle. |
-| Tooltip | Reads the hierarchy path and the value of the hovered segment. |
-
-ARIA roles and attributes used in the component:
-
-- Roles: `img`, `button`, `region`
-- Attributes: `aria-label`, `aria-hidden`, `aria-pressed`, `aria-roledescription`, `aria-describedby`
+The chart renders its container with `dir="rtl"` when `EnableRTL` is `true`.
 
 ### Accessibility-aware properties
 
-The component exposes the following properties, which let you customize how the chart is announced by assistive technologies:
+| Component | Property | Effect |
+|---|---|---|
+| `SfSunburstChart` | `AccessibilityDescription` | Text description (`aria-label`) of the chart root. Default `""`. |
+| `SfSunburstChart` | `AccessibilityRole` | Role of the chart root. Only `region` and `group` are applied; any other value resolves to `region`. Default `"region"`. |
+| `SfSunburstChart` | `Focusable` | Allows the chart to receive focus. Default `true`. |
+| `SfSunburstChart` | `FocusBorderColor` | Color of the focus indicator. Default `"red"`. |
+| `SfSunburstChart` | `FocusBorderWidth` | Width of the focus indicator. Default `2`. |
+| `SfSunburstChart` | `FocusBorderMargin` | Margin between the focused element and its indicator. Default `5`. |
+| `SfSunburstChart` | `EnableRTL` | Renders the container with `dir="rtl"`. Default `false`. |
+| `SunburstTitleSettings` / `SunburstSubtitleSettings` | `AccessibilityDescription`, `AccessibilityRole`, `Focusable` | Accessible name, role and focusability of the title / subtitle. `Focusable` defaults to `true`; description and role are unset by default (the `heading` role is used). |
+| `SunburstLegendSettings` | `AccessibilityDescription`, `AccessibilityRole`, `Focusable` | Accessible name prefix, role and focusability of legend items. `Focusable` defaults to `true`; description and role are unset by default (items use the `button` role). |
+| `SunburstBreadcrumbSettings` | `AccessibilityDescription`, `AccessibilityRole`, `Focusable` | Accessible name, role and focusability of breadcrumb items. `AccessibilityRole` defaults to `button`, `Focusable` to `true`. |
 
-- `AccessibilityDescription` - Provides a text description for the Sunburst Chart root element, enhancing screen reader support.
-- `AccessibilityRole` - Specifies the role of the Sunburst Chart, helping assistive technologies to identify the element appropriately.
-- `Focusable` - Allows the Sunburst Chart to receive focus so it can participate in keyboard navigation.
-- `FocusBorderColor` - Defines the color of the focus indicator that surrounds the focused segment.
-- `FocusBorderMargin` - Defines the margin between the focused segment and its focus indicator.
-- `FocusBorderWidth` - Defines the width of the focus indicator that surrounds the focused segment.
+```cshtml
+<SfSunburstChart TItem="RegionData"
+                 Title="Population by Region"
+                 Subtitle="Fiscal Year 2026"
+                 DataSource="@Regions"
+                 IdMemberPath="@nameof(RegionData.Id)"
+                 ParentIdMemberPath="@nameof(RegionData.ParentId)"
+                 LabelMemberPath="@nameof(RegionData.Label)"
+                 ValueMemberPath="@nameof(RegionData.Population)"
+                 AccessibilityDescription="Sunburst chart of population by country and state"
+                 AccessibilityRole="region"
+                 Focusable="true"
+                 FocusBorderColor="#0B5FFF"
+                 FocusBorderWidth="3"
+                 FocusBorderMargin="4"
+                 EnableRTL="false"
+                 Width="100%" Height="600px">
+    <SunburstTitleSettings AccessibilityDescription="Chart title" AccessibilityRole="heading" Focusable="true" />
+    <SunburstSubtitleSettings AccessibilityDescription="Chart subtitle" AccessibilityRole="heading" Focusable="true" />
+    <SunburstLegendSettings Visible="true"
+                            AccessibilityDescription="Toggle a country"
+                            AccessibilityRole="button"
+                            Focusable="true" />
+    <SunburstDrillSettings Enable="true">
+        <SunburstBreadcrumbSettings AccessibilityDescription="Navigate to"
+                                     AccessibilityRole="button"
+                                     Focusable="true" />
+    </SunburstDrillSettings>
+</SfSunburstChart>
+```
 
 ## Keyboard navigation
 
-The component uses a single roving `tabindex` on the chart root, so only one segment is reachable through `Tab` at a time. Once focus is inside the chart, the following keyboard shortcuts let users explore the hierarchy, drill into a branch, return to the parent, and operate the legend.
+The chart container, segments, title, subtitle, legend items and breadcrumb items are made keyboard-focusable through the `Focusable` parameters listed above, so users can reach them with `Tab` / `Shift` + `Tab`. The focus indicator is drawn with `FocusBorderColor`, `FocusBorderWidth` and `FocusBorderMargin`. Setting `Focusable="false"` on the chart, title, subtitle, legend or breadcrumbs removes the corresponding element from the tab order. Legend items are not focusable while legend toggling is disabled (`ToggleVisibility="false"` or drilled down).
 
-| Windows | Mac | Description |
-|-----|-----|-----|
-| `Tab` | `Tab` | Moves focus to the next focusable element (chart, legend, or breadcrumbs). |
-| `Shift` + `Tab` | `Shift` + `Tab` | Moves focus to the previous focusable element. |
-| `→` | `→` | Moves focus to the next segment clockwise within the same ring. |
-| `←` | `←` | Moves focus to the previous segment counter-clockwise within the same ring. |
-| `↑` | `↑` | Moves focus to the segment in the next outer ring. |
-| `↓` | `↓` | Moves focus to the segment in the next inner ring. |
-| `Home` | `Home` | Moves focus to the first segment in the current ring. |
-| `End` | `End` | Moves focus to the last segment in the current ring. |
-| `Enter` / `Space` (legend) | `Enter` / `Space` (legend) | Toggles the visibility of the category represented by the focused legend item. |
-| `↑` / `↓` / `←` / `→` (legend) | `↑` / `↓` / `←` / `→` (legend) | Moves focus between legend items. |
+| Key | Target | Action |
+|---|---|---|
+| `Tab` / `Shift` + `Tab` | Chart, segments, legend, breadcrumbs | Moves focus into and out of the chart elements. |
+| `Alt` + `J` | Page | Moves focus to the focusable chart. |
+| `Left` / `Right` | Segment | Moves to the previous / next segment at the same level (wraps around). |
+| `Down` / `Up` | Segment | Moves to the overlapping segment at the next outer / inner level (wraps around). |
+| `Left` / `Right` / `Up` / `Down` | Legend item | Moves to the previous / next legend item. |
+| `Left` / `Right` | Breadcrumb item | Moves to the previous / next breadcrumb item. |
+| `Enter` | Segment | Same as a double-click: drills down when drill is enabled. |
+| `Space` | Segment | Same as a click: selects the segment. |
+| `Enter` / `Space` | Legend or breadcrumb item | Toggles the legend item or navigates to the breadcrumb level. |
 
 ## Accessibility-aware behavior
 
-Beyond ARIA attributes and keyboard navigation, the chart provides the following behaviors:
-
-- **WCAG 2.2 AA target** — Targets WCAG 2.2 AA criteria including color contrast, non-color state indicators, and focus visibility.
-- **Roving tab stop** — A single tab stop for the segment collection; arrow keys move focus between segments, and `Tab` leaves the chart.
-- **Focus restoration** — After a drill-down, drill-up, or data refresh, focus is restored to the equivalent logical segment.
-- **Accessible segment names** — Every segment exposes a meaningful accessible name combining its hierarchy path and value.
-- **Keyboard-accessible tooltip** — Tooltip information is announced to assistive technologies, so users who cannot rely on pointer hover still receive hierarchy path and value.
-- **Drill activation** — Drill-down and drill-up are triggered by double-click, double-tap (within 400 ms), breadcrumb click, or `Enter` on a keyboard-focused segment. `Space` and `Escape` are not bound to drill navigation. See [Drill-Down](drill-down.md) for the full drill configuration and the 400 ms double-tap threshold.
-- **Reduced motion support** — Animations honor the user's `prefers-reduced-motion` setting.
-- **Non-color state indicators** — Selection, highlight, and focus are indicated by more than color alone (opacity, border, or ring emphasis).
-- **Forced-colors support** — Focus indicators, selection, and segment borders remain visible in high-contrast or forced-colors mode.
-- **Responsive accessibility** — At narrow widths, when inner labels are suppressed, every visible segment remains reachable through tooltip, legend, keyboard navigation, and the accessible summary.
+- **Accessible segment names** — Every segment exposes an accessible name combining its label, value and root label.
+- **Drill activation** — Drill-down and drill-up are triggered by double-click or the `Enter` key on a focused segment, and by a breadcrumb click or `Enter` / `Space` on a focused breadcrumb item. See [Drill-Down](drill-down.md).
+- **Right-to-left** — Set `EnableRTL="true"` to render the chart container with `dir="rtl"`.
 
 ## Ensuring accessibility
 
-The component's accessibility levels are ensured through automated axe-core checks combined with manual keyboard and screen reader testing. The acceptance set verifies WCAG 2.2 AA target behavior, the roving segment tab stop, deterministic arrow, `Home`, `End`, `Enter`, `Space`, and `Escape` keys, focus restoration after drill-down or data updates, accessible path and value names, keyboard-accessible tooltip information, reduced motion, non-color state indicators, and forced-colors support.
+Verify the chart with automated checks (for example axe-core) combined with manual keyboard and screen reader testing. Supply `AccessibilityDescription` on the chart, title, subtitle, legend and breadcrumbs when the default names are not meaningful for your data.

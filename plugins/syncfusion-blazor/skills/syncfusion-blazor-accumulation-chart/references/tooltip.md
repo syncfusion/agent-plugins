@@ -1,4 +1,4 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Basic Implementation](#basic-implementation)
@@ -285,15 +285,51 @@ Customize tooltip visual appearance to match your application's design system.
 ### Background and Border
 
 ```razor
+<!-- Fill: background color, Opacity: transparency (0-1); border Color/Width in pixels -->
 <AccumulationChartTooltipSettings 
     Enable="true"
-    Fill="#1e3a8a"        <!-- Background color -->
-    Opacity="0.9">        <!-- Transparency (0-1) -->
-    <AccumulationChartTooltipBorder 
-        Color="#fbbf24"   <!-- Border color -->
-        Width="2"/>       <!-- Border width in pixels -->
+    Fill="#1e3a8a"
+    Opacity="0.9">
+    <AccumulationChartTooltipBorder Color="#fbbf24" Width="2"/>
 </AccumulationChartTooltipSettings>
 ```
+
+### Behavior Members
+
+All `AccumulationChartTooltipSettings` parameters in one example:
+
+```razor
+<AccumulationChartTooltipSettings Enable="true"
+                                  Header="Sales"
+                                  Format="${point.x}: ${point.y}"
+                                  EnableMarker="true"
+                                  EnableHighlight="true"
+                                  EnableTextWrap="true"
+                                  EnableAnimation="true"
+                                  Duration="300"
+                                  FadeOutDuration="1000"
+                                  Fill="#1e3a8a"
+                                  Opacity="0.9">
+    <AccumulationChartTooltipBorder Color="#fbbf24" Width="2"/>
+    <AccumulationChartTooltipTextStyle Color="#ffffff" Size="14px"/>
+</AccumulationChartTooltipSettings>
+```
+
+| Member | Effect |
+|--------|--------|
+| `Enable` | Shows the tooltip (default `false`) |
+| `Header` | Tooltip header text |
+| `Format` | Tooltip content format |
+| `Shared` | Declared for API parity with `SfChart`; an accumulation chart has a single series, so it has no effect. Leave it unset. |
+| `EnableMarker` | Marker shown in the tooltip (default `true`) |
+| `EnableHighlight` | Highlights the hovered point (default `false`) |
+| `EnableTextWrap` | Wraps tooltip text (default `false`) |
+| `EnableAnimation` | Tooltip animation (default `true`) |
+| `Duration` | Animation duration in ms (default `300`) |
+| `FadeOutDuration` | Fade-out duration in ms (default `1000`) |
+| `Fill`, `Opacity` | Background color and opacity (`Opacity` default `0.75`) |
+| `Template` | `RenderFragment<object>` custom content (see Templates) |
+| `Border`, `TextStyle` | `AccumulationChartTooltipBorder`, `AccumulationChartTooltipTextStyle` child components |
 
 **Color options:**
 - Named colors: `"red"`, `"blue"`, `"green"`

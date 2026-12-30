@@ -31,7 +31,7 @@ Blazor WebAssembly runs entirely in the browser using WebAssembly, making it ide
 
 Before starting, ensure you have:
 
-- **.NET SDK 6.0 or later** - [Download here](https://dotnet.microsoft.com/download)
+- **.NET 8 or later** - [Download here](https://dotnet.microsoft.com/download)
 - **Visual Studio 2022** (or VS Code with C# extension)
 - **Syncfusion Blazor license** - [Get trial license](https://www.syncfusion.com/downloads/blazor)
 - Basic knowledge of Blazor WebAssembly architecture

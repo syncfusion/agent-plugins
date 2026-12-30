@@ -3,7 +3,7 @@ name: syncfusion-maui-combobox
 description: Implements Syncfusion .NET MAUI ComboBox (SfComboBox) control. Use when working with ComboBox, dropdown selection, editable dropdown, searchable dropdown, or filterable dropdown in .NET MAUI. Covers basic ComboBox setup, editable/non-editable modes, single/multiple selection, filtering and searching, custom UI styling, and AI-powered smart search.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing .NET MAUI ComboBox
@@ -48,6 +48,7 @@ Use this skill when the user needs to:
 ### Editing Modes
 📄 **Read:** [references/editing-modes.md](references/editing-modes.md)
 - IsEditable property for editable/non-editable modes
+- Keyboard type customization using the Keyboard property (editable mode)
 - IsClearButtonVisible for clear button control
 - Text property for getting/setting input text
 - CursorPosition management

@@ -74,17 +74,28 @@ This example exports the chart as a `PNG` image:
 }
 ```
 
+To receive the content instead of downloading it, pass `allowDownload: false` (and optionally `isBase64: true`):
+
+```cshtml
+@code {
+    private async Task<string?> GetPngDataUrl()
+    {
+        return await Sunburst!.ExportAsync(ExportType.PNG, "SunburstChart", null, false, false);
+    }
+}
+```
+
 ## ExportAsync Parameters
 
-- `Type` — The export format as an `ExportType` enum value: `PNG`, `JPEG`, `SVG`, `PDF`, `XLSX`, or `CSV`.
-- `FileName` — The name of the exported file. The file extension is appended automatically based on the selected format.
-- `Orientation` — The page orientation for `PDF` export: `PdfPageOrientation.Portrait` or `PdfPageOrientation.Landscape`. This parameter is ignored for other formats.
-- `AllowDownload` — When `true`, the browser downloads the exported file. When `false`, the generated content is returned as a Data URL string instead. Default is `true`.
-- `IsBase64` — When `true` and `AllowDownload` is `false`, the generated content is returned as a Base64 string instead of a Data URL. Default is `false`.
+- `type` — The export format as an `ExportType` value: `PNG`, `JPEG`, `SVG`, `PDF`, `XLSX`, or `CSV`.
+- `fileName` — The name of the exported file.
+- `orientation` — The page orientation for `PDF` export (`PdfPageOrientation?`, default `null`).
+- `allowDownload` — When `true`, the browser downloads the exported file and the method returns `null`. When `false`, the generated Data URL (or Base64 content) is returned. Default is `true`.
+- `isBase64` — Applies when `allowDownload` is `false`: `true` returns Base64 content instead of a Data URL. Default is `false`.
 
 ## Export to PDF with Page Orientation
 
-The `PDF` export supports page orientation through the `Orientation` parameter. This requires the `Syncfusion.PdfExport` namespace.
+The `PDF` export supports page orientation through the `orientation` parameter. This requires the `Syncfusion.PdfExport` namespace.
 
 > **Required NuGet package:** PDF export depends on the `Syncfusion.PdfExport.Net` package. Install it in the project that performs the export before adding the `@using Syncfusion.PdfExport` directive:
 >

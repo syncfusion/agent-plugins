@@ -38,7 +38,7 @@ Set `Enable` of `SunburstTooltipSettings` to `true` to display a tooltip when us
 ## SunburstTooltipSettings Properties
 
 - `Enable`: Enables or disables the tooltip. Default is `false`.
-- `Format`: Defines the tooltip text using placeholders such as `${point.label}` and `${point.value}`. Default is `null`. When unset, the tooltip uses `${point.label} : ${point.value}`. The supported placeholders are `${point.label}` (the segment's `LabelMemberPath` value) and `${point.value}` (the segment's `ValueMemberPath` value). These map to the `Label` and `Value` fields of the `SunburstPointInfo` exposed in tooltip event arguments.
+- `Format`: Defines the tooltip text using placeholders such as `${point.label}` and `${point.value}`. Default is `null`. When unset, the tooltip uses `${point.label} : ${point.value}`. The supported placeholders are `${point.label}` (the segment's `LabelMemberPath` value), `${point.value}` (the segment's `ValueMemberPath` value), and `${root.label}` (the label of the segment's root-level ancestor). These map to the `Label` and `Value` fields of the `SunburstPointInfo` exposed in tooltip event arguments.
 - `HeaderText`: Custom header that appears above the tooltip content. When set, the header is shown for every tooltip. Default is `null`.
 - `EnableHighlight`: When `true`, the segment associated with the active tooltip is visually emphasized. Default is `false`. See [Highlight](highlight.md#tooltip-highlighting).
 - `ShowHeaderLine`: When `true`, a separator line is rendered between the tooltip header and content. Default is `true`.
@@ -52,6 +52,7 @@ Set `Enable` of `SunburstTooltipSettings` to `true` to display a tooltip when us
 - `FontWeight`: Font weight — `Normal`, `Bold`, `Bolder`, `Lighter`, or numeric values like `400`, `500`, `700`. Falls back to the active theme if unset.
 - `FontStyle`: Font style — `Normal`, `Italic`, or `Oblique`. Falls back to the active theme if unset.
 - `Color`: Text color using any valid CSS color value. Falls back to the active theme if unset.
+- `Opacity`: Text transparency, from `0` to `1`.
 
 ## SunburstTooltipBorder Properties
 
@@ -80,7 +81,8 @@ Set `Enable` of `SunburstTooltipSettings` to `true` to display a tooltip when us
                                   FontFamily="Segoe UI"
                                   FontWeight="Bold"
                                   FontStyle="Normal"
-                                  Color="#424242" />
+                                  Color="#424242"
+                                  Opacity="1" />
         <SunburstTooltipBorder Color="#BDBDBD" Width="1" />
     </SunburstTooltipSettings>
 </SfSunburstChart>

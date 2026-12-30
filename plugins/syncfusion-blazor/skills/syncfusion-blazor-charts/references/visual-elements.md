@@ -1,4 +1,4 @@
-﻿# Visual Elements Reference
+# Visual Elements Reference
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@
    - [Adding Annotations](#adding-annotations)
    - [Annotation Regions](#annotation-regions)
    - [Coordinate Units](#coordinate-units)
-   - [Annotation Alignment](#annotation-alignment)
+   - [Annotation Region, Axis Binding and Accessibility](#annotation-region-axis-binding-and-accessibility)
 - [Gradients](#gradients)
    - [Linear Gradients](#linear-gradients)
    - [Radial Gradients](#radial-gradients)
@@ -191,7 +191,7 @@ Control label placement using the `Position` property:
 <!-- Pie Chart - Labels outside -->
 <ChartSeries Type="Syncfusion.Blazor.Charts.ChartSeriesType.Pie">
     <ChartMarker>
-        <ChartDataLabel Visible="true" Position="LabelPosition.Outside"/>
+        <ChartDataLabel Visible="true" Position="LabelPosition.Outer"/>
     </ChartMarker>
 </ChartSeries>
 ```
@@ -542,29 +542,25 @@ Specify annotation positioning units:
 </ChartAnnotation>
 ```
 
-### Annotation Alignment
+### Annotation Region, Axis Binding and Accessibility
 
-Control horizontal and vertical alignment:
+`ChartAnnotation` members: `ContentTemplate`, `X`, `Y`, `CoordinateUnits` (`Units`), `Region` (`Regions.Chart` / `Regions.Series`), `XAxisName`, `YAxisName`, `Description`. The `ChartAnnotations` container adds `AccessibilityDescription`, `AccessibilityRole` and `Focusable`.
 
 ```razor
-<ChartAnnotation X="50" 
-                 Y="50" 
-                 CoordinateUnits="Units.Pixel"
-                 HorizontalAlignment="Alignment.Center"
-                 VerticalAlignment="Alignment.Top">
-    <ContentTemplate>
-        <div style="background: #FFF3E0; padding: 10px; border: 1px solid #FF9800;">
-            <b>Important Notice</b><br/>
-            This is a centered annotation
-        </div>
-    </ContentTemplate>
-</ChartAnnotation>
+<ChartAnnotations AccessibilityDescription="Chart annotations" AccessibilityRole="note" Focusable="true">
+    <ChartAnnotation X="50"
+                     Y="50"
+                     CoordinateUnits="Units.Pixel"
+                     Region="Regions.Chart"
+                     Description="Important notice annotation">
+        <ContentTemplate>
+            <div style="background: #FFF3E0; padding: 10px; border: 1px solid #FF9800;">
+                <b>Important Notice</b>
+            </div>
+        </ContentTemplate>
+    </ChartAnnotation>
+</ChartAnnotations>
 ```
-
-**Alignment Options:**
-- `Alignment.Near` - Left/Top alignment
-- `Alignment.Center` - Center alignment
-- `Alignment.Far` - Right/Bottom alignment
 
 **Multiple Annotations Example:**
 

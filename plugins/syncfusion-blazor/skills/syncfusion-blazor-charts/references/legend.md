@@ -1,4 +1,4 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [Basic Legend Implementation](#basic-legend-implementation)
 - [Legend Positioning](#legend-positioning)
@@ -172,6 +172,9 @@ Customize legend icon shape per series using `LegendShape`:
 - `Cross` - Cross/plus icon
 - `HorizontalLine` - Horizontal line
 - `VerticalLine` - Vertical line
+- `Multiply` - Multiply (×) icon
+- `ActualRect` - Actual rectangle
+- `TargetRect` - Target rectangle
 
 ### Legend Size
 
@@ -421,6 +424,30 @@ Create fully custom legend items using templates:
     </div>
 </LegendItemTemplate>
 ```
+
+## Linked Series Visibility (LegendGroup)
+
+Series that share the same `ChartSeries.LegendGroup` value render **one shared legend item**; toggling it shows/hides every member.
+
+| Member | Type | Default | Effect |
+|---|---|---|---|
+| `ChartSeries.LegendGroup` | `string` | `string.Empty` | Case-sensitive key (trimmed, ordinal compare). Empty/null = independent legend item. |
+| `ChartLegendSettings.ToggleVisibility` | `bool` | `true` | Legend click toggles series visibility. When `false`, clicks do not hide series. |
+| `ChartLegendSettings.EnableHighlight` | `bool` | `false` | Legend hover highlight. |
+| `ChartSeries.LegendItemTemplate` | `RenderFragment` | – | Custom legend item; for a group, the first member with a template supplies it. |
+| `ChartEvents.OnLegendClick` / `OnLegendItemRender` | `EventCallback<LegendClickEventArgs>` / `Action<LegendRenderEventArgs>` | – | Legend events. |
+
+```razor
+<SfChart>
+    <ChartLegendSettings Visible="true" ToggleVisibility="true" />
+    <ChartSeriesCollection>
+        <ChartSeries DataSource="@Data" XName="X" YName="High" Name="High" LegendGroup="Forecast" Type="ChartSeriesType.Line" />
+        <ChartSeries DataSource="@Data" XName="X" YName="Low" Name="Low" LegendGroup="Forecast" Type="ChartSeriesType.Line" />
+    </ChartSeriesCollection>
+</SfChart>
+```
+
+**Troubleshooting:** the first member supplies event identity and default legend styling. If any member is visible, a toggle hides all; otherwise it shows all. Selection/highlight with `Series` mode expands to the whole group; `Point`/`Cluster` modes do not. Trendlines and indicators are never grouped. `LegendGroup` does not change positioning (unlike `GroupName`) or stacking (unlike `StackingGroup`).
 
 ## Practical Legend Patterns
 

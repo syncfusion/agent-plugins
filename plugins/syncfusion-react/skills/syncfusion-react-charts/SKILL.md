@@ -1,9 +1,9 @@
 ---
 name: syncfusion-react-charts
-description: "Implement Syncfusion React Charts component for data visualization. Use this when creating charts, configuring axes and series, or customizing visualization styles. This skill covers chart types, data binding, user interactions, financial indicators, accessibility features, and professional data visualization in React applications."
+description: "Implement Syncfusion React Charts component for data visualization. Use this when creating charts, configuring axes and series, customizing visualization styles, or rendering large datasets using WebGL GPU acceleration. Covers chart types, data binding, user interactions, financial indicators, accessibility, WebGL Boost, and professional data visualization in React applications. Also use for overlapping data labels, Smart Labels, or label relocation."
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Charts"
 ---
 
@@ -22,7 +22,9 @@ Use this skill when you need to:
 - Enable WebMCP so browser model contexts and AI agents can inspect and operate the rendered Chart
 - Add financial indicators and technical analysis
 - Handle accessibility and internationalization
+- Handle empty points (null y or null x values) with `emptyPointSettings`
 - Troubleshoot chart rendering or data issues
+- Enable WebGL GPU-accelerated rendering for large datasets using the Boost module
 
 ## Component Overview
 
@@ -74,6 +76,27 @@ Syncfusion React Chart is a powerful data visualization component that supports 
 - Range and interval settings
 - Axis crossing and positioning
 
+### Axis Break
+📄 **Read:** [references/axis-break.md](references/axis-break.md)
+- Hide an unused or large empty axis range with `breaks`
+- `enable`, `start`, `end`, and `gap`
+- `lineType`, `amplitude`, and `frequency` for break lines
+- `fill`, `opacity`, and `border` for gap appearance
+- Repeating breaks with `isRepeat`, `repeatEvery`, and `repeatUntil`
+
+### WebGL Boost Rendering
+
+📄 **Read:** references/webgl-boost.md
+
+- Understand GPU-accelerated WebGL rendering in Syncfusion Charts.
+- Distinguish chart-level `boostSettings` from series-level `boostThreshold`.
+- Understand supported and unsupported series configurations.
+- Review WebGL-to-SVG fallback behavior.
+- Understand `boostStateChanged` and `boostFallback` events.
+- Inject `Boost` from `@syncfusion/ej2-react-charts` and set `boostSettings={{ enable: true }}` on `ChartComponent`.
+- Set `boostThreshold` on `SeriesDirective` to control when each series uses WebGL.
+- Check that the installed package is version 36.1.28 or later.
+
 ### Series and Data Binding
 📄 **Read:** [references/series-and-data.md](references/series-and-data.md)
 - Series configuration and properties
@@ -85,6 +108,14 @@ Syncfusion React Chart is a powerful data visualization component that supports 
 - Multiple series handling
 - Data validation and edge cases
 
+### Empty Points
+📄 **Read:** [references/empty-points.md](references/empty-points.md)
+- `emptyPointSettings` on `SeriesDirective` (`EmptyPointSettingsModel`)
+- `mode` for empty y values: `Gap`, `Zero`, `Drop`, `Average`
+- `xValueMode` (`Gap`, `Drop`, `Show`) and `xValueText` for null x values (Category axis only)
+- `mode: 'Drop'` removes a category when every Drop series is empty there
+- Runtime update with `dataBind()`, expected output and common mistakes
+
 ### Appearance and Styling
 📄 **Read:** [references/appearance-and-styling.md](references/appearance-and-styling.md)
 - Legend configuration and positioning
@@ -92,6 +123,15 @@ Syncfusion React Chart is a powerful data visualization component that supports 
 - Chart annotations
 - Gradients and color customization
 - Title, subtitle, and description styling
+
+### Smart Labels
+
+📄 **Read:** [references/smart-labels.md](references/smart-labels.md)
+- Enable Smart Labels using `enableSmartLabels` and `marker.dataLabel`.
+- Prevent label overlapping using `labelIntersectAction`.
+- Relocate overlapping labels vertically or horizontally.
+- Customize label backgrounds, borders, connector lines, and pointer shapes.
+- Configure Smart Labels for supported chart series and dynamic data updates.
 
 ### User Interactions
 📄 **Read:** [references/user-interaction.md](references/user-interaction.md)
@@ -296,6 +336,7 @@ Choose the reference that matches your current need:
 - **Choosing chart type?** → [Chart Types](references/chart-types.md)
 - **Configuring axes?** → [Axes and Customization](references/axes-and-customization.md)
 - **Binding data?** → [Series and Data](references/series-and-data.md)
+- **Handling null or missing values?** → [Empty Points](references/empty-points.md)
 - **Styling appearance?** → [Appearance and Styling](references/appearance-and-styling.md)
 - **Adding interactions?** → [User Interactions](references/user-interaction.md)
 - **Advanced features?** → [Advanced Features](references/advanced-features.md)

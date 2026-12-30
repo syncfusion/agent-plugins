@@ -3,7 +3,7 @@ name: syncfusion-vue-progressbar
 description: Implement Syncfusion Vue Progressbar component for displaying task progress in linear, circular, or semi-circular shapes. Use this skill to create progress indicators with customizable animations, colors, segments, and annotations. Support for determinate and indeterminate states, tooltips, events, and full accessibility compliance.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Progress Components"
 ---
 

@@ -190,6 +190,29 @@ Display all series data points in a single tooltip:
 </SfChart>
 ```
 
+#### HighlightNearestSeries
+
+`ChartTooltipSettings.HighlightNearestSeries` (bool, default `false`) highlights the row of the series closest to the pointer in a shared tooltip.
+
+- Effective only when `Enable="true"` and `Shared="true"`; Cartesian charts only (not Polar, Radar, Accumulation or Sunburst).
+- Exactly one row is highlighted; ties go to the first series in visible-series order.
+- Hidden series, trendlines, indicators and points without rendered geometry are excluded. If none is eligible, nothing is highlighted.
+- In a custom shared `Template`, read `IsNearestSeries` on each `ChartTooltipInfo` (inherited from `PointInfo`; always `false` when the option is off). It is also readable in `SharedTooltipRender`, but its setter is internal, so changing it does not move the highlight.
+
+```razor
+<ChartTooltipSettings Enable="true" Shared="true" HighlightNearestSeries="true">
+    <Template>
+        @{
+            var rows = context as List<ChartTooltipInfo>;
+            foreach (var row in rows)
+            {
+                <div class="@(row.IsNearestSeries ? "active-row" : "tooltip-row")">@row.SeriesName: @row.Y</div>
+            }
+        }
+    </Template>
+</ChartTooltipSettings>
+```
+
 **Tooltip Appearance Customization:**
 
 ```razor
@@ -255,8 +278,8 @@ Make crosshair snap to nearest data point instead of exact mouse position:
 Customize crosshair line appearance and behavior:
 
 ```razor
-<ChartCrosshairSettings Enable="true" SnapToData="true">
-    <ChartCrosshairLine Width="2" Color="#2196F3" DashArray="5,5"/>
+<ChartCrosshairSettings Enable="true" SnapToData="true" DashArray="5,5">
+    <ChartCrosshairLine Width="2" Color="#2196F3"/>
 </ChartCrosshairSettings>
 
 <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category">
@@ -279,8 +302,7 @@ Configure axis-specific crosshair tooltips:
 ```razor
 <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime">
     <ChartAxisCrosshairTooltip Enable="true" 
-                                Fill="#37474F"
-                                Format="MM/dd/yyyy">
+                                Fill="#37474F">
         <ChartCrosshairTextStyle Color="#FFFFFF" Size="12px"/>
     </ChartAxisCrosshairTooltip>
 </ChartPrimaryXAxis>
@@ -329,8 +351,8 @@ Enable trackball mode by combining crosshair with shared tooltips:
 Customize trackball appearance and behavior:
 
 ```razor
-<ChartCrosshairSettings Enable="true" SnapToData="true">
-    <ChartCrosshairLine Width="1" Color="#757575" DashArray="3,3"/>
+<ChartCrosshairSettings Enable="true" SnapToData="true" DashArray="3,3">
+    <ChartCrosshairLine Width="1" Color="#757575"/>
 </ChartCrosshairSettings>
 
 <ChartTooltipSettings Enable="true" 
@@ -372,13 +394,10 @@ Allow users to select data points, series, or regions for highlighting or furthe
 Select individual data points:
 
 ```razor
-<SfChart Title="Product Performance" SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Point">
+<SfChart Title="Product Performance" SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Point"
+         SelectionPattern="SelectionPattern.Dots">
     <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category"/>
     
-    <ChartSelectionSettings Enable="true" 
-                             Mode="Syncfusion.Blazor.Charts.SelectionMode.Point"
-                             Type="SelectionType.Highlight"
-                             Pattern="SelectionPattern.Dots"/>
     
     <ChartSeriesCollection>
         <ChartSeries DataSource="@ProductData" 
@@ -469,7 +488,7 @@ Configure selection behavior and appearance:
 ```razor
 <SfChart Title="Multi-Select Chart" 
          SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Point" 
-         IsMultiSelect="true">
+         AllowMultiSelection="true">
     <ChartSeriesCollection>
         <ChartSeries DataSource="@Data" XName="X" YName="Y" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column"/>
     </ChartSeriesCollection>
@@ -479,8 +498,8 @@ Configure selection behavior and appearance:
 **Selection Events:**
 
 ```razor
-<SfChart SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Point" 
-         OnSelectionComplete="HandleSelectionComplete">
+<SfChart SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Point">
+    <ChartEvents OnSelectionChanged="HandleSelectionComplete" />
     <ChartSeriesCollection>
         <ChartSeries DataSource="@ChartData" XName="X" YName="Y" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Column"/>
     </ChartSeriesCollection>
@@ -614,39 +633,41 @@ Enable panning after zooming:
                    EnablePan="true"/>
 ```
 
-**Programmatic Zoom:**
+---
+
+## Selection and Highlighting Members
+
+Setup: NuGet `Syncfusion.Blazor.Charts`, `@using Syncfusion.Blazor.Charts`, `AddSyncfusionBlazor()`. Selection and highlight are **parameters on `SfChart`**.
+
+| Member | Type | Default | Effect |
+|---|---|---|---|
+| `SfChart.SelectionMode` | `SelectionMode` (`None`, `Series`, `Point`, `Cluster`, `DragXY`, `DragY`, `DragX`, `Lasso`) | `None` | Click/drag selection. |
+| `SfChart.SelectionPattern` | `SelectionPattern` | `None` | Pattern for selected items. |
+| `SfChart.AllowMultiSelection` | `bool` | – | Multiple selection; only with `SelectionMode`. |
+| `SfChart.HighlightMode` | `HighlightMode` (`None`, `Series`, `Point`, `Cluster`) | `None` | Hover highlight. |
+| `SfChart.HighlightPattern` | `SelectionPattern` | `None` | Pattern for highlighted items. |
+| `SfChart.HighlightColor` | `string` | – | Highlight color. |
+| `ChartSeries.SelectionStyle` / `UnSelectedStyle` / `HighlightStyle` / `NonHighlightStyle` | `string` (CSS) | – | Per-series styles. |
+| `ChartSelectedDataIndexes` > `ChartSelectedDataIndex` (`Series`, `Point` ints) | child components | – | Pre-select points on load. |
+| `SfChart.ClearSelection()` | method | – | Clears selection. |
+| `ChartEvents.OnSelectionChanged` | `Action<SelectionCompleteEventArgs>` | – | Raised after selection (`SelectedDataValues`). |
+| `ChartLegendSettings.EnableHighlight` | `bool` | `false` | Hovering a legend item highlights its series (needs `HighlightMode`). |
 
 ```razor
-<SfChart @ref="chartObj">
-    <ChartZoomSettings EnableSelectionZooming="true"/>
+<SfChart SelectionMode="Syncfusion.Blazor.Charts.SelectionMode.Series"
+         HighlightMode="HighlightMode.Series" AllowMultiSelection="true">
+    <ChartLegendSettings Visible="true" EnableHighlight="true" />
+    <ChartSelectedDataIndexes>
+        <ChartSelectedDataIndex Series="0" Point="1" />
+    </ChartSelectedDataIndexes>
     <ChartSeriesCollection>
-        <ChartSeries DataSource="@Data" XName="X" YName="Y" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Line"/>
+        <ChartSeries DataSource="@Data" XName="X" YName="Y" Name="A" Type="ChartSeriesType.Column"
+                     SelectionStyle="fill:#FF5722" />
     </ChartSeriesCollection>
 </SfChart>
-
-<button @onclick="ZoomIn">Zoom In</button>
-<button @onclick="ZoomOut">Zoom Out</button>
-<button @onclick="ResetZoom">Reset</button>
-
-@code {
-    private SfChart chartObj;
-    
-    private void ZoomIn()
-    {
-        chartObj.ZoomByFactor(1.5);
-    }
-    
-    private void ZoomOut()
-    {
-        chartObj.ZoomByFactor(0.5);
-    }
-    
-    private void ResetZoom()
-    {
-        chartObj.ZoomByRange(new DateTime(2020, 1, 1), new DateTime(2024, 12, 31));
-    }
-}
 ```
+
+**Troubleshooting:** `SelectionMode` is ignored while `ChartDrillSettings.Enable` is true (see [drill-down.md](drill-down.md)). `AllowMultiSelection` has no effect without `SelectionMode`; legend highlight has no effect without `HighlightMode`. Use `Syncfusion.Blazor.Charts.SelectionMode` fully qualified to avoid ambiguity with other `SelectionMode` types.
 
 ---
 

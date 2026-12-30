@@ -93,7 +93,7 @@ public Theme Theme { get; set; }
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| Theme | Theme | Fluent2 | Visual theme (Material, Fluent, Bootstrap, Tailwind, etc.) |
+| Theme | Theme | Material | Visual theme (Material, Fluent, Bootstrap, Tailwind, etc.) |
 
 **Remarks:** This property applies a consistent visual theme across all sub-components. Available themes include Material, Material3, MaterialDark, Material3Dark, Fluent, Fluent2, FluentDark, Fluent2Dark, Fluent2HighContrast, Bootstrap, Bootstrap4, Bootstrap5, BootstrapDark, Bootstrap5Dark, Tailwind, TailwindDark, Tailwind3, Tailwind3Dark, Fabric, FabricDark, HighContrast, and HighContrastLight.
 
@@ -254,6 +254,8 @@ public IEnumerable<object>? Datasource { get; set; }
 |----------|------|---------|-------------|
 | Datasource | IEnumerable<object> | null | Data collection for the chart |
 
+**Note:** The C# property is named `Datasource`; Blazor matches parameter names case-insensitively, so `DataSource="@ChartData"` in Razor markup binds to the same property.
+
 **Remarks:** This data source will be used to populate the chart series. Each object in the collection typically contains fields that correspond to the `CategoryFields` and `SeriesFields` properties.
 
 **Example:**
@@ -314,7 +316,7 @@ public ChartWizardSeriesType SeriesType { get; set; }
 |----------|------|---------|-------------|
 | SeriesType | ChartWizardSeriesType | Line | Chart type (Line, Column, Bar, Area, Pie, etc.) |
 
-**Remarks:** This property determines the visual representation of the data in the generated chart. Available types include Line, StackingLine, StackingLine100, Column, StackingColumn, StackingColumn100, Bar, StackingBar, StackingBar100, Area, StackingArea, StackingArea100, Scatter, and Pie.
+**Remarks:** This property determines the visual representation of the data in the generated chart. Available types include Line, StackingLine, StackingLine100, Column, StackingColumn, StackingColumn100, Bar, StackingBar, StackingBar100, Area, StackingArea, StackingArea100, Scatter, Pie, and Spline.
 
 **Example:**
 ```cshtml
@@ -533,6 +535,7 @@ Specifies the various series types available for rendering data within the chart
 | **StackingArea100** | Renders the chart using 100% StackingArea series, stacked to represent a percentage |
 | **Scatter** | Renders the chart using Scatter series, with individual data points plotted as markers |
 | **Pie** | Renders the chart using Pie chart, representing proportions of a whole |
+| **Spline** | Renders the chart using Spline series, a smooth curved line through the data points |
 
 **Example:**
 ```cshtml
@@ -572,7 +575,7 @@ Specifies the visual theme for the Chart Wizard component.
 | **MaterialDark** | Renders the component with Material dark theme |
 | **Material3Dark** | Renders the component with Material 3 dark theme |
 | **Fluent** | Renders the component with Fluent theme |
-| **Fluent2** | Renders the component with Fluent 2 theme (default) |
+| **Fluent2** | Renders the component with Fluent 2 theme |
 | **FluentDark** | Renders the component with Fluent dark theme |
 | **Fluent2Dark** | Renders the component with Fluent 2 dark theme |
 | **Fluent2HighContrast** | Renders the component with Fluent 2 high contrast theme |

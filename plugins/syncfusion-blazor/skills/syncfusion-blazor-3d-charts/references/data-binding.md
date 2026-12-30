@@ -572,6 +572,18 @@ Bind 3D charts to remote data sources using SfDataManager with various adaptors.
 
 ---
 
+## Data Adaptors
+
+`SfChart3D` and `SfCircularChart3D` accept data from `SfDataManager` (placed as a child) for remote or custom adaptor sources. The adaptor types (`Adaptors.WebApiAdaptor`, `Adaptors.ODataV4Adaptor`, `CustomAdaptor`, etc.) come from `Syncfusion.Blazor.Data`, not from the chart package, so see the Data adaptors topic of Blazor DataManager docs for their members.
+
+| Member | Notes |
+|---|---|
+| `SfDataManager` child | `Url`, `Adaptor`; supplies data to the series |
+| `Chart3DSeries.Query` / `SfChart3D.Query` | `Syncfusion.Blazor.Data.Query`; applies only when data is from `SfDataManager` |
+| `SfCircularChart3D` / `CircularChart3DSeries` | Also expose `DataManager` and `Query` |
+
+Troubleshooting: empty chart with a remote source usually means `XName`/`YName` do not match returned JSON field names (case matters), or the endpoint failed CORS/authentication. `Query` has no effect on plain lists.
+
 ## Security Considerations
 
 When using remote data with `SfDataManager`, avoid binding directly to public third-party endpoints in client code. Use the following best practices:

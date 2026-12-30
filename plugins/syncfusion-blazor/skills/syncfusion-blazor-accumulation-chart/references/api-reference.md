@@ -1,166 +1,156 @@
----
-title: Accumulation Chart API Reference
-summary: Reference for enums, public methods, and critical usage notes for `SfAccumulationChart` and related types.
----
-
 # Accumulation Chart API Reference
 
-This document provides a concise reference for the public API surface of the Syncfusion Blazor `SfAccumulationChart` and commonly used related types. It covers enum values, public methods, important usage notes, and quick code examples.
+Package `Syncfusion.Blazor.Charts`; `@using Syncfusion.Blazor.Charts`; `builder.Services.AddSyncfusionBlazor();`. A blank default means the type's default value or the theme's value.
 
-## Common Enums
+## Table of Contents
 
-- `AccumulationType`
-  - `Pie`
-  - `Funnel`
-  - `Pyramid`
+- [Enums](#enums)
+- [SfAccumulationChart](#sfaccumulationchart)
+- [AccumulationChartSeries](#accumulationchartseries)
+- [Child Components](#child-components)
+- [Events](#events)
+- [Templates](#templates)
+- [Models](#models)
+- [Public Methods](#public-methods)
+- [Troubleshooting](#troubleshooting)
 
-- `AccumulationLabelPosition` (aka `AccumulationDataLabelSettings.Position`)
-  - `Inside`
-  - `Outside`
+## Enums
 
-- `GroupMode`
-  - `Value`    (group by value threshold)
-  - `Point`    (group by point count)
+| Enum | Values |
+|------|--------|
+| `AccumulationType` | `Pie`, `Funnel`, `Pyramid` (doughnut = `Pie` + `InnerRadius`) |
+| `AccumulationSelectionMode` | `None`, `Point` |
+| `SelectionPattern` | `None`, `Chessboard`, `Dots`, `DiagonalForward`, `Crosshatch`, `Pacman`, `DiagonalBackward`, `Grid`, `Turquoise`, `Star`, `Triangle`, `Circle`, `Tile`, `HorizontalDash`, `VerticalDash`, `Rectangle`, `Box`, `VerticalStripe`, `HorizontalStripe`, `Bubble` |
+| `AccumulationLabelPosition` | `Inside`, `Outside` |
+| `GroupMode` | `Point`, `Value` |
+| `PyramidMode` | `Linear`, `Surface` |
+| `ConnectorType` | `Line`, `Curve` |
+| `EmptyPointMode` | `Gap`, `Zero`, `Drop`, `Average` |
+| `ChartTitlePosition` | `Top`, `Right`, `Bottom`, `Left`, `Custom` |
+| `Units` (annotation) | `Pixel`, `Point` |
+| `Regions` (annotation) | `Chart`, `Series` |
+| `LegendPosition` | `Auto`, `Top`, `Bottom`, `Left`, `Right`, `Custom` |
+| `Alignment` (`Syncfusion.Blazor.Charts`, from `Syncfusion.Blazor.DataVizCommon`) | `Near`, `Center`, `Far` |
+| `LabelOverflow` (`Syncfusion.Blazor`, from `Syncfusion.Blazor.Core`) | `Ellipse`, `Clip` |
+| `TextWrap` (`Syncfusion.Blazor`, from `Syncfusion.Blazor.Core`) | `Normal`, `Wrap`, `AnyWhere` |
+| `LegendShape` (`Syncfusion.Blazor.Charts`, from `Syncfusion.Blazor.DataVizCommon`) | `Circle`, `Rectangle`, `Triangle`, `Diamond`, `Cross`, `Multiply`, `ActualRect`, `TargetRect`, `HorizontalLine`, `VerticalLine`, `Pentagon`, `InvertedTriangle`, `SeriesType` (series default) |
+| `ExportType` (`Syncfusion.Blazor.Charts`, from `Syncfusion.Blazor.DataVizCommon`) | `PNG`, `JPEG`, `SVG`, `PDF`, `XLSX`, `CSV` |
+| `Syncfusion.Blazor.Theme` (from `Syncfusion.Blazor.Core`) | `Material`, `Bootstrap`, `HighContrastLight`, `Fabric`, `MaterialDark`, `FabricDark`, `HighContrast`, `BootstrapDark`, `Bootstrap4` (chart default), `Bootstrap5`, `Bootstrap5Dark`, `Tailwind`, `TailwindDark`, `Tailwind3`, `Tailwind3Dark`, `Fluent`, `FluentDark`, `Fluent2`, `Fluent2Dark`, `Fluent2HighContrast`, `Material3`, `Material3Dark` |
 
-- `LegendPosition`
-  - `Top`
-  - `Bottom`
-  - `Left`
-  - `Right`
+## SfAccumulationChart
 
-- `ExportType`
-  - `PNG`
-  - `JPEG`
-  - `SVG`
-  - `PDF`
+| Parameter | Type | Default | Notes |
+|-----------|------|---------|-------|
+| `DataSource` | `IEnumerable<object>` | `null` | See [data-binding.md](data-binding.md) |
+| `Query` | `Query` | – | Only for `SfDataManager` |
+| `DataSourceChanged` | `EventCallback<object>` | – | |
+| `Title`, `SubTitle` | string | empty | |
+| `TitleStyle`, `SubTitleStyle` | child components (`Position`, `X`, `Y`, font members) | – | |
+| `Width` | string | `"100%"` | |
+| `Height` | string | – | |
+| `Background`, `BackgroundImage` | string | empty | |
+| `Theme` | `Theme` | `Bootstrap4` | |
+| `EnableAnimation` | bool | `true` | |
+| `EnableBorderOnMouseMove` | bool | `true` | |
+| `EnableSmartLabels` | bool | `true` | |
+| `EnableGroupingSeparator` | bool | `false` | Grouping separator in numbers |
+| `EnableRtl` | bool | `false` | |
+| `EnableAdaptiveRendering` | bool | `false` | Device-resolution adaptive layout |
+| `SelectionMode` / `HighlightMode` | `AccumulationSelectionMode` | `None` | |
+| `SelectionPattern` / `HighlightPattern` | `SelectionPattern` | `None` | |
+| `HighlightColor` | string | empty | |
+| `IsMultiSelect` | bool | `false` | Needs `SelectionMode=Point` |
+| `SelectedDataIndexes` | `List<AccumulationChartSelectedDataIndex>` | empty | Hidden from IntelliSense |
+| `Annotations` | `List<AccumulationChartAnnotation>` | empty | Hidden from IntelliSense |
+| `Series` | `List<AccumulationChartSeries>` | empty | Hidden from IntelliSense |
+| `ID` | string | empty | Element id |
+| `CustomClass` | string | empty | CSS classes |
+| `NoDataTemplate` | `RenderFragment` | `null` | |
+| `ChildContent` | `RenderFragment` | – | |
 
-Notes: When specifying enum values in markup, use fully-qualified names if necessary (for example `Syncfusion.Blazor.Charts.AccumulationType.Pie`) in contexts where the namespace is ambiguous.
+Child components of the chart: `AccumulationChartSeriesCollection`, `AccumulationChartLegendSettings`, `AccumulationChartTooltipSettings`, `AccumulationChartCenterLabel`, `AccumulationChartAnnotations`, `AccumulationChartEvents`, `AccumulationChartBorder`, `AccumulationChartMargin`, `AccumulationChartCenter` (`X`, `Y` default `"50%"`), `AccumulationChartSelectedDataIndexes`.
 
-## Key Component Properties (summary)
+## AccumulationChartSeries
 
-- `AccumulationChartSeries.Type` (AccumulationType) — Pie, Funnel, Pyramid.
-- `AccumulationChartSeries.InnerRadius` (string) — Inner radius for doughnut charts (e.g. "40%").
-- `AccumulationChartSeries.Radius` (string) — Overall slice radius (e.g. "80%").
-- `AccumulationChartSeries.GroupTo` (int or double) — Value or point count threshold used with `GroupMode`.
-- `AccumulationChartSeries.GroupMode` (GroupMode) — `Value` or `Point`.
-- `AccumulationDataLabelSettings.Visible` (bool) — Show/hide data labels.
-- `AccumulationChartLegendSettings.Visible` (bool) — Show/hide legend.
-- `AccumulationChartTooltipSettings.Enable` (bool) — Enable/disable tooltips.
+| Parameter | Type | Default |
+|-----------|------|---------|
+| `DataSource` / `Query` | `IEnumerable<object>` / `Query` | `null` / new |
+| `XName`, `YName`, `Name` | string | empty |
+| `Type` | `AccumulationType` | `Pie` |
+| `Radius` | string | `"80%"` |
+| `InnerRadius` | string | `"0"` |
+| `StartAngle` / `EndAngle` | double | `0` / NaN |
+| `BorderRadius` | double | `0` |
+| `Opacity` | double | `1` |
+| `Visible` | bool | `true` |
+| `EnableTooltip` | bool | `true` |
+| `Explode`, `ExplodeAll` | bool | `false` |
+| `ExplodeIndex` | double | NaN |
+| `ExplodeOffset` | string | `"30%"` |
+| `GroupTo` | string | empty |
+| `GroupMode` | `GroupMode` | `Value` |
+| `GapRatio` | double | `0` |
+| `Width` / `Height` | string | `"80%"` (funnel/pyramid) |
+| `NeckWidth` / `NeckHeight` | string | `"20%"` / `"20%"` (funnel) |
+| `PyramidMode` | `PyramidMode` | `Linear` (enum first value) |
+| `LegendShape` | `LegendShape` | `SeriesType` |
+| `Palettes` | `string[]` | empty |
+| `PointColorMapping` | string | empty |
+| `TooltipMappingName` | string | empty |
+| `SelectionStyle` | string | empty |
+| `LegendItemTemplate` | `RenderFragment<AccumulationChartLegendInfo>` | `null` |
+| `Animation` | `AccumulationChartAnimation` (`Enable` `true`, `Duration` `1000`, `Delay` `0`) | – |
+| `Border` | `AccumulationChartSeriesBorder` | – |
+| `DataLabel` | `AccumulationDataLabelSettings` | – |
+| `EmptyPointSettings` | `AccumulationChartEmptyPointSettings` (`Fill`, `Mode`, `Border`) | – |
+| `AccumulationChartLinearGradient` (`X1`,`Y1`,`X2`,`Y2`,`GradientColorStops`) / `AccumulationChartRadialGradient` (`Cx`,`Cy`,`Fx`,`Fy`,`R`,`GradientColorStops`) | child components | – |
+| `AccumulationChartGradientColorStops` > `AccumulationChartGradientColorStop` (`Offset`, `Color`, `Opacity` `1`, `Brighten` `1`, `Lighten` `0`) | children | – |
 
-## Theme Enum
+## Child Components
 
-The `SfAccumulationChart` component supports the `Theme` property which uses the `Syncfusion.Blazor.Theme` enum.
+| Component | Members (with defaults) |
+|-----------|--------------------------------|
+| `AccumulationDataLabelSettings` | `Visible` (`false`), `Name`, `Format`, `Position` (`Outside`), `Template` (`RenderFragment<AccumulationChartDataPointInfo>`), `Angle` `0`, `EnableRotation` `false`, `Fill`, `Rx`/`Ry` `5`, `MaxWidth` NaN, `TextOverflow` `Ellipse`, `TextWrap` `Normal`, `ShowZero` `true`, `Border`, `Font` (`AccumulationChartDataLabelFont`), `ConnectorStyle` (`AccumulationChartConnector`: `Type`, `Length`, `Color`, `Width` `1`, `DashArray`) |
+| `AccumulationChartLegendSettings` | see [legend.md](legend.md) |
+| `AccumulationChartTooltipSettings` | `Enable` `false`, `EnableAnimation` `true`, `EnableHighlight` `false`, `EnableMarker` `true`, `EnableTextWrap` `false`, `Duration` `300`, `FadeOutDuration` `1000`, `Fill`, `Format`, `Header`, `Opacity`, `Shared`, `Template` (`RenderFragment<object>`), `TextStyle`, `Border` |
+| `AccumulationChartCenterLabel` | see [center-label.md](center-label.md) |
+| `AccumulationChartAnnotation` (in `AccumulationChartAnnotations`) | `Content`, `ContentTemplate`, `CoordinateUnits` (`Pixel`), `Region` (`Chart`), `X`/`Y` (`"0"`), `Description` |
+| `AccumulationChartSelectedDataIndex` | `Series` (int), `Point` (int) |
 
-**IMPORTANT:** The enum name is `Theme`, NOT `AccumulationChartTheme`. Use it as `Theme="Syncfusion.Blazor.Theme.Material"` or `Theme="Theme.Material"` (with proper using directive).
+## Events
 
-```csharp
-public enum Theme
-{
-    Material,
-    Fabric,
-    Bootstrap,
-    Bootstrap4,
-    HighContrastLight,
-    MaterialDark,
-    FabricDark,
-    BootstrapDark,
-    Bootstrap4Dark,
-    HighContrast,
-    Tailwind,
-    TailwindDark,
-    Bootstrap5,
-    Bootstrap5Dark,
-    Fluent,
-    FluentDark,
-    Material3,
-    Material3Dark
-}
-```
+`AccumulationChartEvents` (all `Action<T>` except `OnPrintComplete`): `Loaded`, `SizeChanged`, `OnPointClick`, `OnPointRender`, `OnDataLabelRender`, `OnLegendItemRender`, `OnLegendClick`, `OnSelectionChanged`, `TooltipRender`, `Exporting`, `OnExportComplete`, `OnPrintComplete`. Args types and members: [animation-events.md](animation-events.md).
 
-**Usage Example:**
-```razor
-<SfAccumulationChart Title="Sales Distribution" Theme="Syncfusion.Blazor.Theme.Bootstrap5">
-    <!-- chart content -->
-</SfAccumulationChart>
-```
+## Templates
+
+| Template | On | Context |
+|----------|----|---------|
+| `Template` | `AccumulationDataLabelSettings` | `AccumulationChartDataPointInfo` |
+| `Template` | `AccumulationChartTooltipSettings` | `object` |
+| `LegendItemTemplate` | `AccumulationChartSeries` | `AccumulationChartLegendInfo` |
+| `Template`, `HoverTemplate` | `AccumulationChartCenterLabel` | `AccumulationChartDataPointInfo` |
+| `ContentTemplate` | `AccumulationChartAnnotation` | – |
+| `NoDataTemplate` | `SfAccumulationChart` | – |
+
+## Models
+
+- `AccumulationChartDataPointInfo`: `X`, `Y` (object), `Percentage`, `Label`, `Data` (`PointInfo`).
+- `AccumulationChartLegendInfo`: `Text`, `Data` (`Dictionary<string, object>`).
+- `AccumulationPoints`: `X`, `Y`, `Index`, `Percentage`, `Color`, `Text`, `Label`, `Visible`, `Tooltip`.
+- `AccumulationPoint`: `X`, `Y`, `SeriesIndex`, `PointIndex`.
 
 ## Public Methods
 
-The `SfAccumulationChart` component exposes a small set of useful public methods. Typical usage calls these from code-behind or event handlers.
-
-- `Task ExportAsync(ExportType type, string fileName, PdfPageOrientation? orientation = null, bool allowDownload = true)`
-  - Exports the chart to the requested format. For `PDF`, `orientation` may be specified.
-  - Example: `await chart.ExportAsync(ExportType.PNG, "chart.png");`
-
-- `Task PrintAsync()`
-  - Invokes the browser print dialog for the chart display area.
-  - Example: `await chart.PrintAsync();`
-
-- `void Refresh(bool shouldAnimate = true)`
-  - Refreshes/redraws the chart. Pass `false` to skip animation.
-  - Example: `chart.Refresh(false);`
-
-- `Task SetAnnotationValueAsync(double annotationIndex, string content)`
-  - Updates the content of an annotation at runtime.
-  - Example: `await chart.SetAnnotationValueAsync(0, "Updated content");`
-
-Notes: The component instance (for calling instance methods) is usually obtained by assigning `@ref` to the `SfAccumulationChart` in Razor markup.
-
-## Critical Usage Notes and Gotchas
-
-- Center labels apply only to Doughnut charts: `AccumulationChartCenterLabel` content is meaningful when `InnerRadius` is set (doughnut). Using center-label markup for non-doughnut series will have no effect.
-- `GroupTo` semantics depend on `GroupMode`: when `GroupMode` is `Value`, `GroupTo` is treated as the numeric threshold to group smaller values into "Others"; when `Point`, it defines the point count to group.
-- Data label `Position` must be set using the enum (e.g. `Syncfusion.Blazor.Charts.AccumulationLabelPosition.Outside`) if the context doesn't include the `Syncfusion.Blazor.Charts` namespace.
-- Legend visibility toggling (`ToggleVisibility`) and click behavior are controlled by legend settings; ensure `ToggleVisibility` is enabled when you expect legend-item clicks to hide/show points.
-- Exporting large charts or complex templates may increase memory usage in the browser; prefer vector formats (SVG/PDF) when high fidelity is required.
-
-## Common Patterns and Examples
-
-Basic pie chart
-
-```razor
-<SfAccumulationChart @ref="chart" Title="Sales">
-  <AccumulationChartSeriesCollection>
-    <AccumulationChartSeries DataSource="@SalesData" XName="Product" YName="Sales">
-      <AccumulationDataLabelSettings Visible="true"/>
-    </AccumulationChartSeries>
-  </AccumulationChartSeriesCollection>
-  <AccumulationChartLegendSettings Visible="true"/>
-</SfAccumulationChart>
-
-@code {
-  SfAccumulationChart chart;
-  List<object> SalesData = new List<object> { /* ... */ };
-}
-```
-
-Doughnut with center label and export
-
-```razor
-<AccumulationChartSeries Type="Syncfusion.Blazor.Charts.AccumulationType.Pie" InnerRadius="40%" DataSource="@Data" XName="Category" YName="Value">
-  <AccumulationDataLabelSettings Visible="true" Position="Syncfusion.Blazor.Charts.AccumulationLabelPosition.Outside" />
-  <AccumulationChartCenterLabel Text="Total<br/>$1.2M" />
-</AccumulationChartSeries>
-
-@code {
-  SfAccumulationChart chartRef;
-
-  async Task ExportPng() {
-    await chartRef.ExportAsync(ExportType.PNG, "doughnut.png");
-  }
-}
-```
-
-Grouping small slices
-
-```razor
-<AccumulationChartSeries GroupTo="5" GroupMode="Syncfusion.Blazor.Charts.GroupMode.Value" />
-```
-
-Zoom/interaction note: Accumulation charts are non-cartesian; pinch/zoom interactions available for Cartesian charts are not applicable to accumulation charts. Use selection, explosion, and tooltip settings for interactivity instead.
+| Method | Effect |
+|--------|--------|
+| `Task ExportAsync(ExportType type, string fileName, PdfPageOrientation? orientation = null, bool allowDownload = true)` | Exports the chart |
+| `Task PrintAsync(ElementReference elementRef = new ElementReference())` | Prints the chart |
+| `void Refresh(bool shouldAnimate = true)` | Redraws (declared `async void`) |
+| `Task SetAnnotationValueAsync(double annotationIndex, string content)` | Updates annotation content |
 
 ## Troubleshooting
 
-- If labels overlap badly, enable smart labels (`AccumulationDataLabelSettings` with smart positioning) or move labels outside using `Position=Outside`.
-- If center label does not appear, verify `Type=Pie` and `InnerRadius` is a non-empty percentage.
-- If a fully-qualified enum compiles error, add `@using Syncfusion.Blazor.Charts` to your Razor file or use the full type name.
+- `Theme` is of type `Syncfusion.Blazor.Theme`.
+- Center label templates need `InnerRadius` > 0 ([center-label.md](center-label.md)).
+- If an enum does not resolve, add `@using Syncfusion.Blazor.Charts` (and `@using Syncfusion.Blazor` for `Theme`) or fully qualify.
+- Funnel/pyramid-only members (`NeckWidth`, `NeckHeight`, `PyramidMode`, `GapRatio`) have no effect on pie series.

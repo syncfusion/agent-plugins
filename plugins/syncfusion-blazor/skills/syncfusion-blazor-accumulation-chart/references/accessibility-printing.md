@@ -1,12 +1,11 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [Accessibility Overview](#accessibility-overview)
 - [WAI-ARIA Attributes](#wai-aria-attributes)
-   - [Adding Custom ARIA Labels](#adding-custom-aria-labels)
+   - [Descriptive Titles and Legend Description](#descriptive-titles-and-legend-description)
 - [Keyboard Navigation](#keyboard-navigation)
    - [Keyboard Shortcuts](#keyboard-shortcuts)
-   - [Enable Keyboard Navigation](#enable-keyboard-navigation)
-   - [Focus Management](#focus-management)
+   - [Keyboard Behavior](#keyboard-behavior)
 - [Screen Reader Support](#screen-reader-support)
    - [Accessible Data Representation](#accessible-data-representation)
    - [Data Table Alternative](#data-table-alternative)
@@ -27,8 +26,7 @@
    - [Export with Options](#export-with-options)
    - [Export Event](#export-event)
 - [Localization](#localization)
-   - [Basic Localization](#basic-localization)
-   - [Custom Localization](#custom-localization)
+   - [Culture](#culture)
 - [Accessibility Testing](#accessibility-testing)
    - [Automated Testing Tools](#automated-testing-tools)
    - [Manual Testing Checklist](#manual-testing-checklist)
@@ -61,33 +59,47 @@ Syncfusion Blazor Accumulation Charts comply with:
 
 ## WAI-ARIA Attributes
 
-Charts automatically include appropriate ARIA attributes:
+The chart container renders with `role="region"`, `tabindex="0"` and `aria-label` set to the chart `Title`. Legend items use `AccumulationChartLegendSettings.Description` as their accessibility text when it is set.
 
-**Roles:**
-- `img` - Chart container
-- `button` - Interactive elements
-- `region` - Chart areas
-
-**Attributes:**
-- `aria-label` - Descriptive labels
-- `aria-hidden` - Hidden decorative elements
-- `aria-pressed` - Legend toggle state
-
-### Adding Custom ARIA Labels
+### Descriptive Titles and Legend Description
 
 ```razor
-<SfAccumulationChart Title="Sales Distribution"
-                     AriaLabel="Sales distribution pie chart showing product sales percentages">
+<SfAccumulationChart Title="Sales Distribution" SubTitle="Share of product sales">
+    <AccumulationChartTitleStyle Position="ChartTitlePosition.Top" />
+    <AccumulationChartSubTitleStyle />
     <AccumulationChartSeriesCollection>
-        <AccumulationChartSeries DataSource="@Data" XName="Product" YName="Sales">
+        <AccumulationChartSeries DataSource="@Data" XName="Product" YName="Sales" Name="Product sales">
+            <AccumulationDataLabelSettings Visible="true" Name="Product" />
         </AccumulationChartSeries>
     </AccumulationChartSeriesCollection>
+    <AccumulationChartLegendSettings Visible="true" TabIndex="3"
+                                     Description="Legend listing each product; select an item to show or hide its slice" />
+    <AccumulationChartAnnotations>
+        <AccumulationChartAnnotation Region="Regions.Chart" CoordinateUnits="Units.Pixel" X="130" Y="180"
+                                     Content="Total: 100%"
+                                     Description="Annotation showing that the slices add up to 100 percent" />
+        <AccumulationChartAnnotation Region="Regions.Series" CoordinateUnits="Units.Point" X="Product A" Y="40"
+                                     Description="Assistive description for the annotation at the Product A point">
+            <ContentTemplate>
+                <div>Largest share</div>
+            </ContentTemplate>
+        </AccumulationChartAnnotation>
+    </AccumulationChartAnnotations>
 </SfAccumulationChart>
 ```
 
+| Member | On | Effect |
+|--------|----|--------|
+| `Title` | `SfAccumulationChart` | Rendered as the chart region's `aria-label` and as the visible title |
+| `SubTitle` | `SfAccumulationChart` | Visible subtitle text |
+| `Description` | `AccumulationChartLegendSettings` | Accessibility description read by screen readers when the legend items are focused (replaces the default legend item text) |
+| `TabIndex` | `AccumulationChartLegendSettings` | Tab order of the legend items (default `3`) |
+| `Description` | `AccumulationChartAnnotation` | Extra context for assistive technology about the annotation (default empty) |
+| `Content` / `ContentTemplate` | `AccumulationChartAnnotation` | Annotation content as text or markup |
+| `Region`, `CoordinateUnits`, `X`, `Y` | `AccumulationChartAnnotation` | Annotation placement |
+
 **Best practices:**
 - Provide meaningful titles
-- Include data summary in aria-label
 - Describe chart type and purpose
 - Mention key insights
 
@@ -110,33 +122,9 @@ Full keyboard support for non-mouse users.
 | <kbd>ESC</kbd> | <kbd>Esc</kbd> | Close tooltip |
 | <kbd>Ctrl</kbd> + <kbd>P</kbd> | <kbd>⌘</kbd> + <kbd>P</kbd> | Print chart |
 
-### Enable Keyboard Navigation
+### Keyboard Behavior
 
-```razor
-<SfAccumulationChart EnableKeyboardNavigation="true">
-    <AccumulationChartSeriesCollection>
-        <AccumulationChartSeries DataSource="@Data" XName="X" YName="Y">
-        </AccumulationChartSeries>
-    </AccumulationChartSeriesCollection>
-</SfAccumulationChart>
-```
-
-### Focus Management
-
-```razor
-<SfAccumulationChart @ref="ChartRef">
-</SfAccumulationChart>
-
-@code {
-    private SfAccumulationChart ChartRef;
-
-    private async Task FocusChart()
-    {
-        // Programmatically focus the chart
-        await ChartRef.FocusAsync();
-    }
-}
-```
+Keyboard handling is built in (no enabling parameter). The chart and its first visible point render with `tabindex`; `AccumulationChartLegendSettings.TabIndex` (default `3`) sets the legend item tab order.
 
 ## Screen Reader Support
 
@@ -146,7 +134,7 @@ Charts provide meaningful content to screen readers.
 
 ```razor
 <SfAccumulationChart Title="Q4 Sales by Region"
-                     AriaLabel="Pie chart showing Q4 2025 sales distribution across four regions">
+                     SubTitle="Pie chart of Q4 2025 sales across four regions">
     <AccumulationChartSeriesCollection>
         <AccumulationChartSeries DataSource="@RegionData" 
                                  XName="Region" 
@@ -196,7 +184,7 @@ Provide tabular data for screen readers:
     </table>
 </div>
 
-<SfAccumulationChart Title="Q4 Sales by Region" aria-describedby="sales-table">
+<SfAccumulationChart Title="Q4 Sales by Region">
     <!-- chart configuration -->
 </SfAccumulationChart>
 ```
@@ -276,7 +264,7 @@ Ensure touch-friendly and accessible on mobile devices.
 ### Touch-Optimized Settings
 
 ```razor
-<SfAccumulationChart EnableAdaptiveUI="true" Height="350px">
+<SfAccumulationChart EnableAdaptiveRendering="true" Height="350px">
     <AccumulationChartSeriesCollection>
         <AccumulationChartSeries DataSource="@Data" XName="X" YName="Y">
             <AccumulationDataLabelSettings Visible="false">
@@ -346,13 +334,8 @@ Print charts directly from the browser.
 @code {
     private async Task PrintWithSettings()
     {
-        // Configure print settings
+        // Optionally pass the element to print: PrintAsync(ElementReference elementRef)
         await ChartRef.PrintAsync();
-        
-        // Browser's print dialog opens with:
-        // - Chart rendered at current size
-        // - Background colors preserved
-        // - High-resolution output
     }
 }
 ```
@@ -395,26 +378,17 @@ Export charts as PNG, JPEG, SVG, or PDF.
     // Syncfusion.Blazor.Charts.ExportType.JPEG
     // Syncfusion.Blazor.Charts.ExportType.SVG
     // Syncfusion.Blazor.Charts.ExportType.PDF
+    // Syncfusion.Blazor.Charts.ExportType.XLSX / CSV
 }
 ```
 
 ### Export with Options
 
+`ExportAsync(ExportType type, string fileName, PdfPageOrientation? orientation = null, bool allowDownload = true)`; `orientation` applies to PDF. The `Exporting` event (`ChartExportEventArgs`: `Width`, `Height`, `Workbook`, `Cancel`) fires before export. `ExportType` values include `PNG`, `JPEG`, `SVG`, `PDF`, `XLSX`, `CSV`.
+
 ```razor
 @code {
-    private async Task ExportWithOptions()
-    {
-        var exportSettings = new ExportSettings
-        {
-            Type = Syncfusion.Blazor.Charts.ExportType.PNG,
-            FileName = "HighResSalesChart",
-            Orientation = PdfPageOrientation.Landscape,
-            Width = 1920,
-            Height = 1080
-        };
-        
-        await ChartRef.ExportAsync(exportSettings);
-    }
+    private Task ExportPdf() => ChartRef.ExportAsync(ExportType.PDF, "SalesChart", PdfPageOrientation.Landscape);
 }
 ```
 
@@ -427,7 +401,7 @@ Export charts as PNG, JPEG, SVG, or PDF.
 @code {
     private void ExportCompleted(ExportEventArgs args)
     {
-        Console.WriteLine($"Exported as {args.Type}");
+        Console.WriteLine($"Exported, data URL length: {args.DataUrl?.Length}");
         // Show success message, log event
     }
 }
@@ -437,18 +411,9 @@ Export charts as PNG, JPEG, SVG, or PDF.
 
 Translate chart text for international audiences.
 
-### Basic Localization
+### Culture
 
-```razor
-<SfAccumulationChart Locale="de-DE">
-    <AccumulationChartSeriesCollection>
-        <AccumulationChartSeries DataSource="@Data" XName="Kategorie" YName="Wert">
-        </AccumulationChartSeries>
-    </AccumulationChartSeriesCollection>
-</SfAccumulationChart>
-```
-
-### Custom Localization
+Number formatting for center label `Format`/`HoverFormat` uses `CultureInfo.CurrentCulture`; set the culture for the app:
 
 ```razor
 @code {
@@ -520,6 +485,6 @@ Translate chart text for international audiences.
 
 - [WCAG 2.2 Guidelines](https://www.w3.org/TR/WCAG22/)
 - [Syncfusion Accessibility Documentation](https://blazor.syncfusion.com/documentation/common/accessibility)
-- [Keyboard Navigation](animation-events.md) - Event handling
+- [Events](animation-events.md) - Event handling
 - [Tooltips](tooltip.md) - Accessible data display
 - [Data Labels](data-label.md) - Alternative to tooltips

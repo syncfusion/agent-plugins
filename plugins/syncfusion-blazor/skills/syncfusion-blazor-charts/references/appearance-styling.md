@@ -1014,7 +1014,7 @@ Follow these guidelines for optimal chart appearance and performance.
 ```razor
 @using Syncfusion.Blazor.Charts
 
-<SfChart Title="Optimized Chart" EnableCanvas="true">
+<SfChart Title="Optimized Chart">
     <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category" />
     
     <ChartSeriesCollection>

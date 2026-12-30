@@ -3,7 +3,7 @@ name: syncfusion-react-ribbon
 description: Implement the Syncfusion React Ribbon component. Use this skill for creating Ribbon UIs with tabs, groups, items, Classic or Simplified layouts, file menu and backstage view, contextual tabs, galleries, KeyTips, accessibility, theming, responsive behavior, customization, and troubleshooting in React.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion React Ribbon
@@ -90,6 +90,7 @@ The Syncfusion React Ribbon component is a professional, feature-rich toolbar de
 - Layout switching and the layout switcher button
 - Display options for items (Auto, Classic, Simplified, Overflow)
 - Responsive resizing behavior
+- Overflow priority for items (`overflowPriority`, `RibbonOverflowPriority` values, overflow/restore order, group `priority` difference)
 - Item size adaptation during resizing
 - Minimized state (ribbon collapse)
 

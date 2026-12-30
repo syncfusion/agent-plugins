@@ -379,6 +379,48 @@ Enable series selection through legend interaction by setting the `Chart3DLegend
 }
 ```
 
+## Highlighting
+
+Hover highlighting is configured separately from selection:
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `HighlightMode` | `HighlightMode` | `None`, `Series`, `Point`, `Cluster` |
+| `HighlightPattern` | `SelectionPattern` | Pattern drawn on highlighted elements |
+| `HighlightColor` | `string` | Highlight fill color |
+| `Chart3DLegendSettings.EnableHighlight` | `bool` | Highlight series when hovering the legend |
+
+```razor
+<SfChart3D Title="Highlight" HighlightMode="Syncfusion.Blazor.Chart3D.HighlightMode.Point"
+           HighlightPattern="Syncfusion.Blazor.Chart3D.SelectionPattern.Dots" HighlightColor="#FFC107">
+    <Chart3DPrimaryXAxis ValueType="Syncfusion.Blazor.Chart3D.ValueType.Category"></Chart3DPrimaryXAxis>
+    <Chart3DSeriesCollection>
+        <Chart3DSeries DataSource="@Data" XName="Month" YName="Sales" Type="Chart3DSeriesType.Column"></Chart3DSeries>
+    </Chart3DSeriesCollection>
+</SfChart3D>
+```
+
+## Selection Members
+
+| Member | Type | Notes |
+|---|---|---|
+| `SelectionMode` | `SelectionMode` | `None`, `Series`, `Point`, `Cluster` |
+| `AllowMultiSelection` | `bool` | Allows more than one selected element |
+| `SelectionPattern` | `SelectionPattern` | 19 patterns, e.g. `Chessboard`, `Dots`, `Grid`, `Star` |
+| `Chart3DSelectedDataIndexes` > `Chart3DSelectedDataIndex` (`Series`, `Point`) | child | Initial selection |
+| `SelectionChanged` | `Action<Chart3DSelectionChangedEventArgs>` | `SelectedDataValues` |
+
+For 3D pie/doughnut see [circular-chart-3d.md](circular-chart-3d.md) (`EnableSelection`).
+
+## Selection and Highlighting Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| Nothing selects | `SelectionMode` defaults to `None`; set it |
+| Highlight not visible | Set `HighlightMode` (and optionally `HighlightColor`/`HighlightPattern`) |
+| Legend click hides series instead of selecting | `ToggleVisibility` defaults to true; set false to disable |
+| Multi-select ignored | Set `AllowMultiSelection="true"` |
+
 ## Best Practices
 
 1. **Selection Mode Choice**:

@@ -3,10 +3,15 @@
 ## Table of Contents
 - [Overview](#overview)
 - [Creating PDF Documents](#creating-pdf-documents)
+- [Opening and Saving Documents](#opening-and-saving-documents)
 - [Page Settings](#page-settings)
 - [Document Properties](#document-properties)
+- [Linearization (Fast Web View)](#linearization-fast-web-view)
 - [Incremental Updates](#incremental-updates)
 - [Flattening Content](#flattening-content)
+- [Best Practices](#best-practices)
+- [Common Gotchas](#common-gotchas)
+- [Related References](#related-references)
 
 ## Overview
 
@@ -266,6 +271,31 @@ document.destroy();
 | **creationDate** | When document was created | `new Date()` |
 | **modificationDate** | When document was last modified | `new Date()` |
 
+## Linearization (Fast Web View)
+
+A linearized PDF, also known as **Fast Web View**, is organized so that a browser or PDF viewer can render the first page before the entire file is downloaded. Linearization writes the page tree, cross-reference, and other critical structures first, followed by the page content. It is especially useful for large documents delivered over the web.
+
+Newly created and existing documents can be saved in a linearized format through the `linearization` property of `PdfFileStructure` (`document.fileStructure`):
+
+```typescript
+import { PdfDocument } from '@syncfusion/ej2-pdf';
+
+// Create a new PDF document.
+let document: PdfDocument = new PdfDocument();
+// Alternatively, load an existing document.
+// let document: PdfDocument = new PdfDocument(data);
+// Enable linearization for fast web view.
+document.fileStructure.linearization = true;
+// Save the document to a file.
+document.save('linearized.pdf');
+// Close the document.
+document.destroy();
+```
+
+> **Note:** When loading an existing PDF document, read `linearization` to determine whether the document is already linearized. Set `linearization` to `true` before calling `save()` to create or convert a document to a linearized PDF.
+
+---
+
 ## Incremental Updates
 
 ### What is Incremental Update?
@@ -356,6 +386,28 @@ document.save('finalized-form.pdf');
 document.destroy();
 ```
 
+## Opening and Saving Documents
+
+Open an existing PDF from Base64 data or a `Uint8Array`, open encrypted PDFs with passwords, save and trigger downloads, or save to a byte array in memory:
+
+```typescript
+// Open from a Base64 string or Uint8Array
+let document: PdfDocument = new PdfDocument(base64Data);
+let fromBytes: PdfDocument = new PdfDocument(binaryData);
+
+// Open an encrypted document with its password
+let secured: PdfDocument = new PdfDocument(data, 'password');
+
+// Save and download in the browser
+document.save('output.pdf');
+
+// Save to a Uint8Array (parameterless overload)
+let bytes: Uint8Array = document.save();
+
+// Release memory after every load/save
+document.destroy();
+```
+
 ## Best Practices
 
 1. **Always call `destroy()`** after saving to free memory
@@ -379,3 +431,4 @@ document.destroy();
 - **Text content:** See [text-rendering.md](text-rendering.md)
 - **Forms:** See [form-fields.md](form-fields.md)
 - **Annotations:** See [annotations.md](annotations.md)
+- **XMP Metadata:** See [xmp-metadata.md](xmp-metadata.md)

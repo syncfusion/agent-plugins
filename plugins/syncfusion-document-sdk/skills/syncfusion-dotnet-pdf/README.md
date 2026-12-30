@@ -62,24 +62,24 @@ All templates and snippets used by the skill are in the `references/` folder:
 | --- | --- |
 | **template.csx** | Core CSX script template (used in Mode 2) |
 | **document-structure.md** | Document lifecycle: create, save, close; sections and page setup |
-| **open-pdf.md** | Open existing PDFs from file stream, byte array, encrypted files, corrupted documents, and cloud storage (Azure Blob, AWS S3, Google Drive, Google Cloud Storage, Dropbox) |
+| **open-pdf.md** | Open existing PDFs from file stream, byte array, encrypted files, corrupted documents, and cloud storage (Azure Blob, AWS S3, Google Drive, Google Cloud Storage, Dropbox); configure per-stream and document-wide decompression memory limits using PdfLoadOptions.MaxDecompressedStreamSize and PdfLoadOptions.MaxDocumentDecompressedSize |
 | **save-pdf.md** | Save new and loaded PDFs to file path, MemoryStream, byte array, and cloud storage (Azure Blob, AWS S3, Google Drive, Google Cloud Storage, Dropbox) |
 | **pages.md** | Add, insert, remove, rotate, rearrange, import, and configure pages; page count, blank detection, page labels, section numbering, PageAdded event, and page-level actions |
 | **pdf-graphics.md** | Working with PdfGraphics: text, images, and shapes |
 | **shapes.md** | Draw shapes: lines, rectangles, ellipses, polygons, arcs, bezier curves, paths |
 | **brushes.md** | Fill shapes with solid, linear gradient, radial gradient, tiling, and hatch brushes; PdfBrushes static colors; combine pen and brush |
-| **images.md** | Insert, draw, replace, remove, clip, transform, and paginate raster images (JPEG, PNG, BMP, GIF, TIFF, ICO); image masking; multi-page TIFF to PDF; unit conversion for image placement |
+| **images.md** | Insert, draw, replace, remove, clip, transform, and paginate raster images (JPEG, PNG, BMP, GIF, TIFF, ICO); bitmap stencil masking (`PdfStencilMask`: target alpha, packed samples, external mask sources, inversion); TIFF image masking; multi-page TIFF to PDF; unit conversion for image placement |
 | **text.md** | Draw text with standard, TrueType, OpenType, and CJK fonts; alignment, RTL, complex scripts, HTML styled text, multi-column, paginated text flow, ordered/unordered lists, string measurement, text clipping detection, and unit conversion |
 | **merge-pdf.md** | Merge multiple PDFs into one file |
 | **split-pdf.md** | Divide a single PDF into separate files |
-| **compress-pdf.md** | Reduce and optimize PDF file size |
-| **extract-text.md** | Retrieve text content from PDFs and find text within it |
+| **compress-pdf.md** | Reduce and optimize PDF file size; downsample images to a target DPI, choose a downsampling algorithm, and encode images as JPEG 2000 (`JPXDecode`) |
+| **extract-text.md** | Extract text with line, word, and character bounds; retrieve font-metric glyph boxes with `TextGlyph.GlyphBox`; find text and access matched glyphs through `MatchedItem.TextGlyphs` |
 | **extract-image.md** | Extract images and image metadata (bounds, index) from PDF pages and entire documents using PdfPageBase and PdfDocumentExtractor |
 | **ocr.md** | Perform OCR on scanned PDFs and images using Tesseract; supports region OCR, rotated pages, layout result, page segmentation modes, engine modes, image enhancement, whitelist/blacklist, Unicode, and image-to-PDF conversion |
 | **tables.md** | Build tables in PDFs using PdfGrid |
 | **headers-and-footers.md** | Add headers and footers with automatic fields and dynamic content |
 | **bookmarks.md** | Create and manage PDF bookmarks (outline navigation) |
-| **attachments.md** | Add, manage, and extract file attachments in PDFs |
+| **attachments.md** | Add, manage, and extract file attachments in PDFs; get and set attachment file keys using PdfAttachment.Key |
 | **security.md** | Encrypt and protect PDFs with passwords and permissions |
 | **actions.md** | Add interactive actions, triggers, and JavaScript to PDFs |
 | **hyperlinks.md** | Add web URL links, internal document navigation, and external file links using PdfTextWebLink, PdfDocumentLinkAnnotation, and PdfFileLinkAnnotation |
@@ -88,12 +88,12 @@ All templates and snippets used by the skill are in the `references/` folder:
 | **layers.md** | Create and manage layers (optional content) in PDFs |
 | **metadata.md** | Work with document and image XMP metadata; properties schemas and custom fields |
 | **redact.md** | Redaction examples and usage (text/image/pattern/regex-based redaction) |
-| **digital-sign.md** | Digital signature examples: basic signing → advanced (TSA, LTV, external sign) |
+| **digital-sign.md** | Digital signature examples: basic signing → advanced (TSA, LTV, external sign); lock form fields when a signature field is signed; verify certificate chains and revocation data offline; quantum-safe ML-DSA-65 and composite ML-DSA-44 + Ed25519 signing and validation |
 | **import-export-annotation.md** | Import and export annotations (FDF, XFDF, JSON) — file, stream, and round-trip workflows |
 | **pdf-forms.md** | Create, fill, modify, flatten, and manage AcroForm fields (text box, combo box, radio button, list box, check box, signature, button); covers field properties, visibility, read-only, auto-naming, complex script, and appearance |
 | **import-export-form.md** | Import and export AcroForm field data (FDF, XFDF, JSON) — fill, export, round-trip, and flatten |
-| **annotations.md** | Add, modify, remove, flatten PDF annotations (popup, free text, line, stamp, ink, markup, URI, redaction, cloud border, and more) |
-| **barcode.md** | Add 1D (Code 39, EAN-13, EAN-8, Codabar, Code 93, Code 128, PDF417) and 2D (QR, DataMatrix) barcodes; export barcodes as images |
+| **annotations.md** | Add, modify, remove, flatten PDF annotations (popup, free text, line, stamp, ink, markup, URI, redaction, cloud border, and more); set native PDF name entries with `SetNameEntry` |
+| **barcode.md** | Add 1D (Code 39, EAN-13, EAN-8, Codabar, Code 93, Code 128, PDF417) and 2D (QR, DataMatrix) barcodes; export barcodes as images; add barcode form fields that encode other form field values |
 | **colorspace.md** | Work with DeviceGray, DeviceRGB, DeviceCMYK, and ICC-based color spaces for drawing and images |
 | **conformance.md** | Produce PDF/A (1B, 2B, 3B) and PDF/X compliant files; convert existing PDFs to conformance standards |
 | **named-destinations.md** | Add, modify, remove, and link named destinations for in-document and URL-based navigation |
@@ -139,7 +139,11 @@ When working with PDF documents, Copilot can automatically:
 - "How do I add a header and footer with page numbers using Syncfusion PDF Library?"
 - "Provide C# code to merge three PDF files into one using Syncfusion."
 - "Show me how to extract text from all pages of a PDF using Syncfusion PDF Library."
+- "Show me how to retrieve each character's GlyphBox using ExtractText."
+- "Generate C# code to find a word and retrieve its MatchedItem.TextGlyphs and character glyph boxes."
 - "Generate C# code to convert an SVG file to PDF using Syncfusion PDF Library."
+- "Show me how to use PdfStencilMask to place a transparent PNG seal over existing PDF page content."
+- "Generate C# code to apply a packed one-bit stencil mask to a bitmap and invert its coverage."
 
 #### Mode 2 / Document Generation Prompts (creates output PDF file)
 

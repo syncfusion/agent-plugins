@@ -3,7 +3,7 @@ name: syncfusion-maui-markdown-viewer
 description: Implements Syncfusion .NET MAUI MarkdownViewer (SfMarkdownViewer) for rendering Markdown content with full formatting support. Use when displaying markdown files, documentation, release notes, or help content in MAUI apps. Covers markdown rendering, appearance customization, CSS styling, and content sources (string/file/URL/resource).
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion .NET MAUI MarkdownViewer
@@ -29,6 +29,7 @@ Use this skill when you need to:
 - **Standard Markdown Support** — Renders headings, bold/italic text, lists, tables, images, code blocks, links, and more
 - **Flexible Input Sources** — Load content from strings, `.md` files, embedded resources, or remote URLs
 - **Appearance Customization** — Control fonts, colors, and spacing via `MarkdownStyleSettings`
+- **Auto-Height** — Automatically adjust control height to fit rendered content with `EnableAutoHeight`
 - **Custom CSS Styling** — Apply advanced theming using raw CSS rules
 - **Content Retrieval** — Access raw Markdown, convert to HTML, or extract plain text
 - **Smooth Scrolling** — Fluid navigation through large documents across all platforms
@@ -71,6 +72,7 @@ When you need to:
 - Change body text font size and color
 - Style table headers, data cells, and backgrounds
 - Use the `MarkdownStyleSettings` class
+- Enable automatic height adjustment with `EnableAutoHeight` for dynamic content
 - Match Markdown appearance with your app's theme
 - Understand property-based styling approach
 

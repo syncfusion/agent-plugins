@@ -4,7 +4,7 @@ description: Comprehensive guide for implementing Syncfusion Vue 3 Layout compon
 metadata:
   author: "Syncfusion Inc"
   category: "Layouts"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion Vue 3 Layouts

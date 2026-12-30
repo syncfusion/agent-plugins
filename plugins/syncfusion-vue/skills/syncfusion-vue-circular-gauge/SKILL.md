@@ -3,7 +3,7 @@ name: syncfusion-vue-circular-gauge
 description: Guide to implementing Syncfusion Vue Circular Gauge component. Use when users need to create circular gauges, progress indicators, speedometers, or status displays. Includes setup, configuration of axes, ranges, pointers, legends, animations, accessibility, print/export, and customization. Essential for data visualization, real-time monitoring, and interactive gauge-based dashboards.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "data-visualization"
 ---
 

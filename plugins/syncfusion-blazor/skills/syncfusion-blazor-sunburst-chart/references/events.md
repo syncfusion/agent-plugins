@@ -34,7 +34,7 @@ The events fall into two categories based on the Blazor delegate type:
 
 The `DrillDownStarting` event fires when a user double-clicks a segment with one or more children. `DrillUpStarting` fires when a user double-clicks the focused root segment to drill up. Both fire **after** the child check and **before** the visual drill is applied. Both are cancelable.
 
-> The drill trigger gestures (double-click, double-tap within 400 ms, `Enter` on a focused segment, breadcrumb click) and the full `SunburstDrillSettings` configuration are documented in [Drill-Down](drill-down.md).
+> The drill trigger gestures (double-click, breadcrumb click) and the full `SunburstDrillSettings` configuration are documented in [Drill-Down](drill-down.md).
 
 Event arguments: `SunburstDrillStartingEventArgs<TItem>` (with `EventName = "DrillDownStarting"` or `EventName = "DrillUpStarting"`).
 
@@ -74,7 +74,38 @@ Event arguments: `SunburstDrillStartingEventArgs<TItem>` (with `EventName = "Dri
 
 ## DrillDownCompleted / DrillUpCompleted
 
-`DrillDownCompleted` and `DrillUpCompleted` fire after the drill-down or drill-up operation is completed. Both are observational and do not support cancellation. The arguments are the same `SunburstDrillStartingEventArgs<TItem>` shape, with `EventName` set to `"DrillDownCompleted"` or `"DrillUpCompleted"` and `Cancel` ignored.
+`DrillDownCompleted` and `DrillUpCompleted` fire after the drill-down or drill-up operation is completed. Both are observational and do not support cancellation. Event arguments: `SunburstDrillEventArgs<TItem>` with `EventName` (`"DrillDownCompleted"` or `"DrillUpCompleted"`) and `Point` (`SunburstDrillPointInfo<TItem>`: `Label`, `Value`, `ParentLabel`, `RootLabel`, `PreviousRootLabel`, `Source`). `SunburstDrillStartingEventArgs<TItem>` derives from it and adds `Cancel`.
+
+```cshtml
+<SfSunburstChart TItem="RegionData"
+                 DataSource="@Regions"
+                 DrillDownCompleted="@OnDrillDownCompleted"
+                 DrillUpCompleted="@OnDrillUpCompleted"
+                 DrillUpStarting="@OnDrillUpStarting"
+                 Width="100%" Height="600px">
+    <SunburstDrillSettings Enable="true" />
+</SfSunburstChart>
+
+@code {
+    private void OnDrillDownCompleted(SunburstDrillEventArgs<RegionData> args)
+    {
+        // args.EventName, args.Point.Label, args.Point.RootLabel, args.Point.PreviousRootLabel
+    }
+
+    private void OnDrillUpCompleted(SunburstDrillEventArgs<RegionData> args)
+    {
+        // args.Point.Label, args.Point.ParentLabel, args.Point.Source
+    }
+
+    private void OnDrillUpStarting(SunburstDrillStartingEventArgs<RegionData> args)
+    {
+        if (args.Point.Label == "Europe")
+        {
+            args.Cancel = true; // blocks drilling up
+        }
+    }
+}
+```
 
 ## PointClick
 
@@ -106,7 +137,7 @@ Event arguments: `SunburstPointClickEventArgs<TItem>`.
 
 | Property | Type | Description |
 |---|---|---|
-| `EventName` | `string` | Returns `"PointClick"`. |
+| `EventName` | `string` | Returns `"OnPointClick"`. |
 | `Fill` | `string` | Fill color of the clicked segment. |
 | `Point` | `SunburstPointInfo` | Clicked segment info — exposes `Label` and `Value`. |
 | `Font` | `SunburstFontModel` | Font style associated with the clicked segment. |
@@ -121,7 +152,7 @@ Event arguments: `SunburstPointClickEventArgs<TItem>`.
 | `FontFamily` | `string` | Font family (fallback to theme default when unset). |
 | `FontWeight` | `string` | Font weight (`"Normal"`, `"Bold"`, `"Bolder"`, `"Lighter"`, or numeric). |
 | `FontStyle` | `string` | Font style (`"Normal"`, `"Italic"`, `"Oblique"`). |
-| `Opacity` | `double` | Opacity from `0` (transparent) to `1` (opaque). Default `1`. |
+| `Opacity` | `double` | Opacity from `0` (transparent) to `1` (opaque). |
 
 ## SelectionChanged
 
@@ -182,7 +213,7 @@ Event arguments: `SunburstLegendClickEventArgs<TItem>`.
 
 | Property | Type | Description |
 |---|---|---|
-| `EventName` | `string` | Returns `"LegendClick"`. |
+| `EventName` | `string` | Returns `"OnLegendClick"`. |
 | `Cancel` | `bool` | `true` prevents the visibility toggle. Default is `false`. |
 | `LegendIndex` | `int` | Zero-based index of the clicked legend item. |
 | `Text` | `string` | Label text of the clicked legend item. |
@@ -286,10 +317,20 @@ Event arguments: `SunburstLegendClickEventArgs<TItem>`.
 @code {
     private void OnTooltipRender(SunburstTooltipRenderingEventArgs<RegionData> args)
     {
+        if (args.Point.Value <= 0)
+        {
+            args.Cancel = true;
+            return;
+        }
         args.HeaderText = "Region";
         args.Text = $"{args.Point.Label}: {args.Point.Value:N0}";
         args.Fill = "#424242";
         args.Opacity = 1;
+        args.HeaderLineColor = "#BDBDBD";
+        args.Font.Color = "#FFFFFF";
+        args.Font.FontSize = "13px";
+        args.HeaderFont.FontWeight = "Bold";
+        args.HeaderFont.Color = "#FFFFFF";
     }
 }
 ```
@@ -338,7 +379,7 @@ The chart exposes synchronous `Action` callbacks for the print and export workfl
 
 - `PrintCompleted` (`Action`) — Fires after the chart's print workflow has been submitted to the browser.
 - `Exporting` (`Action<ChartExportEventArgs>`) — Fires before an export is performed. Set `Cancel = true` to skip the export, or override `Width`, `Height`, or the in-progress `Workbook` for visual/data exports.
-- `ExportCompleted` (`Action<ExportEventArgs>`) — Fires after the export completes. Receives the resulting `DataUrl` when `ExportAsync` is called with `AllowDownload = false`.
+- `ExportCompleted` (`Action<ExportEventArgs>`) — Fires after the export completes. Exposes `DataUrl` (and `Base64` when `isBase64` is `true`) when `ExportAsync` is called with `allowDownload` set to `false`.
 
 ```cshtml
 <SfSunburstChart TItem="RegionData"
@@ -362,7 +403,7 @@ The chart exposes synchronous `Action` callbacks for the print and export workfl
 
     private void OnExportCompleted(ExportEventArgs args)
     {
-        // args.DataUrl contains the result when AllowDownload = false.
+        // args.DataUrl contains the result when allowDownload is false.
     }
 
     private async Task ExportSunburst()

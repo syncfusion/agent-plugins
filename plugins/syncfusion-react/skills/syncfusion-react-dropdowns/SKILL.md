@@ -3,7 +3,7 @@ name: syncfusion-react-dropdowns
 description: Comprehensive guide for implementing Syncfusion React dropdown components including AutoComplete, ComboBox, DropDownList, ListBox, Mention, MultiSelect, and MultiColumn ComboBox. Use this when building selection interfaces, data binding, filtering, cascading dropdowns, custom templates, and accessible dropdown experiences in React applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Dropdowns"
 ---
 
@@ -829,6 +829,13 @@ Navigate to specific topics based on your implementation needs:
 - Custom styling and responsive design
 - Capacity limits and validation
 
+#### Virtualization
+📄 **Read:** [references/listbox-virtualization.md](references/listbox-virtualization.md)
+- `enableVirtualization: true` with a fixed `height` for large datasets
+- Module injection with `<Inject services={[VirtualScroll]} />` inside the `ListBoxComponent`
+- Virtualization with checkbox selection and filtering
+- Programmatic add/remove/select with virtualization on
+
 #### API Reference
 📄 **Read:** [references/api.md](references/listbox-api.md)
 - Complete list of all properties with types and defaults
@@ -1285,6 +1292,7 @@ export default function App() {
 - Value/chip templates for selected display
 - Group header templates
 - Header, footer, no-records, and action-failure templates
+- Summary Tag Template (`summaryTagTemplate` + `summaryTagCount`) — compact bulk-selection summary (CheckBox mode only)
 
 #### Selection Modes and Features
 📄 **Read:** [references/selection-and-features.md](references/multiselect-selection-and-features.md)

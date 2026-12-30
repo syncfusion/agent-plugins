@@ -3,7 +3,7 @@ name: syncfusion-vue-ribbon
 description: "Implement the Syncfusion Vue Ribbon component for creating Office-style command interfaces with tabs, groups, and items. ALWAYS use this skill when user mentions ribbon control, ribbon UI, Office-style interface, command bar with tabs, tabbed toolbar, ribbon menu, grouped commands, MS Office interface, ribbon navigation, ribbon items (buttons, dropdowns, galleries), file menu, backstage view, contextual tabs, ribbon layouts (classic/simplified), collapsible groups, ribbon gallery, or needs Office-like application UI immediately."
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion Vue Ribbon Component
@@ -72,6 +72,7 @@ The Syncfusion Vue Ribbon component provides a modern, Office-style command inte
 - Layout switcher visibility
 - Overflow popup handling
 - Group overflow with `enableGroupOverflow`
+- Overflow priority for items (`overflowPriority`, `RibbonOverflowPriority` values, overflow/restore order, group `priority` difference) — see references/layouts-and-resizing.md
 
 ### File Menu
 📄 **Read:** [references/file-menu.md](references/file-menu.md)

@@ -3,7 +3,7 @@ name: syncfusion-winui-pyramid-chart
 description: Implement Syncfusion WinUI Pyramid Charts (SfPyramidChart) for visualizing hierarchical proportional data. Use this when working with pyramid charts, hierarchical visualization, or proportional data display in WinUI applications. This skill covers data binding, legend configuration, exploding segments, tooltips, data labels, selection interactions, and custom styling with palettes and gradients.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion WinUI Pyramid Charts
@@ -40,86 +40,86 @@ The **SfPyramidChart** control provides:
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
 
 When you need:
-- Installation and NuGet package setup (Syncfusion.Chart.WinUI)
-- Namespace imports (Syncfusion.UI.Xaml.Charts)
-- Basic SfPyramidChart initialization in XAML or C#
-- Creating view models and data binding patterns
-- Complete working example with ItemsSource, XBindingPath, YBindingPath
-- First pyramid chart implementation
+- Install the NuGet package (Syncfusion.Chart.WinUI)
+- Import namespaces (Syncfusion.UI.Xaml.Charts)
+- Initialize SfPyramidChart in XAML or C#
+- Create view models and data binding patterns
+- Follow the complete working example with ItemsSource, XBindingPath, YBindingPath
+- Implement your first pyramid chart
 
 ### Appearance and Styling
 📄 **Read:** [references/appearance.md](references/appearance.md)
 
 When you need:
-- Predefined palette brushes
-- Custom PaletteBrushes configuration
-- Applying linear or radial gradients to segments
-- Color customization and visual styling
-- Creating attractive color schemes
+- Use predefined palette brushes
+- Configure custom PaletteBrushes
+- Apply linear or radial gradients to segments
+- Customize colors and visual styling
+- Create attractive color schemes
 
 ### Legend Configuration
 📄 **Read:** [references/legend.md](references/legend.md)
 
 When you need:
-- Enabling and positioning ChartLegend
-- Adding legend titles (Header property)
-- Customizing legend icons (size, visibility)
-- Configuring item spacing and layout
-- Adding checkboxes to legend items
-- Implementing toggle series visibility
-- Customizing legend background and borders
-- Creating custom legend templates
+- Enable and position ChartLegend
+- Add legend titles (Header property)
+- Customize legend icons (size, visibility)
+- Configure item spacing and layout
+- Add checkboxes to legend items
+- Toggle series visibility
+- Customize legend background and borders
+- Create custom legend templates
 
 ### Data Labels
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
 
 When you need:
-- Enabling data labels on pyramid segments
-- Positioning and formatting labels
-- Creating custom label templates
-- Smart label placement strategies
-- Label visibility and styling
+- Enable data labels on pyramid segments
+- Position and format labels
+- Create custom label templates
+- Apply smart label placement strategies
+- Control label visibility and styling
 
 ### Tooltips
 📄 **Read:** [references/tooltip.md](references/tooltip.md)
 
 When you need:
-- Enabling tooltips (EnableTooltip property)
-- Customizing tooltip appearance
-- Creating custom tooltip templates
-- Formatting tooltip content
-- Interactive tooltip behavior
+- Enable tooltips (EnableTooltip property)
+- Customize tooltip appearance
+- Create custom tooltip templates
+- Format tooltip content
+- Configure interactive tooltip behavior
 
 ### Selection
 📄 **Read:** [references/selection.md](references/selection.md)
 
 When you need:
-- Enabling segment selection
-- Configuring selection modes
-- Handling selection events
-- Visual feedback for selected segments
-- Multi-selection scenarios
+- Enable segment selection
+- Configure selection modes
+- Handle selection events
+- Show visual feedback for selected segments
+- Handle multi-selection scenarios
 
 ### Exploding Segments
 📄 **Read:** [references/exploding-segments.md](references/exploding-segments.md)
 
 When you need:
-- Exploding segments on touch/click
-- Programmatic segment explosion
-- Configuring ExplodeIndex property
-- Setting ExplodeRadius for explosion distance
-- Animation and visual effects for exploded segments
+- Explode segments on touch/click
+- Explode segments programmatically
+- Configure ExplodeIndex property
+- Set ExplodeRadius for explosion distance
+- Animate exploded segments and add visual effects
 
 ### Advanced Features
 📄 **Read:** [references/advanced-features.md](references/advanced-features.md)
 
 When you need:
-- Adding chart titles and headers
-- Configuring segment spacing (GapRatio)
-- Setting rendering modes
-- Adjusting pyramid height and mode properties
-- Performance optimization
-- Advanced customization scenarios
+- Add chart titles and headers
+- Configure segment spacing (GapRatio)
+- Set rendering modes
+- Adjust pyramid height and mode properties
+- Optimize performance
+- Apply advanced customization scenarios
 
 ## Quick Start Example
 

@@ -47,7 +47,7 @@ Each `AccumulationChartSeries` is drawn at a `Radius` (outer edge, relative to c
 
 The chart draws series in document order, so declare the outermost series first and the innermost last.
 
-> **Why `AccumulationType.Pie` and not `Doughnut`?** Each ring is a pie series whose `InnerRadius` carves out the hole, turning it into a ring. `InnerRadius` on `AccumulationType.Pie` gives precise control over both the outer edge (`Radius`) and the hole size per series — the two knobs needed to stack rings without overlap. `AccumulationType.Doughnut` applies a single global hole to one series and does not support the per-series `Radius`/`InnerRadius` pairing required for nested rings, so `Pie` is the correct type for every series in a multiple-doughnut layout.
+> **Series type:** Each ring is an `AccumulationType.Pie` series whose `InnerRadius` carves out the hole. `Radius` (outer edge) and `InnerRadius` (hole size) are set per series, which is what stacks the rings without overlap.
 
 ```
             ┌─────────────┐   ← Outer series: Radius=90%, InnerRadius=60%

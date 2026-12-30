@@ -3,7 +3,7 @@ name: syncfusion-vue-dropdowns
 description: Comprehensive guide for implementing Syncfusion Vue 3 dropdown components including AutoComplete, ComboBox, DropDownList, ListBox, Mention, MultiSelect, MultiColumn ComboBox, and DropdownTree using Vue Composition API. Use this when building selection interfaces, data binding, filtering, cascading dropdowns, custom templates, hierarchical data selection, and accessible dropdown experiences in Vue 3 applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Dropdowns"
 ---
 
@@ -273,6 +273,13 @@ ListBox displays a list of items and allows selection of one or multiple items. 
 - Drag and drop
 - Tooltips
 
+#### Virtualization
+📄 **Read:** [references/listbox-virtualization.md](references/listbox-virtualization.md)
+- `:enableVirtualization="true"` with a fixed `height` for large datasets
+- Module injection with `provide('listbox', [VirtualScroll])` before the ListBox renders
+- Virtualization with checkbox selection and filtering
+- Programmatic add/remove/select with virtualization on
+
 #### Dual ListBox
 📄 **Read:** [references/listbox-dual-list-box.md](references/listbox-dual-list-box.md)
 - Dual list implementation
@@ -483,8 +490,11 @@ MultiSelect allows users to select multiple values from a dropdown list. It supp
 #### Templates
 📄 **Read:** [references/multiselect-templates.md](references/multiselect-templates.md)
 - Item templates
-- Tag templates
-- Custom rendering
+- Value / tag templates
+- Group template
+- Header and footer templates
+- No records template
+- Summary Tag Template (`summaryTagTemplate` + `summaryTagCount`) — compact bulk-selection summary (CheckBox mode only)
 
 #### Accessibility, Styling, Localization
 📄 **Read:** [references/multiselect-accessibility-styling-localization.md](references/multiselect-accessibility-styling-localization.md)

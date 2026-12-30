@@ -4,7 +4,7 @@ description: Comprehensive guide for implementing Syncfusion Vue 3 Notification 
 metadata:
   author: "Syncfusion Inc"
   category: "Notifications"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion Vue 3 Notifications

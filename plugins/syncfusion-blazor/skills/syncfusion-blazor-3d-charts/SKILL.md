@@ -1,9 +1,9 @@
 ---
 name: syncfusion-blazor-3d-charts
-description: Provides guidance for building and customizing Syncfusion Blazor 3D Charts. Trigger this skill whenever the user needs help with SfChart3D, 3D Column/Bar charts, axes, data binding, rotation, tilt, depth, legends, tooltips, or any configuration in Syncfusion.Blazor.Chart3D.
+description: Provides guidance for building and customizing Syncfusion Blazor 3D Charts. Trigger this skill whenever the user needs help with SfChart3D, SfCircularChart3D (3D pie/doughnut), 3D Column/Bar/Stacked charts, axes, data binding and data adaptors, rotation, tilt, depth, legends, legend toggle, tooltips, selection, highlighting, events, export, or any configuration in Syncfusion.Blazor.Chart3D.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -27,6 +27,7 @@ Use this skill when you need to:
 - Configure axis labels, tick lines, and grid lines
 - Enable selection, highlighting, and interaction in 3D charts
 - Create multi-pane 3D chart layouts
+- Create 3D pie and doughnut charts (SfCircularChart3D)
 - Export or print 3D charts
 - Ensure WCAG accessibility compliance for 3D visualizations
 - Troubleshoot 3D chart rendering or configuration issues
@@ -34,9 +35,9 @@ Use this skill when you need to:
 ## Component Overview
 
 **Package**: `Syncfusion.Blazor.Chart3D`  
-**Component**: `SfChart3D`  
-**Supported Chart Types**: Column, Bar, StackedColumn, StackedBar  
-**Supported Axis Types**: Category, Numeric, DateTime, Logarithmic  
+**Components**: `SfChart3D` (column/bar/stacked) and `SfCircularChart3D` (3D pie/doughnut)  
+**SfChart3D series types** (`Chart3DSeriesType`): Column, Bar, StackingColumn, StackingBar, StackingColumn100, StackingBar100  
+**Axis `ValueType`**: Double, DateTime, Category, Logarithmic, DateTimeCategory  
 **Platforms**: Blazor Server, Blazor WebAssembly, Blazor Web App (.NET 8+)
 
 The 3D Chart component renders data in three-dimensional space with configurable rotation, tilt, and depth for enhanced visual impact. It supports all standard chart features including multiple series, rich tooltips, legends, data labels, and extensive customization options.
@@ -52,20 +53,27 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - Event argument classes for all chart events
 - Enumerations (Chart3DSeriesType, ValueType, SelectionMode, etc.)
 - Interface definitions and base classes
-- Usage examples for common API scenarios
+- Defaults and enum values per component
 - Links to detailed online API documentation
 
 ### Events Reference
 📄 **Read:** [references/events.md](references/events.md)
 - Complete event reference for all 3D chart events
-- Lifecycle events (OnCreated, OnResized)
-- Rendering events (OnSeriesRender, OnPointRender, OnAxisLabelRender, etc.)
-- User interaction events (OnPointClick, OnLegendClick, OnSelectionChanged)
-- Mouse events (OnChartMouseMove, OnChartMouseClick, etc.)
-- Export and data events (OnExported, OnAxisRangeRendered)
-- Event argument properties and usage examples
-- Complete working examples with multiple events
-- Event handling best practices
+- Events are `Action<T>` parameters on SfChart3D (no `On` prefix, no wrapper component)
+- Lifecycle events (Created, SizeChanged)
+- Rendering events (SeriesRendering, PointRendering, AxisLabelRendering, DataLabelRendering, LegendItemRendering, TooltipRendering, AxisRangeRendered)
+- User interaction events (PointClick, LegendClick, SelectionChanged)
+- Mouse events (MouseMove, MouseClick, MouseDown, MouseUp)
+- Export and print events (ExportCompleted, PrintCompleted)
+- Event argument members table and one working example per category (lifecycle, rendering, interaction, export)
+- Troubleshooting for handler signatures and `Cancel`
+
+### SfCircularChart3D (3D Pie and Doughnut)
+📄 **Read:** [references/circular-chart-3d.md](references/circular-chart-3d.md)
+- Pie and doughnut (`InnerRadius`), explode, start/end angle
+- `Depth`, `Tilt`, `RotationAngle`, `EnableRotation` (`SfCircularChart3D` uses `Tilt`; `SfChart3D` uses `TiltAngle`)
+- Data labels, legend, tooltip, selection (`EnableSelection`), highlight
+- All `CircularChart3D*` child tags, events and event args
 
 ### Getting Started
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
@@ -96,6 +104,7 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - ExpandoObject binding for dynamic data structures
 - DynamicObject binding for runtime data
 - Remote data binding with SfDataManager
+- Data adaptors and Query
 - DataSource, XName, YName property mapping
 - Complex data structures and nested properties
 - Dynamic data updates and refresh
@@ -124,7 +133,6 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - Smart label collision handling
 - Custom label text with events
 - Edge label placement
-- Multilevel labels
 
 ### Data Labels
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
@@ -155,7 +163,6 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - Custom tooltip templates
 - Tooltip styling (border, fill, opacity)
 - Multi-point tooltip content
-- Shared tooltips across series
 - Complete implementation examples
 
 ### Appearance and Styling
@@ -187,8 +194,9 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - Selection patterns and visual styles
 - Multi-selection support
 - Selection events and handling
-- Programmatic selection
-- Highlight modes and effects
+- Programmatic selection (Chart3DSelectedDataIndexes)
+- Highlight modes (HighlightMode, HighlightPattern, HighlightColor)
+- Legend toggle and legend highlight
 - Complete selection examples
 
 ### Multiple Panes
@@ -207,6 +215,7 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - Print functionality
 - Export to image formats (PNG, JPEG, SVG)
 - Export to PDF documents
+- Supported formats: `SfChart3D` exports PNG, JPEG, SVG and PDF only; `SfCircularChart3D` also exports XLSX and CSV
 - Export configuration options
 - Custom export settings
 - Print preview customization
@@ -319,82 +328,7 @@ The 3D Chart component renders data in three-dimensional space with configurable
 }
 ```
 
-### Stacked Column Chart
-
-```razor
-@using Syncfusion.Blazor.Chart3D
-
-<SfChart3D WallColor="transparent" EnableRotation="true" RotationAngle="7" TiltAngle="10" Depth="100">
-    <Chart3DPrimaryXAxis ValueType="Syncfusion.Blazor.Chart3D.ValueType.Category">
-    </Chart3DPrimaryXAxis>
-    
-    <Chart3DSeriesCollection>
-        <Chart3DSeries DataSource="@Data" XName="X" YName="Y1" Type="Chart3DSeriesType.StackingColumn">
-        </Chart3DSeries>
-        <Chart3DSeries DataSource="@Data" XName="X" YName="Y2" Type="Chart3DSeriesType.StackingColumn">
-        </Chart3DSeries>
-    </Chart3DSeriesCollection>
-</SfChart3D>
-
-@code {
-    public class StackingData
-    {
-        public string X { get; set; }
-        public double Y1 { get; set; }
-        public double Y2 { get; set; }
-    }
-
-    public List<StackingData> Data = new List<StackingData>
-    {
-        new StackingData { X = "Jan", Y1 = 20, Y2 = 15 },
-        new StackingData { X = "Feb", Y1 = 18, Y2 = 12 },
-        new StackingData { X = "Mar", Y1 = 25, Y2 = 14 },
-        new StackingData { X = "Apr", Y1 = 22, Y2 = 16 },
-        new StackingData { X = "May", Y1 = 28, Y2 = 18 },
-        new StackingData { X = "Jun", Y1 = 24, Y2 = 14 },
-        new StackingData { X = "Jul", Y1 = 26, Y2 = 17 }  
-    };
-}
-```
-
-### DateTime Axis Chart
-
-```razor
-@using Syncfusion.Blazor.Chart3D
-
-<SfChart3D WallColor="transparent" EnableRotation="true" RotationAngle="7" TiltAngle="10" Depth="100">
-    <Chart3DPrimaryXAxis ValueType="Syncfusion.Blazor.Chart3D.ValueType.DateTime" 
-                         LabelFormat="yyyy">
-    </Chart3DPrimaryXAxis>
-    
-    <Chart3DSeriesCollection>
-        <Chart3DSeries DataSource="@TimeSeriesData" 
-                       XName="Date" 
-                       YName="Value" 
-                       Type="Chart3DSeriesType.Column">
-        </Chart3DSeries>
-    </Chart3DSeriesCollection>
-</SfChart3D>
-
-@code {
-    public class TimeSeriesPoint
-    {
-        public DateTime Date { get; set; }
-        public double Value { get; set; }
-    }
-
-    public List<TimeSeriesPoint> TimeSeriesData = new List<TimeSeriesPoint>
-    {
-        new TimeSeriesPoint { Date = new DateTime(2018, 1, 1), Value = 120 },
-        new TimeSeriesPoint { Date = new DateTime(2019, 1, 1), Value = 135 },
-        new TimeSeriesPoint { Date = new DateTime(2020, 1, 1), Value = 150 },
-        new TimeSeriesPoint { Date = new DateTime(2021, 1, 1), Value = 170 },
-        new TimeSeriesPoint { Date = new DateTime(2022, 1, 1), Value = 160 },
-        new TimeSeriesPoint { Date = new DateTime(2023, 1, 1), Value = 185 },
-        new TimeSeriesPoint { Date = new DateTime(2024, 1, 1), Value = 200 }
-    };
-}
-```
+Stacked series use `Chart3DSeriesType.StackingColumn`; a date axis uses `ValueType="Syncfusion.Blazor.Chart3D.ValueType.DateTime"` with `LabelFormat`. Full examples are in [references/chart-types.md](references/chart-types.md) and [references/axes-configuration.md](references/axes-configuration.md).
 
 ## Key Properties and APIs
 
@@ -408,24 +342,24 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - **RotationAngle**: Initial rotation angle (0-360 degrees)
 - **TiltAngle**: Tilt angle for 3D perspective (0-360 degrees)
 - **Depth**: Depth of 3D rendering (numeric value)
-- **Theme**: Chart theme (Material, Bootstrap, Fluent, Tailwind, etc.)
-- **Background**: Background color for the chart
+- **Theme**: Chart theme (default Bootstrap5)
+- **BackgroundColor**: Background color for the chart
 - **BackgroundImage**: Background image URL
 
 **Methods**:
-- `ExportAsync(ExportType, string)` - Export chart to PNG, JPEG, SVG, or PDF
+- `ExportAsync(ExportType, string fileName, ...)` - Export chart to PNG, JPEG, SVG or PDF (`SfChart3D`); `SfCircularChart3D` also accepts XLSX and CSV
 - `PrintAsync()` - Print the chart
-- `Refresh()` - Refresh the chart rendering
+- `RefreshAsync(bool shouldAnimate = true)` - Re-render the chart
 
-**Key Events**:
-- `OnCreated` - Chart3DCreatedEventArgs
-- `OnPointClick` - Chart3DPointClickEventArgs
-- `OnSeriesRender` - Chart3DSeriesRenderEventArgs
-- `OnPointRender` - Chart3DPointRenderEventArgs
-- `OnLegendClick` - Chart3DLegendClickEventArgs
-- `OnTooltipRender` - Chart3DTooltipRenderEventArgs
-- `OnSelectionChanged` - Chart3DSelectionChangedEventArgs
-- `OnAxisLabelRender` - Chart3DAxisLabelRenderEventArgs
+**Key Events** (`Action<T>` parameters, see events.md):
+- `Created` - Chart3DCreatedEventArgs
+- `PointClick` - Chart3DPointClickEventArgs
+- `SeriesRendering` - Chart3DSeriesRenderEventArgs
+- `PointRendering` - Chart3DPointRenderEventArgs
+- `LegendClick` - Chart3DLegendClickEventArgs
+- `TooltipRendering` - Chart3DTooltipRenderEventArgs
+- `SelectionChanged` - Chart3DSelectionChangedEventArgs
+- `AxisLabelRendering` - Chart3DAxisLabelRenderEventArgs
 
 ### Chart3DSeries Properties
 - **DataSource**: Data collection to bind
@@ -448,7 +382,7 @@ The 3D Chart component renders data in three-dimensional space with configurable
 
 ### Axis Components (Chart3DPrimaryXAxis, Chart3DPrimaryYAxis, Chart3DAxis)
 **Core Properties**:
-- **ValueType**: ValueType enum (Category, Numeric, DateTime, Double, DateTimeCategory, Logarithmic)
+- **ValueType**: ValueType enum (Double, DateTime, Category, Logarithmic, DateTimeCategory)
 - **Title**: Axis title text
 - **Minimum/Maximum**: Axis range bounds
 - **Interval**: Spacing between axis values
@@ -484,11 +418,10 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - **Enable**: Enable tooltip
 - **Fill**: Background color
 - **Format**: Format string for tooltip content
-- **Shared**: Share tooltip across series
 - **EnableMarker**: Show marker in tooltip
 - **FadeOutDuration**: Fade out duration in ms
 - **FadeOutMode**: Chart3DFadeOutMode enum (Click, Move)
-- **Template**: RenderFragment for custom tooltip
+- **Chart3DTooltipTemplate**: RenderFragment for custom tooltip
 
 **Child Components**:
 - `Chart3DTooltipTextStyle` - Text font style
@@ -498,8 +431,13 @@ The 3D Chart component renders data in three-dimensional space with configurable
 - **SelectionMode**: SelectionMode enum (None, Point, Series, Cluster)
 - **SelectionPattern**: SelectionPattern enum (None, Dots, DiagonalForward, Grid, Chessboard, etc.)
 - **HighlightMode**: HighlightMode enum (None, Point, Series, Cluster)
+- **HighlightPattern / HighlightColor / AllowMultiSelection**
 
 Use `Chart3DSelectedDataIndexes` collection with `Chart3DSelectedDataIndex` to programmatically select points.
+
+## Not Supported in 3D Charts
+
+`SfChart3D` and `SfCircularChart3D` do not support Drill Down, Linked Series Visibility, zooming/panning, crosshair, trackball, trendlines, indicators, annotations, striplines, axis crossing, scrollbars, multi-level labels, shared tooltip or other series types. See the full list in [references/api-reference.md](references/api-reference.md#not-supported-in-3d) and use the 2D skills for these.
 
 ## Common Use Cases
 
@@ -532,7 +470,7 @@ Show sales by region, country, or territory with category axes and colorful seri
 **Data not displaying:**
 - Check XName and YName match property names exactly (case-sensitive)
 - Verify DataSource is not null and contains data
-- Ensure ValueType matches data type (Category for strings, Numeric for numbers)
+- Ensure ValueType matches data type (Category for strings, Double for numbers)
 
 **3D rotation not working:**
 - Set EnableRotation="true"

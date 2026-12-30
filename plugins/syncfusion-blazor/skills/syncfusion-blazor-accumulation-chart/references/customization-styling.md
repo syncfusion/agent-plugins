@@ -1,4 +1,4 @@
-﻿# Customization and Styling
+# Customization and Styling
 
 ## Table of Contents
 
@@ -71,7 +71,7 @@ Blend colors along a straight line:
 Create circular color transitions from center outward:
 
 ```razor
-<AccumulationChartRadialGradient CX="0.5" CY="0.5" R="1" FX="0.5" FY="0.5">
+<AccumulationChartRadialGradient Cx="0.5" Cy="0.5" R="1" Fx="0.5" Fy="0.5">
     <AccumulationChartGradientColorStops>
         <AccumulationChartGradientColorStop Offset="0" Color="#FFFFFF" Opacity="1" />
         <AccumulationChartGradientColorStop Offset="100" Color="#4F46E5" Opacity="1" />
@@ -102,14 +102,14 @@ Apply different gradients to individual slices using `OnPointRender` event:
     {
         var gradient = new AccumulationChartLinearGradient
         {
-            X1 = "0.0", Y1 = "0.0", X2 = "1.0", Y2 = "1.0"
+            X1 = 0, Y1 = 0, X2 = 1, Y2 = 1
         };
-        gradient.ColorStops = new List<AccumulationChartGradientColorStop>
+        gradient.GradientColorStops = new List<AccumulationChartGradientColorStop>
         {
             new AccumulationChartGradientColorStop { Offset = 0, Color = GetColor(args.Point.Index), Opacity = 1 },
             new AccumulationChartGradientColorStop { Offset = 100, Color = GetColor(args.Point.Index), Opacity = 0.7, Brighten = -0.3 }
         };
-        args.Fill = gradient;
+        args.LinearGradient = gradient;
     }
     
     private string GetColor(int index)
@@ -181,8 +181,8 @@ Add text, shapes, or images to highlight specific regions.
 ```razor
 <SfAccumulationChart>
     <AccumulationChartAnnotations>
-        <AccumulationChartAnnotation X="50%" Y="50%" 
-                                     CoordinateUnits="Units.Percentage" 
+        <AccumulationChartAnnotation X="200" Y="200" 
+                                     CoordinateUnits="Units.Pixel" 
                                      Region="Regions.Chart">
             <ContentTemplate>
                 <div style="background:#f0f0f0; padding:10px; border-radius:5px;">
@@ -201,11 +201,7 @@ Add text, shapes, or images to highlight specific regions.
 
 ### Coordinate Units
 
-**Units.Percentage**:
-- X, Y as percentages ("50%", "75%")
-- Relative to chart/series area
-
-**Units.Pixel**:
+**Units.Pixel** (default):
 - Absolute pixel coordinates
 - X=100, Y=150
 
@@ -236,10 +232,17 @@ Add text, shapes, or images to highlight specific regions.
 </AccumulationChartAnnotation>
 ```
 
+**Text content, description and `SetAnnotationValueAsync`:** `Content` sets plain text (use `ContentTemplate` for markup); `Description` gives assistive technology extra context; `SetAnnotationValueAsync(annotationIndex, content)` updates the content at runtime.
+```razor
+<AccumulationChartAnnotation X="200" Y="200" Content="Total: $1.2M"
+                             CoordinateUnits="Units.Pixel" Region="Regions.Chart"
+                             Description="Total sales across all products" />
+```
+
 **Watermark:**
 ```razor
-<AccumulationChartAnnotation X="50%" Y="50%" 
-                             CoordinateUnits="Units.Percentage">
+<AccumulationChartAnnotation X="200" Y="200" 
+                             CoordinateUnits="Units.Pixel">
     <ContentTemplate>
         <div style="opacity:0.1; font-size:48px; transform:rotate(-45deg);">
             CONFIDENTIAL
@@ -271,8 +274,8 @@ Handle null, undefined, or zero values in data.
 
 ```razor
 <AccumulationChartEmptyPointSettings Mode="Syncfusion.Blazor.Charts.EmptyPointMode.Average" 
-                                     Fill="#cccccc" 
-                                     Border="new { Width = 2, Color = '#ff0000' }">
+                                     Fill="#cccccc">
+    <AccumulationChartEmptyPointBorder Color="#ff0000" Width="2" />
 </AccumulationChartEmptyPointSettings>
 ```
 
@@ -394,7 +397,7 @@ Use percentage-based dimensions:
 Automatically adjusts for mobile devices:
 
 ```razor
-<SfAccumulationChart EnableAdaptiveUI="true">
+<SfAccumulationChart EnableAdaptiveRendering="true">
     <AccumulationChartSeriesCollection>
         <AccumulationChartSeries DataSource="@Data" XName="X" YName="Y">
             <AccumulationDataLabelSettings Visible="true" Position="Syncfusion.Blazor.Charts.AccumulationLabelPosition.Outside">

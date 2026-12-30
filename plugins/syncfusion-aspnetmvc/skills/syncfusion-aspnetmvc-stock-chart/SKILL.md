@@ -1,9 +1,9 @@
 ---
 name: syncfusion-aspnetmvc-stock-chart
-description: Build interactive stock charts and financial data visualizations using Syncfusion Essential JS 2 in ASP.NET MVC. Use this skill when users need to create candlestick charts, OHLC charts, track stock prices, display technical indicators, range/period selectors, trend lines, or analyze financial data with interactive features. Includes configuration for axes, themes, tooltips, exports, and accessibility.
+description: Build interactive stock charts and financial data visualizations using Syncfusion Essential JS 2 in ASP.NET MVC. Use this skill when users need to create candlestick charts, OHLC charts, track stock prices, display technical indicators, range/period selectors, trend lines, or analyze financial data with interactive features. Includes configuration for axes, themes, tooltips, exports, and accessibility. Also use for live streaming or real-time stock updates with `setData` and `addPoint`.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
@@ -121,6 +121,16 @@ The Stock Chart is optimized for financial data with built-in support for:
 - ARIA labels and screen reader support
 - Exporting to image (PNG, SVG, PDF)
 - Printing charts
+
+### Live Stock Chart with `setData` and `addPoint`
+📄 **Read:** [references/addpoint-and-setdata.md](references/addpoint-and-setdata.md)
+- Resolving the series with `getCandleSeries()` (StockChart vs inner Chart fallback)
+- Building the updated candle for `setData` (preserve `open`, only `high`/`low` grow/shrink)
+- Building the new candle for `addPoint` (`open = previous.close`)
+- Tick loop with `setInterval` and the `UPDATES_PER_CANDLE` rollover counter
+- Pairing the series API with the local `stockData` array
+- WebSocket / polling variants of the same pattern
+- Common mistakes (calling before `loaded`, mutating only the array, forgetting teardown)
 
 ## Quick Start Example
 

@@ -243,7 +243,9 @@ Reverse legend item order using the `Reverse` property in `Chart3DLegendSettings
 
 ### Legend Shape
 
-Customize legend icon shape using the `LegendShape` property on individual `Chart3DSeries` components:
+Customize legend icon shape using the `LegendShape` property on individual `Chart3DSeries` components.
+
+**Available values:** `Circle`, `Rectangle`, `Triangle`, `Diamond`, `Cross`, `Multiply`, `ActualRect`, `TargetRect`, `HorizontalLine`, `VerticalLine`, `Pentagon`, `InvertedTriangle`, `SeriesType`.
 
 ```cshtml
 @using Syncfusion.Blazor.Chart3D
@@ -664,7 +666,7 @@ Adjust space between legend items using the `ItemPadding` property in `Chart3DLe
    - Use legend to help users identify series
 
 2. **Position Selection**:
-   - Use Bottom (default) for most charts
+   - Use Bottom for most charts (the default `Position` is Auto)
    - Use Right for charts with many categories
    - Use Top when bottom space is limited
    - Use Custom position sparingly

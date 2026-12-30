@@ -1,4 +1,4 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Basic Implementation](#basic-implementation)
@@ -167,8 +167,9 @@ Control where the legend appears relative to the chart using `Position` and `Ali
 **Custom position:**
 ```razor
 <AccumulationChartLegendSettings 
-    Position="Syncfusion.Blazor.Charts.LegendPosition.Custom"
-    Location="@(new ChartLocation { X = 100, Y = 50 })"/>
+    Position="Syncfusion.Blazor.Charts.LegendPosition.Custom">
+    <AccumulationChartLocation X="100" Y="50" />
+</AccumulationChartLegendSettings>
 ```
 - Best for: Fixed layouts, overlay scenarios
 - Pros: Complete control over positioning
@@ -228,20 +229,25 @@ Customize the icon shape for legend items using `LegendShape` on the series:
 | SeriesType | Pie slice (default) | Natural representation |
 | Circle | ● | Clean, minimal design |
 | Rectangle | ■ | Traditional, professional |
-| Triangle | ▲ | Attention-grabbing |
 | Diamond | ◆ | Decorative, elegant |
-| Pentagon | ⬟ | Unique, modern |
-| Cross | ✕ | Warning/negative data |
+| Triangle | ▲ | Directional or upward data |
+| InvertedTriangle | ▼ | Downward data |
+| Pentagon | ⬟ | Distinct category markers |
+| Cross | ✚ | Highlighted items |
+| Multiply | ✕ | Warning/negative data |
+| ActualRect | ▬ | Actual values |
+| TargetRect | ▭ | Target values |
 | HorizontalLine | — | Trend indicators |
-| VerticalLine | \| | Dividers, separators |
-| InvertedTriangle | ▼ | Descending data |
+| VerticalLine | │ | Separator-style markers |
+
+`LegendShape` has 13 values: `Circle`, `Rectangle`, `Triangle`, `Diamond`, `Cross`, `Multiply`, `ActualRect`, `TargetRect`, `HorizontalLine`, `VerticalLine`, `Pentagon`, `InvertedTriangle`, `SeriesType`. It is a shared enum in `Syncfusion.Blazor.Charts`.
 
 **Selection guidelines:**
 - **SeriesType**: Default, works for most scenarios
 - **Circle**: Modern, minimal designs
 - **Rectangle**: Business reports, formal documents
-- **Triangle/Diamond**: When you want visual distinction
-- **Cross**: Negative values, warnings
+- **Diamond**: When you want visual distinction
+- **Multiply**: Negative values, warnings
 - **Lines**: When combined with other chart types
 
 **Example with mixed shapes:**
@@ -251,14 +257,14 @@ Customize the icon shape for legend items using `LegendShape` on the series:
         DataSource="@PositiveData" 
         XName="Category" 
         YName="Value"
-        LegendShape="LegendShape.Triangle"
+        LegendShape="LegendShape.Diamond"
         Name="Growth">
     </AccumulationChartSeries>
     <AccumulationChartSeries 
         DataSource="@NegativeData" 
         XName="Category" 
         YName="Value"
-        LegendShape="LegendShape.InvertedTriangle"
+        LegendShape="LegendShape.Multiply"
         Name="Decline">
     </AccumulationChartSeries>
 </AccumulationChartSeriesCollection>
@@ -342,7 +348,7 @@ When legend items exceed available space, paging automatically enables navigatio
 **Default paging behavior:**
 - Left/Right arrows for horizontal legends
 - Up/Down arrows for vertical legends
-- Arrow size: 12px (adjustable)
+- Arrow size: `ArrowSize` (default 8)
 - Page numbers displayed between arrows
 
 ### Paging Customization
@@ -366,10 +372,8 @@ When legend items exceed available space, paging automatically enables navigatio
 
 | Property | Type | Description | Default |
 |----------|------|-------------|---------|
-| ArrowSize | double | Navigation arrow size (pixels) | 12 |
-| Color | string | Arrow color | Theme color |
-| Size | string | Page number font size | 14px |
-| FontWeight | string | Page number font weight | Normal |
+| ArrowSize | double | Navigation arrow size (pixels) | 8 |
+| TextStyle (`AccumulationChartLegendPageSettingsTextStyle`) | child | Page number font: `Color`, `Size`, `FontWeight`, `FontFamily`, `FontStyle`, `Opacity` | – |
 
 **Best practices:**
 - Enable paging for charts with > 10 data points
@@ -388,7 +392,7 @@ Enable text wrapping for long legend labels:
 
 ```razor
 <AccumulationChartLegendSettings 
-    TextWrap="TextWrap.Wrap" 
+    TextWrap="Syncfusion.Blazor.TextWrap.Wrap" 
     MaximumLabelWidth="100"/>
 ```
 
@@ -402,15 +406,15 @@ Enable text wrapping for long legend labels:
 
 | Property | Type | Description | Default |
 |----------|------|-------------|---------|
-| TextWrap | Syncfusion.Blazor.Charts.TextWrap | Wrap or Normal | Normal |
-| MaximumLabelWidth | double | Max width before wrapping (px) | No limit |
+| TextWrap | Syncfusion.Blazor.TextWrap (`Normal`, `Wrap`, `AnyWhere`) | Text wrapping mode | Normal |
+| MaximumLabelWidth | double | Max width before wrapping (px) | – |
 
 **Example with wrapping:**
 ```razor
 <AccumulationChartLegendSettings 
     Position="Syncfusion.Blazor.Charts.LegendPosition.Right"
     Width="180"
-    TextWrap="Syncfusion.Blazor.Charts.TextWrap.Wrap" 
+    TextWrap="Syncfusion.Blazor.TextWrap.Wrap" 
     MaximumLabelWidth="150">
     <AccumulationChartLegendFont Size="12px"/>
 </AccumulationChartLegendSettings>
@@ -503,9 +507,7 @@ Create custom legend items using templates for rich, branded content:
 | Property | Type | Description |
 |----------|------|-------------|
 | Text | string | Default legend text (X-value) |
-| Data | IDictionary | Full data point (all fields) |
-| Fill | string | Point color |
-| Shape | LegendShape | Legend icon shape |
+| Data | Dictionary&lt;string, object&gt; | Full data point (all fields) |
 
 **Advanced template examples:**
 
@@ -585,18 +587,49 @@ By default, clicking legend items toggles the visibility of corresponding chart 
 
 **Customizing toggle behavior with events:**
 ```razor
-<AccumulationChartEvents OnLegendItemRender="LegendRender"/>
+<AccumulationChartEvents OnLegendClick="LegendClicked"/>
 
 @code {
-    private void LegendRender(AccumulationLegendRenderEventArgs args)
+    private void LegendClicked(AccumulationLegendClickEventArgs args)
     {
         // Prevent toggling specific items
-        if (args.Text == "Critical Data")
+        if (args.LegendText == "Critical Data")
         {
-            args.Cancel = true;  // This prevents the item from being toggled
+            args.Cancel = true;
         }
     }
 }
+```
+
+**Legend members** (`AccumulationChartLegendSettings`, source defaults): `ToggleVisibility` (bool, `true`), `EnableHighlight` (bool, `false`), `Visible` (`true`), `Reverse`/`IsInversed` (`false`), `Position` (`LegendPosition`), `Alignment` (`Center`), `Opacity` (`1`), `Padding` (`8`), `ItemPadding` (`20`), `ShapeHeight`/`ShapeWidth` (`10`), `ShapePadding` (`5`), `TabIndex` (`3`), `TextOverflow` (`LabelOverflow`), `TextWrap`, `MaximumLabelWidth`, `MappingKey`, `Description`, `Location`, `Margin`, `Border`, `PageSettings` (`ArrowSize` `8`, `TextStyle`).
+`LegendPosition` values: `Auto`, `Top`, `Bottom`, `Left`, `Right`, `Custom`; `LabelOverflow`: `Ellipse`, `Clip`. Additional members: `Background` (default `transparent`).
+
+All `AccumulationChartLegendSettings` parameters and children in one example:
+
+```razor
+<AccumulationChartLegendSettings Visible="true"
+                                 Position="Syncfusion.Blazor.Charts.LegendPosition.Custom"
+                                 Alignment="Syncfusion.Blazor.Charts.Alignment.Near"
+                                 Background="#f8fafc" Opacity="1"
+                                 Width="200" Height="120"
+                                 Padding="8" ItemPadding="20"
+                                 ShapeWidth="10" ShapeHeight="10" ShapePadding="5"
+                                 Reverse="false" IsInversed="false"
+                                 ToggleVisibility="true" EnableHighlight="true"
+                                 TabIndex="3"
+                                 Description="Legend of product shares"
+                                 MappingKey="Product"
+                                 TextOverflow="Syncfusion.Blazor.LabelOverflow.Ellipse"
+                                 TextWrap="Syncfusion.Blazor.TextWrap.Wrap"
+                                 MaximumLabelWidth="100">
+    <AccumulationChartLocation X="100" Y="50" />
+    <AccumulationChartLegendMargin Left="5" Right="5" Top="5" Bottom="5" />
+    <AccumulationChartLegendBorder Color="#cccccc" Width="1" />
+    <AccumulationChartLegendFont Size="12px" Color="#333333" />
+    <AccumulationChartLegendPageSettings ArrowSize="8">
+        <AccumulationChartLegendPageSettingsTextStyle Size="12px" Color="#666666" />
+    </AccumulationChartLegendPageSettings>
+</AccumulationChartLegendSettings>
 ```
 
 ## Styling and Customization
@@ -676,7 +709,7 @@ Customize legend text appearance:
 - Check ArrowSize isn't set to 0
 
 **Toggle visibility not working:**
-- Verify `ToggleVisibility="true"` (default)
+- Verify `ToggleVisibility="true"` (default) and that `OnLegendClick` does not set `Args.Cancel`
 - Check no custom click handlers blocking default behavior
 - Ensure chart is interactive (not static image export)
 
@@ -691,7 +724,7 @@ Customize legend text appearance:
     Alignment="Alignment.Center"
     Reverse="false"
     ToggleVisibility="true"
-    TextWrap="Syncfusion.Blazor.Charts.TextWrap.Wrap"
+    TextWrap="Syncfusion.Blazor.TextWrap.Wrap"
     MaximumLabelWidth="120"
     Width="200"
     Height="auto"

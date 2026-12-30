@@ -3,7 +3,7 @@ name: syncfusion-vue-treemap
 description: Build hierarchical data visualizations with the Syncfusion Vue TreeMap component. Use this skill when users need to visualize tree-structured or hierarchical data, create hierarchical layouts with multiple levels, apply color mapping and legends, enable drill-down navigation, or customize appearance with labels, tooltips, and animations. The TreeMap is ideal for displaying part-to-whole relationships in large datasets with interactive features like selection and highlight modes.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 

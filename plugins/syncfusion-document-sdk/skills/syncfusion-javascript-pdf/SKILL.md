@@ -1,9 +1,9 @@
 ---
 name: syncfusion-javascript-pdf
-description: "Provides comprehensive guidance for implementing the Syncfusion JavaScript PDF library (@syncfusion/ej2-pdf) to create and manipulate PDF documents programmatically across TypeScript, JavaScript, Angular, React, Vue, and ASP.NET platforms. Use this when working with PDF creation, tables, lists, form filling, annotations, encryption, document merging/splitting, text or image extraction, or digital signatures."
+description: Create, manipulate, and process PDF documents programmatically with Syncfusion `@syncfusion/ej2-pdf` in JavaScript and TypeScript, for Node.js and browser hosts. Supports two modes — generate TypeScript/JavaScript code for the user's project (default), or execute a temporary Node.js script that produces a PDF file. Use for PDF creation, text/image extraction, redaction, digital signatures, encryption, form fields, tables, annotations, watermarks, merge/split, and document protection. Not for the EJ2 Spreadsheet, Grid, or PDF Viewer UI components.
 metadata:
-  author: "Syncfusion Inc"
-  version: "34.1.29"
+  author: Syncfusion Inc
+  version: "36.1.28"
 ---
 
 # Processing PDF Documents
@@ -47,7 +47,53 @@ The Syncfusion JavaScript PDF library (`@syncfusion/ej2-pdf`) is a powerful, hig
 - `PdfGrid` - Table generation and layout
 - `PdfFont`, `PdfBitmap`, `PdfBrush` - Content elements
 
+## Two modes — choose from the full user intent
+
+Infer intent from the whole request, not from keywords alone.
+
+### Mode 1: Coding Assistant *(default)*
+
+Use when the user wants code, examples, snippets, integration guidance, explanations, API usage, or changes to project code. Example phrases: "show me how", "write code", "snippet", "integrate", "how do I add a signature", "return bytes for download".
+
+1. **Detect the host:** Node.js or browser; TypeScript (`tsconfig.json` or `.ts` sources → prefer TypeScript) or JavaScript; ESM or CommonJS; framework (React, Angular, Vue) when identifiable.
+2. **Check the dependency:** tell the user to `npm install @syncfusion/ej2-pdf` if it is missing from `package.json` (also `@syncfusion/ej2-pdf-data-extract` for text/image extraction or content redaction).
+3. **Generate code from the reference files only** — see the rules below.
+4. **Do not** execute code, create temporary scripts, or create PDF output files.
+
+### Mode 2: Execution *(only on explicit request)*
+
+Use only when the user explicitly asks to run something or to receive a finished PDF file. Example phrases: "create a PDF file", "generate a PDF report", "update this PDF and save a copy", "extract text from `in.pdf`", "save the result to `output/report.pdf`", "run the script", "produce the redacted PDF".
+
+- Requires a **Node.js** environment (18+). In a browser-only workflow, stay in Mode 1 and say that execution is unavailable.
+- Full procedure: [references/execution-mode.md](references/execution-mode.md). Summary:
+  1. Copy `scripts/template.ts` to `{skill-root}/syncfusion-javascript-pdf/scripts/temp-{timestamp}.ts` (never the workspace root).
+  2. Fill in `buildDocument(inputBytes?)` using only APIs from the reference files.
+  3. Install dependencies inside `scripts/` (`npm install --no-save --no-package-lock @syncfusion/ej2-pdf tsx`, plus `@syncfusion/ej2-pdf-data-extract` for extraction/redaction) if `scripts/node_modules` is absent.
+  4. Run `{skill-root}/syncfusion-javascript-pdf/scripts/node_modules/.bin/tsx temp-{timestamp}.ts --output <file.pdf> [--input <file.pdf>]` from the workspace directory that should contain the output.
+  5. Verify the output exists, is non-empty, and begins with `%PDF-`; delete the temp script; report SUCCESS/ERROR and the output path.
+- Never delete the output PDF, the user's input PDF, or `scripts/node_modules`. Do not modify unrelated project files.
+
+### Examples
+
+| Request | Mode | Result |
+|---|---|---|
+| "Show me how to draw text on a PDF page" | 1 | TypeScript snippet only |
+| "Open a PDF and stamp a watermark" (code) | 1 | Snippet using `new PdfDocument(bytes)` |
+| "Add a digital signature to my PDF" | 1 | Snippet |
+| "Return PDF bytes so the browser can download it" | 1 | `document.save()` + browser download snippet |
+| "Create `output/invoice.pdf` with a table" | 2 | File created at the path |
+| "Update the uploaded `in.pdf` and save a new copy" | 2 | New file; input untouched |
+| "Extract text from `input/scan.pdf`" | 2 | New file; `--input` supplied |
+
 ## Documentation and Navigation Guide
+
+### Execution mode
+📄 **Read:** [references/execution-mode.md](references/execution-mode.md)
+- Mode 2 procedure, `scripts/template.ts`, validation, cleanup
+
+### Browser and Node.js I/O
+📄 **Read:** [references/browser-and-node-io.md](references/browser-and-node-io.md)
+- `document.save('output.pdf')` download vs Node `fs`; user input PDF rules
 
 ### Getting Started
 
@@ -69,7 +115,18 @@ Use this reference for:
 - Configuring page settings (size, orientation, margins, rotation)
 - Setting document properties (title, author, subject, keywords, creation/modification dates)
 - Enabling incremental updates
+- Saving linearized PDFs (Fast Web View) with `fileStructure.linearization`
 - Flattening annotations and form fields
+- Opening (Base64/`Uint8Array`/password) and saving (download or `Uint8Array`) documents
+
+📄 **Read:** [references/xmp-metadata.md](references/xmp-metadata.md)
+
+Use this reference for:
+- Standard XMP schemas (Basic, Dublin Core, Job Ticket, Rights Management, PDF, Paged Text)
+- Accessing and updating `documentProperties.xmpMetadata` (`PdfXmpMetadata`)
+- Custom metadata in Info dictionary (`customMetadata`)
+- Custom XMP schemas with namespaces and prefixes (`PdfCustomSchema`)
+- Modifying and removing metadata from existing documents
 
 📄 **Read:** [references/pdf-pages.md](references/pdf-pages.md)
 
@@ -94,8 +151,9 @@ Use this reference when adding text:
 📄 **Read:** [references/images.md](references/images.md)
 
 Use this reference for image operations:
-- Adding JPEG and PNG images
-- Using `PdfBitmap` class
+- Adding JPEG, PNG, BMP, GIF, ICO, TIFF, and WMF images
+- Using `PdfBitmap` and `PdfTiffImage` (multi-frame TIFF) classes
+- Reading image dimensions (`width`, `height`, `physicalDimension`)
 - Image positioning and sizing
 - Inserting images into existing documents
 - Base64 and Uint8Array image formats
@@ -109,6 +167,15 @@ Use this reference for drawing shapes:
 - Pens and brushes for styling
 - Fill and stroke operations
 - Graphics transformations (translate, rotate, scale)
+
+📄 **Read:** [references/barcodes.md](references/barcodes.md)
+
+Use this reference for 1D and 2D barcode drawing:
+- 1D barcodes (`PdfCode39Barcode`, `PdfCode128Barcode`, `PdfEan13Barcode`, `PdfUpcABarcode`, and other linear symbologies) and `PdfBarcodeTextLocation`
+- 2D barcodes (`PdfQRBarcode`, `PdfDataMatrixBarcode`, `Pdf417Barcode`)
+- Error correction levels and QR Code with logo (`PdfQRBarcodeLogo`)
+- Module dimension (`xDimension`), colors (`foreColor`, `backColor`), and quiet zones
+- Barcode sizing rules, aspect ratios, printer resolution, and scanning verification
 
 📄 **Read:** [references/tables.md](references/tables.md)
 
@@ -137,12 +204,23 @@ Use this reference for reusable content:
 - Template positioning and layout
 - Reusing content across pages
 
+📄 **Read:** [references/headers-and-footers.md](references/headers-and-footers.md)
+
+Use this reference for headers, footers, and automatic fields:
+- Document-wide headers and footers (`PdfPageTemplateElement`, `document.template`)
+- Odd and even page templates (`oddTop`, `oddBottom`, `evenTop`, `evenBottom`)
+- Section-level templates (`section.template`, `PdfTemplateHorizontalAlignment`)
+- Automatic fields (page number/count, section numbers, date/time, creation date, author, destination)
+- Combined formatting with `PdfCompositeField`
+
 ### Interactive Features
 
 📄 **Read:** [references/annotations.md](references/annotations.md)
 
 Use this reference for annotations:
 - Annotation types (popup, free text, line, shapes, ink, text markup)
+- File attachment, URI, document link, watermark, and redaction annotations
+- Measurement annotations and custom stamp appearance
 - Cloud border style customization (`borderEffect`, `PdfBorderEffectStyle`)
 - Adding, configuring, and modifying annotations
 - Annotation properties and appearance
@@ -159,7 +237,7 @@ Use this reference for navigation:
 📄 **Read:** [references/form-fields.md](references/form-fields.md)
 
 Use this reference for interactive forms:
-- Form field types (text, checkbox, radio, dropdown, button)
+- Form field types (text, checkbox, radio, dropdown, button, date, barcode)
 - Adding and configuring form fields
 - Field validation and properties
 - Filling form data programmatically
@@ -172,7 +250,24 @@ Use this reference for linking:
 - Adding web hyperlinks
 - Document internal navigation links
 - Link annotations and appearance
-- Navigation actions
+
+### Actions
+
+📄 **Read:** [references/actions.md](references/actions.md)
+
+Use this reference for actions:
+- All 16 action types (JavaScript, GoTo, Remote/Embedded GoTo, GoTo DPart, GoTo 3D view, Named, URI, Launch, Submit/Reset/Import form, Sound, Rich-media execute, Set OCG state, Hide)
+- Events on documents, pages, form fields, annotations, and bookmarks
+- Reading, replacing, and chaining actions
+
+### File Attachments
+
+📄 **Read:** [references/attachments.md](references/attachments.md)
+
+Use this reference for embedded files:
+- Adding attachments to new and existing documents
+- Reading, extracting, and removing attachments
+- Opening an attachment from a button with a JavaScript action
 
 ### Document Operations
 
@@ -242,6 +337,7 @@ Use this reference for digital signatures:
 
 Use this reference for encryption and document security:
 - Document encryption with RC4 (40-bit, 128-bit) and AES (128-bit, 256-bit Rev 5 and Rev 6)
+- Encryption options (encrypt all content, all except metadata, or attachments only)
 - User passwords (opening) and owner passwords (permissions)
 - Document permission restrictions (`PdfPermissionFlag`) and bitwise permission checking
 - Decrypting secured documents and changing passwords
@@ -394,7 +490,7 @@ For complete API details, refer to the specific reference files.
 ## Troubleshooting Tips
 
 - **Missing fonts**: Ensure font is embedded before use with `document.embedFont()`
-- **Image not displaying**: Verify image format (JPEG/PNG) and data (base64/Uint8Array)
+- **Image not displaying**: Verify image format (JPEG, PNG, BMP, GIF, ICO, TIFF, WMF) and data (base64/Uint8Array)
 - **Large files**: Use incremental updates or split operations
 - **Memory issues**: Call `document.destroy()` after saving
 - **Extract features not working**: Install `@syncfusion/ej2-pdf-data-extract` package

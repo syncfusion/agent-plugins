@@ -75,6 +75,13 @@ Use `Mode` to decide which related segments are selected together with the segme
 
 > Clicking the currently selected segment again clears the selection. Drilling into a branch, or back to the parent, also clears the selected and highlighted segments so the user can focus on the new hierarchy level.
 
+**Requires:** `@using Syncfusion.Blazor.Charts`, package `Syncfusion.Blazor.Charts`, `AddSyncfusionBlazor()` registered.
+
+## Troubleshooting
+
+- Nothing is selected unless `Enable="true"`. React to changes with `SelectionChanged` ([events](events.md)).
+- Selection is made by user clicks or keyboard.
+
 ## See also
 
 - [Data Label](data-label.md)

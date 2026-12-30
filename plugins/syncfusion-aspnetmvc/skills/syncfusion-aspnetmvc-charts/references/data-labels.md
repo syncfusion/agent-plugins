@@ -248,12 +248,12 @@ Let chart automatically arrange labels:
 
 Use the `labelIntersectAction` property to specify how overlapping data labels are handled.
 
-The `RelocateVertically` and `RelocateHorizontally` options enable the Smart Data Label feature and are supported only for the following series types:
+The `RelocateVertically` and `RelocateHorizontally` options and the chart-level `EnableSmartLabels` property both relocate overlapping data labels. The series type decides which one to use:
 
-- `StackingColumn`
-- `StackingColumn100`
-- `StackingBar`
-- `StackingBar100`
+- **`StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100`:** Set `labelIntersectAction` to `RelocateVertically` or `RelocateHorizontally`. `EnableSmartLabels` is not required.
+- **Other cartesian series:** Set `EnableSmartLabels` to `true` on the chart. The chart then searches for a free position around each point, whatever the `labelIntersectAction` value. Without it, the relocate options do not move these labels.
+
+See [Smart Labels](smart-labels.md) for the placement rules and limits.
 
 These options improve readability by relocating overlapping data labels and connecting them to their corresponding data points using connector lines.
 
@@ -296,7 +296,7 @@ The following example demonstrates how to relocate overlapping data labels verti
                     color = "#808080",
                     width = 1
                 },
-                offset = 10
+                offset = 0.5
             }
         }
     };
@@ -384,7 +384,7 @@ To relocate overlapping data labels horizontally, set `labelIntersectAction` to 
 }
 ```
 
-> **Note:** Smart data labels are supported only for the `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` series. The `offset` property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
+> **Note:** The `labelIntersectAction` relocate options move labels only in the `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` series. For other cartesian series, use `EnableSmartLabels`. The `offset` property is applicable only when `labelIntersectAction` is set to `RelocateVertically`.
 
 
 
@@ -463,7 +463,7 @@ The axis action handles axis-label collisions. The data-label action handles col
 
 ## Relocating Overlapping Data Labels
 
-`DataLabelSettingsModel.labelIntersectAction` supports `None`, `Hide`, `Rotate90`, `RelocateVertically`, and `RelocateHorizontally`. The relocation actions apply to `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` when labels actually overlap.
+`DataLabelSettingsModel.labelIntersectAction` supports `None`, `Hide`, `Rotate90`, `RelocateVertically`, and `RelocateHorizontally`. The relocation actions apply to `StackingColumn`, `StackingColumn100`, `StackingBar`, and `StackingBar100` when labels actually overlap. For other cartesian series, set `EnableSmartLabels` on the chart. See [Smart Labels](smart-labels.md).
 
 `SmartLabelSettingsModel` configures `Background`, `PointerShape`, `Border`, `ConnectorLineStyle`, and `Offset`. The offset applies to vertical relocation; horizontal relocation uses an effective offset of 0.
 
@@ -482,7 +482,7 @@ The axis action handles axis-label collisions. The data-label action handles col
                 .LabelIntersectAction(Syncfusion.EJ2.Charts.DataLabelIntersectAction.RelocateVertically)
                 .SmartLabelSettings(s => s
                     .Background("#0F172A")
-                    .PointerShape(Syncfusion.EJ2.Charts.SmartLabelPointerShape.Arrow)
+                    .PointerShape(Syncfusion.EJ2.Charts.RelocatePointerShape.Arrow)
                     .Offset(0.5))))
             .Add();
         series.Type(Syncfusion.EJ2.Charts.ChartSeriesType.StackingColumn)

@@ -222,7 +222,7 @@ builder.Services.AddControllers();
 builder.Services.AddCollaborationServer(options =>
 {
     options.ConnectionString = 
-        builder.Configuration.GetConnectionString("Redis") ?? "localhost:6379";
+        builder.Configuration.GetConnectionString("Redis") ?? "<your-redis-connection-string>";
     // options.SaveThreshold = 100; // default
 });
 
@@ -251,7 +251,7 @@ app.Run();
 ```
 
 **Settings**
-- `ConnectionString` — Redis connection (localhost:6379)
+- `ConnectionString` — Redis connection string (no default; load it from user secrets or an environment variable)
 - `SaveThreshold` — Operations before auto-save (default: 100)
 - `ConnectionType` — SignalR or WebSocket
 
@@ -280,12 +280,12 @@ app.Run();
 
 ## Configure Redis Connection
 
-Add your Redis connection string in `appsettings.json`.
+Do not put a Redis connection string, host, port or password in `appsettings.json` or in source code. Load the real value from user secrets (`dotnet user-secrets set "ConnectionStrings:Redis" "<value>"`) or from an environment variable (`ConnectionStrings__Redis`). The sample reads it from `ConnectionStrings:Redis` and has no default. Replace the placeholder only in your local secret store.
 
 ```json
 {
   "ConnectionStrings": {
-    "Redis": "localhost:6379"
+    "Redis": "<your-redis-connection-string>"
   },
   "Logging": {
     "LogLevel": {
@@ -629,7 +629,7 @@ Add the following scripts to your Layout.cshtml or Index.cshtml:
 
 ## Run the Application
 
-1. Set up Redis connection in appsettings.json
+1. Set up the Redis connection string in user secrets or an environment variable (see Configure Redis Connection)
 2. Run the ASP.NET Core application: `dotnet run`
 3. Open the application in multiple browser tabs/windows
 4. Changes made in one tab sync to all tabs in real-time

@@ -3,7 +3,7 @@ name: syncfusion-maui-scheduler
 description: Implements Syncfusion .NET MAUI Scheduler (SfScheduler). Use when creating scheduling applications, calendar views, appointment management, event planning, or resource scheduling in .NET MAUI. Covers scheduler views, appointment management, recurring events, timeline views, hierarchical resources, ICS import/export, quick info template, floating action button, adaptive UI, agenda layout mode, and month agenda view.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Scheduler
@@ -93,6 +93,10 @@ When the user needs to:
 - Create special time regions (blocking time intervals)
 - Customize time slot appearance
 - Customize the height of all-day appointments in the all-day panel of day views
+- Hide the all-day panel in Day, Week, or WorkWeek views (`ShowAllDay`)
+- Set cell right padding (`CellRightPadding`)
+- Show a tooltip on view header elements (`IsHeaderToolTipEnabled`, Windows and macOS only)
+- Show or customize the current time indicator (`ShowTime`, `ShowPreviousDates`, `OnTop`)
 - Render appointments spanning more than 24 hours in the all-day panel or within timeslot cells in day views
 - Configure view headers
 - Handle time slot sizing and customization
@@ -110,6 +114,9 @@ When the user needs to:
 - Create horizontal scheduling interfaces
 - Add special time regions in Timeline Month view
 - Handle scrolling and navigation in timeline views
+- Set a custom appointment height in timeline views (`AppointmentHeight`)
+- Set bottom cell padding in timeline views (`CellBottomPadding`)
+- Pin resource rows in timeline views (sticky resource rows)
 
 ### Month and Agenda Views
 📄 **Read:** [references/month-agenda-views.md](references/month-agenda-views.md)
@@ -131,6 +138,8 @@ When the user needs to:
 - Configure selected date display
 - Customize month view indicators
 - Combine different view modes
+- Render Month or Timeline Month appointments based on their actual start and end times (`RenderAppointmentsBasedOnTime`)
+- Grow Month rows automatically from appointment lanes (`AutoRowHeight`)
 
 ### Appointment Interactions
 📄 **Read:** [references/appointment-interactions.md](references/appointment-interactions.md)
@@ -149,6 +158,7 @@ When the user needs to:
 - Handle interaction events (tap, drag, resize)
 - Disable specific interactions
 - Create custom editor forms
+- Validate appointment editor fields (`EditorValidation`) and set the editor window size or mode (`AppointmentEditorMode`, `AppointmentEditorWidth`, `AppointmentEditorHeight`)
 
 ### Resources and Calendar Types
 📄 **Read:** [references/resources-calendars.md](references/resources-calendars.md)
@@ -162,6 +172,7 @@ When the user needs to:
 - Build hierarchical (parent/child) resource trees for Timeline views
 - Use the adaptive UI (mobile-style drawer) on desktop platforms (Windows, macOS)
 - Use adaptive row heights so each resource row auto-sizes to the tallest appointment
+- Pin specific resource rows (`StickyResourceIds`, `StickyResourceHeight`)
 - Customize resource headers and appearance
 - Implement different calendar types (Gregorian, Hijri)
 - Switch between calendar systems
@@ -177,6 +188,7 @@ When the user needs to:
 - Customize header view and date formats
 - Handle view switching (between Day, Week, Month, etc.)
 - Configure navigation buttons
+- Change the order of view navigation buttons (`AllowedViewOrder`)
 - Enable or disable touch and swipe-based navigation
 - Implement custom navigation controls
 

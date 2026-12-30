@@ -3,7 +3,7 @@ name: syncfusion-vue-linear-gauge
 description: Implement and configure Syncfusion Vue Linear Gauge for displaying numerical values on a linear axis. Use this skill when building data visualization dashboards, creating gauge indicators, displaying measurements or metrics, implementing temperature/pressure sensors, speed indicators, or any linear measurement display. Covers setup, pointer management, ranges, annotations, interactions, and advanced customization.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Linear Gauge

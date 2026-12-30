@@ -1,4 +1,4 @@
-﻿## Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Prerequisites](#prerequisites)
@@ -39,7 +39,7 @@ The Syncfusion Blazor Chart component can be integrated into Blazor Server or We
 
 ## Prerequisites
 
-- **.NET SDK:** Version 6.0 or later
+- **.NET SDK:** Version 8.0 or later
 - **Development Environment:** Visual Studio 2022, Visual Studio Code, or .NET CLI
 - **Blazor App:** Server, WebAssembly, or Hybrid app template
 - **System Requirements:** Check [Syncfusion Blazor system requirements](https://blazor.syncfusion.com/documentation/system-requirements)

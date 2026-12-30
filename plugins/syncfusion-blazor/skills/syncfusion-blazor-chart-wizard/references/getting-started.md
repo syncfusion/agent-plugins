@@ -2,6 +2,8 @@
 
 This guide provides complete step-by-step instructions for setting up and using the Syncfusion Blazor Chart Wizard component in a Blazor Server application.
 
+> **Which guide?** This file covers **Blazor Server**. For Blazor WebAssembly use [getting-started-wasm.md](getting-started-wasm.md); for a Blazor Web App with render modes use [getting-started-web-app.md](getting-started-web-app.md).
+
 ## Table of Contents
 
 - [Overview](#overview)
@@ -33,7 +35,7 @@ The Blazor Chart Wizard component provides an interactive interface for creating
 
 Before starting, ensure you have:
 
-- **.NET SDK 6.0 or later** - [Download here](https://dotnet.microsoft.com/download)
+- **.NET 8 or later** - [Download here](https://dotnet.microsoft.com/download)
 - **Visual Studio 2022** (or VS Code with C# extension)
 - **Syncfusion Blazor license** - [Get trial license](https://www.syncfusion.com/downloads/blazor)
 - Basic knowledge of Blazor and C#

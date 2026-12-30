@@ -455,6 +455,19 @@ Link: https://ej2.syncfusion.com/vue/documentation/api/maps/iloadedeventargs
 ### shapeSelected
 - Params: `args: IShapeSelectedEventArgs`
 - Description: Fired when a shape is selected.
+- Args:
+  - `name?: string`: name of the event.
+  - `cancel?: boolean`: set to `true` to cancel the event.
+  - `maps?: Maps`: the Maps instance.
+  - `data?: object`: data of the selected shape.
+  - `shapeData?: object`: GeoJSON data of the selected shape.
+  - `shapeDataCollection?: object`: GeoJSON data of all selected shapes when multi-selection is enabled.
+  - `fill?: string`: fill color of the selected shape.
+  - `opacity?: number`: opacity of the selected shape.
+  - `border?: { color: string; width: number }`: border color and width of the selected shape.
+  - `target?: string`: target element of the event.
+  - `x?: number`: viewport X coordinate (`clientX`) of the selecting mouse or touch interaction.
+  - `y?: number`: viewport Y coordinate (`clientY`) of the selecting mouse or touch interaction.
 - Link: https://ej2.syncfusion.com/vue/documentation/api/maps/ishapeselectedeventargs
 
 (Other events and their args are documented on the main API page.)

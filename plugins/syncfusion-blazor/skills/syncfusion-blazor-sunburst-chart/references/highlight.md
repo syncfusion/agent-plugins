@@ -86,6 +86,13 @@ The chart highlights the segment associated with the active tooltip when `Enable
 </SfSunburstChart>
 ```
 
+**Requires:** `@using Syncfusion.Blazor.Charts`, package `Syncfusion.Blazor.Charts`, `AddSyncfusionBlazor()` registered.
+
+## Troubleshooting
+
+- No hover highlight unless `SunburstHighlightSettings.Enable="true"` (default `false`); tooltip highlight needs `SunburstTooltipSettings.Enable` and `EnableHighlight`.
+- Default `Mode` is `All`; drilling clears highlight.
+
 ## See also
 
 - [Tooltip](tooltip.md)

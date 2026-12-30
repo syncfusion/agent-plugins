@@ -1,4 +1,4 @@
-﻿# Syncfusion Blazor Charts - Events Reference
+# Syncfusion Blazor Charts - Events Reference
 
 Comprehensive reference guide for all chart events organized by category.
 
@@ -12,9 +12,7 @@ Comprehensive reference guide for all chart events organized by category.
    - [ChartMouseClick](#chartmouseclick)
    - [ChartMouseDown](#chartmousedown)
    - [ChartMouseUp](#chartmouseup)
-   - [ChartMouseLeave](#chartmouseleave)
    - [PointClick (OnPointClick)](#pointclick-onpointclick)
-   - [PointMove](#pointmove)
 - [Rendering Events](#rendering-events)
    - [OnPointRender](#onpointrender)
    - [OnDataLabelRender](#ondatalabelrender)
@@ -27,13 +25,13 @@ Comprehensive reference guide for all chart events organized by category.
    - [OnAxisLabelClick](#onaxislabelclick)
    - [OnDataEdit](#ondataedit)
    - [OnDataEditCompleted](#ondataeditcompleted)
+- [Drill-Down, Crosshair, Zooming and Export Events](#additional-source-events)
 - [Zoom and Scroll Events](#zoom-and-scroll-events)
    - [OnZoomStart](#onzoomstart)
    - [OnZoomEnd](#onzoomend)
    - [OnScrollChanged](#onscrollchanged)
 - [Export and Print Events](#export-and-print-events)
    - [OnExportComplete](#onexportcomplete)
-   - [OnPrintComplete](#onprintcomplete)
 - [Axis Events](#axis-events)
    - [OnAxisActualRangeCalculated](#onaxisactualrangecalculated)
    - [OnAxisMultiLevelLabelRender](#onaxismultilevellabelrender)
@@ -247,35 +245,6 @@ Triggers when the mouse button is released over the chart.
 - Finalize selection boxes
 - Save annotation positions
 
-### ChartMouseLeave
-
-Triggers when the mouse leaves the chart area. This event has no specific arguments.
-
-**Example**:
-
-```razor
-<SfChart>
-    <ChartEvents ChartMouseLeave="OnMouseLeaveHandler"></ChartEvents>
-    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category"></ChartPrimaryXAxis>
-    <ChartSeriesCollection>
-        <ChartSeries DataSource="@SalesData" XName="Month" YName="Sales" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Bar">
-        </ChartSeries>
-    </ChartSeriesCollection>
-</SfChart>
-
-@code {
-    public void OnMouseLeaveHandler()
-    {
-        // Hide custom tooltips
-    }
-}
-```
-
-**Use Cases**:
-- Hide custom tooltips or overlays
-- Reset hover states
-- Clean up temporary UI elements
-
 ### PointClick (OnPointClick)
 
 Triggers when a data point is clicked.
@@ -316,36 +285,6 @@ Triggers when a data point is clicked.
 - Navigate to detail views
 - Display point-specific modals
 - Trigger data updates
-
-### PointMove
-
-Triggers when the mouse hovers over a data point. Uses the same `PointEventArgs` as PointClick.
-
-**Example**:
-
-```razor
-<SfChart>
-    <ChartEvents PointMove="OnPointMoveHandler"></ChartEvents>
-    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category"></ChartPrimaryXAxis>
-    <ChartSeriesCollection>
-        <ChartSeries DataSource="@SalesData" XName="Month" YName="Sales" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Line">
-            <ChartMarker Visible="true"></ChartMarker>
-        </ChartSeries>
-    </ChartSeriesCollection>
-</SfChart>
-
-@code {
-    public void OnPointMoveHandler(PointEventArgs args)
-    {
-        // Highlight related data or show additional info
-    }
-}
-```
-
-**Use Cases**:
-- Custom hover effects
-- Display additional point information
-- Highlight related data points
 
 ---
 
@@ -883,44 +822,6 @@ Triggers after chart export is completed.
 - Log export operations
 - Process exported file data
 
-### OnPrintComplete
-
-Triggers after chart print is completed. This event has no specific arguments.
-
-**Example**:
-
-```razor
-<button @onclick="PrintChart">Print</button>
-<SfChart @ref="chartRef">
-    <ChartEvents OnPrintComplete="OnPrintCompleteHandler"></ChartEvents>
-    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.Category"></ChartPrimaryXAxis>
-    <ChartSeriesCollection>
-        <ChartSeries DataSource="@SalesData" XName="Month" YName="Sales" Type="Syncfusion.Blazor.Charts.ChartSeriesType.Bar">
-        </ChartSeries>
-    </ChartSeriesCollection>
-</SfChart>
-
-@code {
-    SfChart chartRef;
-
-    public async Task PrintChart()
-    {
-        await chartRef.PrintAsync();
-    }
-
-    public void OnPrintCompleteHandler()
-    {
-        Console.WriteLine("Print completed");
-        // Log print operation
-    }
-}
-```
-
-**Use Cases**:
-- Show print confirmation
-- Log print operations
-- Track usage metrics
-
 ---
 
 ## Axis Events
@@ -1052,6 +953,20 @@ Triggers when a multi-level axis label is clicked.
 - Navigate to period-specific views
 
 ---
+
+## Additional Source Events
+
+Members of `ChartEvents` not detailed above (all are available on `ChartEvents`):
+
+| Event | Type | Notes |
+|---|---|---|
+| `OnZooming` | `Action<ZoomingEventArgs>` | During zoom. |
+| `OnCrosshairMove` | `Action<CrosshairMoveEventArgs>` | Crosshair moves. |
+| `Exporting` | `Action<ChartExportEventArgs>` | Before export. |
+| `OnDrillDownStarting` / `OnDrillUpStarting` | `EventCallback<ChartDrillStartingEventArgs>` | `Cancel` supported; see [drill-down.md](drill-down.md). |
+| `OnDrillDownCompleted` / `OnDrillUpCompleted` | `EventCallback<ChartDrillEventArgs>` | See [drill-down.md](drill-down.md). |
+
+Mouse leave, point move and print-complete events do **not** exist on `ChartEvents`.
 
 ## Additional Events
 

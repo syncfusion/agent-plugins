@@ -1,10 +1,10 @@
 ---
 name: syncfusion-aspnetmvc-charts
-description: Complete implementation guide for Syncfusion ASP.NET MVC Chart component. Always use this when users need data visualization, charts, graphs, plotting data, financial charts, statistical charts, line charts, bar charts, column charts, area charts, pie charts, donut charts, scatter plots, bubble charts, candlestick charts, OHLC charts, technical indicators, trendlines, zooming, panning, tooltips, legends, data labels, axes configuration, multiple series, combination charts.
+description: Complete implementation guide for Syncfusion ASP.NET MVC Chart component. Always use this when users need data visualization, charts, graphs, plotting data, financial charts, statistical charts, line charts, bar charts, column charts, area charts, pie charts, donut charts, scatter plots, bubble charts, candlestick charts, OHLC charts, technical indicators, trendlines, zooming, panning, tooltips, legends, data labels, axes configuration, multiple series, combination charts. Also use for overlapping data labels, Smart Labels, or label relocation. Covers WebGL Boost GPU-accelerated rendering for large datasets.
 metadata:
   author: "Syncfusion"
   category: "Data Visualization"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion ASP.NET MVC Charts
@@ -28,6 +28,7 @@ Use this skill when you need to:
 - Handle dynamic data updates and real-time charts
 - Create multi-axis or multi-pane charts
 - Implement chart annotations and strip lines
+- Explore WebGL GPU-accelerated rendering for large datasets.
 
 ## Chart Capabilities Summary
 
@@ -88,6 +89,27 @@ Use this skill when you need to:
 - Strip lines for region highlighting
 - Axis ranges and intervals
 
+### Axis Break
+
+📄 **Read:** [references/axis-break.md](references/axis-break.md)
+- Hide an unused or large empty axis range with `Breaks`
+- `Enable`, `Start`, `End`, and `Gap`
+- `LineType`, `Amplitude`, and `Frequency` for break lines
+- `Fill`, `Opacity`, and `Border` for gap appearance
+- Repeating breaks with `IsRepeat`, `RepeatEvery`, and `RepeatUntil`
+
+### WebGL Boost Rendering
+
+📄 **Read:** [references/webgl-boost.md](references/webgl-boost.md)
+
+- The boostable series types
+- How the boost decision is made (chart and series thresholds)
+- Level of detail for x-sorted Line data
+- Reason codes for state and fallback events
+- Features that stay on SVG
+- Features that work on boosted series
+- Export and print behaviour
+
 ### Data Binding
 
 📄 **Read:** [references/data-binding.md](references/data-binding.md)
@@ -100,8 +122,16 @@ Use this skill when you need to:
 - Dynamic data updates
 - Real-time data updates
 - Data editing capabilities
-- Empty points and null value handling
+- Empty points and null value handling (details in empty-points.md)
 - Data source configuration patterns
+
+### Empty Points
+
+📄 **Read:** [references/empty-points.md](references/empty-points.md)
+- `EmptyPointSettings` on the series: `Mode` (Gap, Zero, Drop, Average), `Fill`, `Border`
+- `Drop` mode removes a category when every `Drop` series is empty there (Category axis)
+- `XValueMode` / `XValueText` for null x-values (EJ2 36.1.1, Category axis only; verify your package exposes them)
+- Complete view + controller sample, expected output, common mistakes
 
 ### Data Markers
 
@@ -126,6 +156,15 @@ Use this skill when you need to:
 - Connector lines for labels
 - Label borders and backgrounds
 - Number and date formatting in labels
+
+### Smart Labels
+
+📄 **Read:** [references/smart-labels.md](references/smart-labels.md)
+- Enable Smart Labels using `enableSmartLabels` and `marker.dataLabel`.
+- Prevent label overlapping using `labelIntersectAction`.
+- Relocate overlapping labels vertically or horizontally.
+- Customize label backgrounds, borders, connector lines, and pointer shapes.
+- Configure Smart Labels for supported chart series and dynamic data updates.
 
 ### Legend
 

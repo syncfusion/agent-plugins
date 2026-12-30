@@ -8,7 +8,9 @@ This directory contains comprehensive skill documentation for working with Syncf
 syncfusion-javascript-pdf/
 ├── README.md (this file)
 ├── SKILL.md (main skill entry point)
-└── references/ (22 detailed feature documentation files)
+├── scripts/
+│   ├── template.ts
+└── references/ (27 detailed feature documentation files)
 ```
 
 ## Overview
@@ -101,7 +103,7 @@ For detailed platform-specific setup instructions, see:
 
 ### Content Addition
 ✅ Draw text with multiple fonts and sizes  
-✅ Add images (JPEG, PNG) with sizing/positioning  
+✅ Add images (JPEG, PNG, BMP, GIF, ICO, TIFF, WMF) with sizing/positioning  
 ✅ Draw shapes (rectangles, circles, lines, paths)  
 ✅ Create tables and lists (including custom image markers and advanced table layouts)  
 ✅ Apply colors, styling, and effects
@@ -137,7 +139,7 @@ For detailed platform-specific setup instructions, see:
 
 **Required Package:** `@syncfusion/ej2-pdf`
 
-## Available Reference Files (22 Total)
+## Available Reference Files (25 Total)
 
 ### Core Document Operations
 
@@ -152,9 +154,17 @@ For detailed platform-specific setup instructions, see:
    - Page settings (size, orientation, margins, rotation)
    - Document properties (metadata)
    - Incremental updates
+   - Linearization (Fast Web View)
    - Flattening annotations and forms
+   - Opening and saving documents (Base64, Uint8Array, password, download, byte array)
 
-3. **[pdf-pages.md](references/pdf-pages.md)** (~200 lines)
+3. **[xmp-metadata.md](references/xmp-metadata.md)** (~250 lines)
+   - Standard XMP schemas (Basic, Dublin Core, Job Ticket, Rights Management, PDF, Paged Text)
+   - Reading, writing, and modifying `xmpMetadata`
+   - Custom metadata in Info dictionary (`customMetadata`)
+   - Custom XMP schemas with namespaces and prefixes (`PdfCustomSchema`)
+
+4. **[pdf-pages.md](references/pdf-pages.md)** (~200 lines)
    - Adding Pages
    - Page sections
    - Page navigation
@@ -164,112 +174,139 @@ For detailed platform-specific setup instructions, see:
 
 ### Content Elements
 
-4. **[text-rendering.md](references/text-rendering.md)** (~300 lines)
+5. **[text-rendering.md](references/text-rendering.md)** (~300 lines)
    - Drawing text with PdfGraphics
    - Font types and styles
    - Text formatting and layout
    - Graphics state management
 
-5. **[images.md](references/images.md)** (~200 lines)
-   - Adding JPEG and PNG images
+6. **[images.md](references/images.md)** (~200 lines)
+   - Adding JPEG, PNG, BMP, GIF, ICO, TIFF, and WMF images
+   - Drawing multi-frame TIFF images with PdfTiffImage
    - Image positioning and sizing
    - Working with PdfBitmap class
 
-6. **[shapes.md](references/shapes.md)** (~250 lines)
+7. **[shapes.md](references/shapes.md)** (~250 lines)
    - Drawing geometric shapes
    - Pens and brushes
    - Complex paths and transformations
 
-7. **[tables.md](references/tables.md)** (~500 lines)
+8. **[barcodes.md](references/barcodes.md)** (~250 lines)
+   - 1D barcodes (`PdfCode39Barcode`, `PdfCode128Barcode`, `PdfEan13Barcode`, `PdfUpcABarcode`, etc.)
+   - 2D barcodes (`PdfQRBarcode`, `PdfDataMatrixBarcode`, `Pdf417Barcode`)
+   - QR Code with centered logo (`PdfQRBarcodeLogo`)
+   - Module dimensions (`xDimension`), custom colors, and quiet zones
+   - Error correction levels and scanning/printing operational notes
+
+9. **[tables.md](references/tables.md)** (~500 lines)
    - Creating tables with PdfGrid (data source and manual)
    - Table and cell styling, borders, and built-in themes
    - Pagination, repeated headers, and row break prevention
    - Cell spanning, embedded images, background images, and hyperlinks
    - Nested tables and horizontal overflow handling
 
-8. **[lists.md](references/lists.md)** (~200 lines)
-   - Ordered and unordered lists
-   - Custom markers and image markers (PdfImageMarker)
-   - Nested lists and custom fonts
-   - List pagination and formatting
+10. **[lists.md](references/lists.md)** (~200 lines)
+    - Ordered and unordered lists
+    - Custom markers and image markers (PdfImageMarker)
+    - Nested lists and custom fonts
+    - List pagination and formatting
 
-9. **[templates.md](references/templates.md)** (~200 lines)
-   - Page templates
-   - Reusable content
-   - Dynamic stamping
+11. **[templates.md](references/templates.md)** (~200 lines)
+    - Page templates and reusable content
+    - Dynamic content stamping
+    - Template dimensions, bounds, and graphics operations
+
+12. **[headers-and-footers.md](references/headers-and-footers.md)** (~250 lines)
+    - Document-wide headers and footers (`PdfPageTemplateElement`, `document.template`)
+    - Odd and even page templates (`oddTop`, `oddBottom`, `evenTop`, `evenBottom`)
+    - Section-level templates (`section.template`, `PdfTemplateHorizontalAlignment`)
+    - Dynamic automatic fields (page number/count, section numbers, date/time, creation date, author, destination)
+    - Formatted combinations with `PdfCompositeField`
 
 ### Interactive Features
 
-10. **[annotations.md](references/annotations.md)** (~350 lines)
-    - Annotation types (popup, free text, line, shapes, ink, text markup)
+13. **[annotations.md](references/annotations.md)** (~350 lines)
+    - Annotation types (popup, free text, line, shapes, ink, text markup, file attachment, URI, document link, watermark, redaction)
+    - Custom appearance in rubber stamp annotations
+    - Measurement annotations (line, distance, radius, area, angle)
     - Cloud border style customization (`borderEffect`)
     - Adding, modifying, and deleting annotations
     - Flattening annotations
 
-11. **[bookmarks.md](references/bookmarks.md)** (~200 lines)
+14. **[bookmarks.md](references/bookmarks.md)** (~200 lines)
     - Creating navigation bookmarks
     - Nested bookmark structures
     - Bookmark modification
 
-12. **[form-fields.md](references/form-fields.md)** (~300 lines)
-    - Form field types (text, checkbox, radio, dropdown, button)
-    - Field properties and validation
+15. **[form-fields.md](references/form-fields.md)** (~350 lines)
+    - Form field types (text, checkbox, radio, dropdown, button, date, barcode)
+    - Field properties, validation, and read-only flags
     - Filling and flattening forms
     - Import/export form data
 
-13. **[hyperlinks.md](references/hyperlinks.md)** (~150 lines)
+16. **[hyperlinks.md](references/hyperlinks.md)** (~150 lines)
     - Web and document hyperlinks
     - Link annotations
-    - Navigation actions
+    - PDF actions (see actions.md)
 
-14. **[digital-signatures.md](references/digital-signatures.md)** (~350 lines)
+16a. **[actions.md](references/actions.md)** (~230 lines)
+    - All 16 PDF action types
+    - Events on documents, pages, form fields, annotations, and bookmarks
+    - Reading, replacing, and chaining actions
+
+16b. **[attachments.md](references/attachments.md)** (~140 lines)
+    - Add, read, extract, and remove file attachments
+    - Open an attachment from a button with a JavaScript action
+
+17. **[digital-signatures.md](references/digital-signatures.md)** (~350 lines)
     - Certificate-based signing and external signing
     - Long-Term Validation (LTV) with OCSP/CRL
-    - Digital signature validation (single field and document-wide)
+    - Digital signature validation (`field.validateSignature()`, `validateSignatures()`)
     - Signature appearance and timestamps
 
-15. **[encryption.md](references/encryption.md)** (~300 lines)
+18. **[encryption.md](references/encryption.md)** (~300 lines)
     - Document encryption with RC4 (40/128-bit) and AES (128/256-bit Rev 5/6)
+    - Encryption options (all content, all except metadata, attachments only)
     - User and owner password protection
     - Document permissions and bitwise permission validation
     - Password detection, password type identification, and decryption
 
 ### Document Operations
 
-16. **[watermarks.md](references/watermarks.md)** (~200 lines)
+19. **[watermarks.md](references/watermarks.md)** (~200 lines)
     - Text and image watermarks
     - Positioning, opacity, and rotation
 
-17. **[layers.md](references/layers.md)** (~150 lines)
+20. **[layers.md](references/layers.md)** (~150 lines)
     - Creating and managing layers
     - Layer visibility
     - Removing/flattening layers
 
-18. **[merge-documents.md](references/merge-documents.md)** (~150 lines)
+21. **[merge-documents.md](references/merge-documents.md)** (~150 lines)
     - Merging multiple PDFs
     - Importing pages
     - Bookmarks preservation
 
-19. **[split-documents.md](references/split-documents.md)** (~150 lines)
+22. **[split-documents.md](references/split-documents.md)** (~150 lines)
     - Splitting by page range
     - Extracting pages
     - Creating separate documents
 
 ### Data Extraction & Redaction ⚠️ Requires `@syncfusion/ej2-pdf-data-extract`
 
-20. **[text-extraction.md](references/text-extraction.md)** (~300 lines)
+23. **[text-extraction.md](references/text-extraction.md)** (~300 lines)
     - ⚠️ **Requires:** `@syncfusion/ej2-pdf-data-extract`
     - Synchronous and asynchronous text extraction (`extractTextSync`, `extractText`)
     - Layout-based and bounds-based extraction (`extractTextLinesSync`, `extractTextLines`)
     - Find text and search multiple text values (`findTextSync`, `findText`)
 
-21. **[image-extraction.md](references/image-extraction.md)** (~200 lines)
+24. **[image-extraction.md](references/image-extraction.md)** (~200 lines)
     - ⚠️ **Requires:** `@syncfusion/ej2-pdf-data-extract`
     - Extracting images from PDFs
     - Image metadata and properties
     - Saving extracted images
 
-22. **[content-redaction.md](references/content-redaction.md)** (~200 lines)
+25. **[content-redaction.md](references/content-redaction.md)** (~200 lines)
     - ⚠️ **Requires:** `@syncfusion/ej2-pdf-data-extract`
     - Text and shape redaction
     - Permanent content removal
@@ -343,7 +380,7 @@ const document = new PdfDocument(pdfData);
 const extractor = new PdfDataExtractor(document);
 
 // Extract images
-const images: PdfEmbeddedImage[] = extractor.extractImages({
+const images: PdfEmbeddedImage[] = await extractor.extractImages({
   startPageIndex: 0,
   endPageIndex: document.pageCount - 1
 });
@@ -481,6 +518,17 @@ document.destroy();
 - ⚠️ Image extraction  
 - ⚠️ Content redaction
 
+## Execution mode and input PDFs
+
+The skill automatically infers the execution mode from user intent:
+- **Mode 1 (Code generation):** Selected when the user asks for code, snippets, samples, or implementation guidance (e.g., "Show me the code...", "Write code for...", "How do I create a PDF..."). Returns code for the user's project; nothing is installed or run.
+- **Mode 2 (PDF generation):** Selected when the user asks to create or produce a PDF artifact (e.g., "Create a PDF invoice", "Generate a PDF report", "Export as PDF..."). Copies `scripts/template.ts` to a timestamped temp script inside the skill's `scripts/` folder, installs `@syncfusion/ej2-pdf` and `tsx` into `scripts/node_modules` (only when missing), runs the script with `tsx --output <file.pdf> [--input <file.pdf>]`, verifies the output, deletes the temp script, and leaves only the output PDF. See [references/execution-mode.md](references/execution-mode.md).
+- Explicit mode mentions (e.g., "Use Mode 1", "Use Mode 2") are supported as optional overrides, but are never required or requested from users.
+- An input PDF is used only when the user supplies one (`--input`); new documents need none.
+- Browsers use `document.save('output.pdf')` to trigger downloads ([references/browser-and-node-io.md](references/browser-and-node-io.md)).
+
+See [references/execution-mode.md](references/execution-mode.md) and [SKILL.md](SKILL.md).
+
 ## Troubleshooting
 
 ### Installation Issues
@@ -522,7 +570,7 @@ npm install @syncfusion/ej2-pdf-data-extract --save
 - Check text color has sufficient contrast
 
 ### Images Not Appearing
-- Verify image format (JPEG/PNG supported)
+- Verify image format (JPEG, PNG, BMP, GIF, ICO, TIFF, WMF supported)
 - Check image file exists and is readable
 - Ensure image dimensions fit within page bounds
 
@@ -583,7 +631,7 @@ Combine multiple reference files:
 - **Author:** Syncfusion Inc
 - **Last Updated:** March 22, 2026
 - **License:** SEE LICENSE IN license
-- **Total Reference Files:** 20
+- **Total Reference Files:** 27
 - **Estimated Lines:** ~4,200
 - **Platform Support:** JavaScript, TypeScript, Angular, React, Vue, ASP.NET Core, ASP.NET MVC
 

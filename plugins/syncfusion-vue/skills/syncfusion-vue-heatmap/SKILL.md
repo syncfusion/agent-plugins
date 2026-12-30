@@ -3,7 +3,7 @@ name: syncfusion-vue-heatmap
 description: Create interactive heat map data visualizations using Syncfusion Vue components. Use this skill whenever users need to implement, configure, or customize HeatMap charts in Vue applications for displaying patterns in 2D tabular data, visualizing intensity across dimensions, creating sales matrices, employee performance heatmaps, or any temporal/categorical data correlation visualization.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 

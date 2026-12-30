@@ -1,4 +1,4 @@
-﻿# Syncfusion Blazor Charts - Complete API Reference
+# Syncfusion Blazor Charts - Complete API Reference
 
 ## Table of Contents
 
@@ -269,7 +269,7 @@ public void ClearSelection()
 @code {
     SfChart ChartRef;
     
-    void ClearAllSelections()
+    void ClearSelections()
     {
         ChartRef.ClearSelection();
     }
@@ -374,7 +374,9 @@ public enum ChartSeriesType
     Histogram,
     StackingColumn,
     StackingArea,
+    StackingLine,
     StackingBar,
+    StackingStepArea,
     StepLine,
     StepArea,
     SplineArea,
@@ -385,6 +387,7 @@ public enum ChartSeriesType
     StackingArea100,
     RangeColumn,
     RangeArea,
+    SplineRangeArea,
     RangeStepArea,
     Bubble,
     Candle,
@@ -394,7 +397,6 @@ public enum ChartSeriesType
     HiloOpenClose,
     Waterfall,
     BoxAndWhisker,
-    StackingLine,
     StackingLine100,
     MultiColoredLine,
     MultiColoredArea,
@@ -504,6 +506,7 @@ public enum SelectionPattern
     DiagonalBackward,
     Crosshatch,
     Dots,
+    Pacman,
     Chessboard,
     Grid,
     Turquoise,
@@ -667,15 +670,17 @@ Specifies marker shapes.
 public enum ChartShape
 {
     Circle,
-    Rectangle,
     Triangle,
     Diamond,
+    Rectangle,
     Pentagon,
-    Cross,
-    HorizontalLine,
-    VerticalLine,
     InvertedTriangle,
-    Image
+    VerticalLine,
+    Cross,
+    Plus,
+    HorizontalLine,
+    Image,
+    Auto
 }
 ```
 
@@ -720,7 +725,7 @@ public enum TechnicalIndicators
     Momentum,
     Atr,
     AccumulationDistribution,
-    Bollinger,
+    BollingerBands,
     Macd,
     Stochastic,
     Rsi
@@ -734,7 +739,7 @@ public enum TechnicalIndicators
 - `Momentum` - Momentum indicator
 - `Rsi` - Relative Strength Index
 - `Macd` - Moving Average Convergence Divergence
-- `Bollinger` - Bollinger Bands
+- `BollingerBands` - Bollinger Bands
 - `Atr` - Average True Range
 - `Stochastic` - Stochastic oscillator
 
@@ -864,6 +869,7 @@ Configures tooltip behavior.
 public bool Enable { get; set; }
 public string Format { get; set; }
 public bool Shared { get; set; }
+public bool HighlightNearestSeries { get; set; } // default false; needs Enable + Shared; Cartesian only; sets PointInfo.IsNearestSeries
 public string Fill { get; set; }
 public string TextStyle { get; set; }
 public RenderFragment<object> Template { get; set; }
@@ -884,6 +890,8 @@ public LegendShape Shape { get; set; }
 public RenderFragment<object> Template { get; set; }
 ```
 
+`LegendShape` values: `Circle`, `Rectangle`, `Triangle`, `Diamond`, `Cross`, `Multiply`, `ActualRect`, `TargetRect`, `HorizontalLine`, `VerticalLine`, `Pentagon`, `InvertedTriangle`, `SeriesType`.
+
 ---
 
 ### ChartZoomSettings
@@ -898,8 +906,38 @@ public bool EnableMouseWheelZooming { get; set; }
 public bool EnableScrollbar { get; set; }
 public bool EnablePan { get; set; }
 public ZoomMode Mode { get; set; }
-public ToolbarItems[] ToolbarItems { get; set; }
+public List<ToolbarItems> ToolbarItems { get; set; }
+public bool EnableDeferredZooming { get; set; }
+public ToolbarMode ToolbarDisplayMode { get; set; }   // OnDemand (default), Always
 ```
+
+---
+
+## Additional Public Surface
+
+### More SfChart methods
+`AddSeriesAsync(List<ChartSeries>)`, `RemoveSeries(int index)`, `ClearSeries()`, `RefreshLiveData()`, `DrillUpAsync(int? level = null)`, `ResetDrillDownLevelAsync()` (see [drill-down.md](drill-down.md)).
+
+### SfChart parameters
+`Height`, `Width`, `Title`, `SubTitle`, `ID`, `CustomClass`, `Theme`, `Palettes` (`string[]`), `Background`, `BackgroundImage`, `IsTransposed`, `EnableRtl`, `EnableAnimation` (default `true`), `EnableSideBySidePlacement`, `EnableAutoIntervalOnBothAxis`, `EnableAdaptiveRendering`, `UseGroupingSeparator`, `DataSource`, `Query`, `SelectionMode`, `SelectionPattern`, `AllowMultiSelection`, `HighlightMode`, `HighlightPattern`, `HighlightColor`, `TabIndex`, `Focusable` (default `true`), `FocusBorderColor`, `FocusBorderWidth` (`1.5`), `FocusBorderMargin` (`0`), `AccessibilityDescription`, `AccessibilityRole`, template `NoDataTemplate` (`RenderFragment`).
+
+### ChartSeries templates and members
+`LegendItemTemplate` (`RenderFragment`), `LegendGroup`, `DrillDownField`, `SelectionStyle`, `UnSelectedStyle`, `HighlightStyle`, `NonHighlightStyle`, `LegendShape`, `EnableTooltip`, `TooltipFormat`, `Query`, `DataSource`, `SeriesLabelSettings`, `ChartDataEditSettings`; `ChartDataLabel.Template` (`RenderFragment<ChartDataPointInfo>`) inside `ChartMarker`.
+
+### ChartEvents (all)
+Actions: `OnAxisLabelRender`, `OnAxisActualRangeCalculated`, `OnPointRender`, `OnDataLabelRender`, `ChartMouseDown/Up/Move`, `OnSeriesRender`, `OnLegendItemRender`, `OnAxisMultiLevelLabelRender`, `OnScrollChanged`, `OnZooming`, `OnZoomStart`, `OnZoomEnd`, `OnCrosshairMove`, `OnDataEditCompleted`, `OnDataEdit`, `OnSelectionChanged`, `Exporting`, `OnExportComplete`, `SizeChanged`, `TooltipRender`, `SharedTooltipRender`, `OnMultiLevelLabelClick`, `Loaded`, `OnAxisLabelClick`.
+EventCallbacks: `ChartMouseClick`, `OnLegendClick`, `OnPointClick`, `OnDrillDownStarting`, `OnDrillDownCompleted`, `OnDrillUpStarting`, `OnDrillUpCompleted`.
+Args classes: see [events.md](events.md), `ChartDrillEventArgs`, `ChartDrillStartingEventArgs`.
+
+### Additional enums
+- `HighlightMode`: `None`, `Series`, `Point`, `Cluster`
+- `SelectionMode`: `None`, `Series`, `Point`, `Cluster`, `DragXY`, `DragY`, `DragX`, `Lasso`
+- `BreadcrumbCollapseMode`: `Auto`, `Wrap`, `None`; `BreadcrumbHorizontalAlignment`: `Left`, `Center`, `Right`; `BreadcrumbVerticalAlignment`: `Top`, `Bottom`
+- `ToolbarMode`: `OnDemand`, `Always`
+- `ChartDrawType`, `LabelPosition` (`Outer`, `Top`, `Bottom`, `Middle`, `Auto`)
+
+### Child components
+Drill: `ChartDrillSettings`, `ChartBreadcrumbSettings`, `ChartBreadcrumbTextStyle`. Selection: `ChartSelectedDataIndexes`, `ChartSelectedDataIndex`. Data: `ChartSorting` (`PropertyName`, `Direction`), `ChartEmptyPointSettings`, `ChartDataEditSettings` (`Enable`, `Fill`, `MinY`, `MaxY`). Legend: `ChartLegendSettings` (`Visible`, `EnableHighlight`, `ToggleVisibility`, `Position`, `Alignment`, `Location`, `Width`, `Height`, `Padding`, `ItemPadding`, `ShapeWidth`, `ShapeHeight`, `ShapePadding`, `Background`, `Opacity`, `IsInversed`, `Reverse`, `TextOverflow`, `TextWrap`, `MaximumLabelWidth`, `TabIndex`, `Focusable`, `AccessibilityDescriptionFormat`, `AccessibilityRole`), `ChartLegendTextStyle`, `ChartLegendBorder`, `ChartLegendMargin`, `ChartLocation`. Zoom: `ChartZoomSettings`, `ChartZoomToolbarPosition` (`HorizontalAlign`, `VerticalAlign`, `X`, `Y`).
 
 ---
 

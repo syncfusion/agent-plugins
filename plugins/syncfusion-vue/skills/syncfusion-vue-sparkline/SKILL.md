@@ -3,7 +3,7 @@ name: syncfusion-vue-sparkline
 description: Guide for implementing Syncfusion Vue Sparkline component for compact data visualization. Use this skill to create line, column, area, pie, and win-loss sparklines with interactive tooltips, custom styling, and accessibility features. Always refer here when users need to display mini charts in dashboards or inline data trends.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 

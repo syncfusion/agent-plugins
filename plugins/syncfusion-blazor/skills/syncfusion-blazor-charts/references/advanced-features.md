@@ -1,4 +1,4 @@
-﻿# Advanced Features Reference - Syncfusion Blazor Charts
+# Advanced Features Reference - Syncfusion Blazor Charts
 
 This comprehensive reference covers advanced features for implementing sophisticated chart visualizations in Blazor applications using Syncfusion Charts.
 
@@ -819,7 +819,7 @@ Right-to-left (RTL) rendering for internationalization in languages like Arabic 
 ### RTL with Localization
 
 ```razor
-<SfChart EnableRtl="true" Locale="ar-AE">
+<SfChart EnableRtl="true">
     <ChartPrimaryXAxis Title="الفئات"/>
     <ChartPrimaryYAxis Title="القيمة" LabelFormat="{value} ر.س"/>
     

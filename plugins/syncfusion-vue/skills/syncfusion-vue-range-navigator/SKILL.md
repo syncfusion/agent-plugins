@@ -3,7 +3,7 @@ name: syncfusion-vue-range-navigator
 description: Complete guide for implementing the Syncfusion Vue Range Navigator component for interactive data visualization and navigation across date or numeric ranges. Use this guide whenever the user mentions Range Navigator, range selection, date-range filtering, period selector, lightweight mode, Range Selector, or Syncfusion Vue range-based navigation/filtering scenarios.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 

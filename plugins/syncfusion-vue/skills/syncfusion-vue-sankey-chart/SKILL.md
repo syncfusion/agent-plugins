@@ -3,7 +3,7 @@ name: syncfusion-vue-sankey-chart
 description: Always guide when user needs to implement Syncfusion Vue Sankey Chart for flow/energy/process visualization, configure nodes, links, styling, interactivity, accessibility, or handle RTL support in Vue applications. Trigger immediately for any Sankey chart implementation request and data flow diagram creation.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
   category: "Data Visualization"
 ---
 
