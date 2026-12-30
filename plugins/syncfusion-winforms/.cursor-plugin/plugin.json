@@ -1,0 +1,20 @@
+{
+  "name": "syncfusion-winforms",
+  "displayName": "Syncfusion WinForms",
+  "description": "Syncfusion WinForms components for coding agents. Pairs the Syncfusion remote MCP endpoint with WinForms skills, PDF Viewer and Spreadsheet Editor skills.",
+  "version": "36.1.32",
+  "author": {
+    "name": "Syncfusion Inc"
+  },
+  "homepage": "https://ai.syncfusion.com",
+  "repository": "https://github.com/syncfusion/agent-plugins",
+  "keywords": [
+    "syncfusion",
+    "winforms",
+    "ui-components",
+    "mcp",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "rules": "./.cursor-plugin/rules/"
+}

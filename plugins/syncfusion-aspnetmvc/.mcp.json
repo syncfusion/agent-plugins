@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "syncfusion-aspnetmvc": {
+      "type": "http",
+      "url": "https://mcp.syncfusion.com/mcp"
+    }
+  }
+}

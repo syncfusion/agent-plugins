@@ -1,0 +1,161 @@
+{
+  "name": "syncfusion",
+  "plugins": [
+    {
+      "name": "syncfusion-react",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-react"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-angular",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-angular"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-vue",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-vue"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-javascript",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-javascript"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-blazor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-blazor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-aspnetcore",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-aspnetcore"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-aspnetmvc",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-aspnetmvc"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-maui",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-maui"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-wpf",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-wpf"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-winforms",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-winforms"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-winui",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-winui"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-uwp",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-uwp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "syncfusion-document-sdk",
+      "source": {
+        "source": "local",
+        "path": "./plugins/syncfusion-document-sdk"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "syncfusion-javascript": {
+      "type": "http",
+      "url": "https://mcp.syncfusion.com/mcp"
+    }
+  }
+}

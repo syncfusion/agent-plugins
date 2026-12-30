@@ -1,0 +1,12 @@
+{
+  "name": "syncfusion-javascript",
+  "version": "36.1.32",
+  "description": "Syncfusion JavaScript UI controls for coding agents. Pairs the Syncfusion remote MCP endpoint with JavaScript control skills, PDF Viewer, DOCX Editor and Spreadsheet Editor.",
+  "mcpServers": {
+    "syncfusion-javascript": {
+      "type": "http",
+      "url": "https://mcp.syncfusion.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

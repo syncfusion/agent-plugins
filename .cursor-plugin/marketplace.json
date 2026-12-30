@@ -1,0 +1,76 @@
+{
+  "name": "syncfusion",
+  "owner": {
+    "name": "Syncfusion Inc"
+  },
+  "metadata": {
+    "description": "Syncfusion plugins for coding agents, one per platform"
+  },
+  "plugins": [
+    {
+      "name": "syncfusion-react",
+      "source": "./plugins/syncfusion-react",
+      "description": "Syncfusion React UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for React components, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-angular",
+      "source": "./plugins/syncfusion-angular",
+      "description": "Syncfusion Angular UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for Angular components, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-vue",
+      "source": "./plugins/syncfusion-vue",
+      "description": "Syncfusion Vue UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for Vue components, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-javascript",
+      "source": "./plugins/syncfusion-javascript",
+      "description": "Syncfusion JavaScript UI controls for coding agents. Pairs the Syncfusion remote MCP endpoint with JavaScript control skills, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-blazor",
+      "source": "./plugins/syncfusion-blazor",
+      "description": "Syncfusion Blazor UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for Blazor components, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-aspnetcore",
+      "source": "./plugins/syncfusion-aspnetcore",
+      "description": "Syncfusion ASP.NET Core UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for ASP.NET Core components, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-aspnetmvc",
+      "source": "./plugins/syncfusion-aspnetmvc",
+      "description": "Syncfusion ASP.NET MVC UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for ASP.NET MVC components, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-maui",
+      "source": "./plugins/syncfusion-maui",
+      "description": "Syncfusion MAUI components for coding agents. Pairs the Syncfusion remote MCP endpoint with MAUI skills and the PDF Viewer skill."
+    },
+    {
+      "name": "syncfusion-wpf",
+      "source": "./plugins/syncfusion-wpf",
+      "description": "Syncfusion WPF UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for WPF components, PDF Viewer, DOCX Editor and Spreadsheet Editor."
+    },
+    {
+      "name": "syncfusion-winforms",
+      "source": "./plugins/syncfusion-winforms",
+      "description": "Syncfusion WinForms components for coding agents. Pairs the Syncfusion remote MCP endpoint with WinForms skills, PDF Viewer and Spreadsheet Editor skills."
+    },
+    {
+      "name": "syncfusion-winui",
+      "source": "./plugins/syncfusion-winui",
+      "description": "Syncfusion WinUI components for coding agents. Pairs the Syncfusion remote MCP endpoint with the WinUI component skill pack."
+    },
+    {
+      "name": "syncfusion-uwp",
+      "source": "./plugins/syncfusion-uwp",
+      "description": "Syncfusion UWP components for coding agents. Pairs the Syncfusion remote MCP endpoint with the assigned PDF Viewer, DOCX Editor and Spreadsheet Editor skills."
+    },
+    {
+      "name": "syncfusion-document-sdk",
+      "source": "./plugins/syncfusion-document-sdk",
+      "description": "Syncfusion Document SDK plugin for coding agents. Pairs the Syncfusion remote MCP endpoint with the Document SDK skill pack."
+    }
+  ]
+}

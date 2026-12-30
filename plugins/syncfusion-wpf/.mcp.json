@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "syncfusion-wpf": {
+      "type": "http",
+      "url": "https://mcp.syncfusion.com/mcp"
+    }
+  }
+}

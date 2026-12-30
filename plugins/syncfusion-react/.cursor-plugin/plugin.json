@@ -1,0 +1,20 @@
+{
+  "name": "syncfusion-react",
+  "displayName": "Syncfusion React",
+  "description": "Syncfusion React UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for React components, PDF Viewer, DOCX Editor and Spreadsheet Editor.",
+  "version": "36.1.32",
+  "author": {
+    "name": "Syncfusion Inc"
+  },
+  "homepage": "https://ai.syncfusion.com",
+  "repository": "https://github.com/syncfusion/agent-plugins",
+  "keywords": [
+    "syncfusion",
+    "react",
+    "ui-components",
+    "mcp",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "rules": "./.cursor-plugin/rules/"
+}

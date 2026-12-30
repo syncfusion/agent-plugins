@@ -1,0 +1,12 @@
+{
+  "name": "syncfusion-wpf",
+  "version": "36.1.32",
+  "description": "Syncfusion WPF UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for WPF components, PDF Viewer, DOCX Editor and Spreadsheet Editor.",
+  "mcpServers": {
+    "syncfusion-wpf": {
+      "type": "http",
+      "url": "https://mcp.syncfusion.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

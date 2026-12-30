@@ -1,0 +1,12 @@
+{
+  "name": "syncfusion-angular",
+  "version": "36.1.32",
+  "description": "Syncfusion Angular UI components for coding agents. Pairs the Syncfusion remote MCP endpoint with skills for Angular components, PDF Viewer, DOCX Editor and Spreadsheet Editor.",
+  "mcpServers": {
+    "syncfusion-angular": {
+      "type": "http",
+      "url": "https://mcp.syncfusion.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
